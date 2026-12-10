@@ -1029,8 +1029,8 @@ function modelNameFix(info: IScenarioInfo, data: IScenarioData) {
       const uniqueCharacters = [
         ...new Set(data.AppearCharacters.map((c) => c.CostumeType)),
       ];
-      data.AppearCharacters = uniqueCharacters.map(
-        (c) => data.AppearCharacters.find((ap) => ap.CostumeType === c)!
+      data.AppearCharacters = uniqueCharacters.map((c) =>
+        data.AppearCharacters.find((ap) => ap.CostumeType === c)!
       );
     });
   }

@@ -154,8 +154,8 @@ const BondsHonorList = () => {
         const groupIds = Array.from(
           new Set(result.map((elem) => elem.bond.bondsGroupId))
         );
-        result = groupIds.map(
-          (id) => result.find((elem) => elem.bond.bondsGroupId === id)!
+        result = groupIds.map((id) =>
+          result.find((elem) => elem.bond.bondsGroupId === id)!
         );
       }
       switch (sortBy) {

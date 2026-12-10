@@ -162,11 +162,8 @@ const EventDetail: React.FC<unknown> = observer(() => {
             ? it.cardAttr !== undefined && it.gameCharacterUnitId !== undefined
             : it.gameCharacterUnitId !== undefined
         )
-        .map(
-          (elem) =>
-            gameCharacterUnits.find(
-              (gcu) => gcu.id === elem.gameCharacterUnitId
-            )!
+        .map((elem) =>
+          gameCharacterUnits.find((gcu) => gcu.id === elem.gameCharacterUnitId)!
         )
         .filter(
           (gcu, idx, arr) =>

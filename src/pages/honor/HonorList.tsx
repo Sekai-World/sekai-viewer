@@ -102,8 +102,8 @@ const HonorList = () => {
         const groupIds = Array.from(
           new Set(result.map((elem) => elem.groupId))
         );
-        result = groupIds.map(
-          (id) => result.find((elem) => elem.groupId === id)!
+        result = groupIds.map((id) =>
+          result.find((elem) => elem.groupId === id)!
         );
       }
       switch (sortBy) {

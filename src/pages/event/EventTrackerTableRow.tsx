@@ -21,8 +21,7 @@ import BondsDegreeImage from "../../components/widgets/BondsDegreeImage";
 
 export const HistoryRow: React.FC<{
   rankingReward?:
-    | EventRankingRewardRange
-    | IWorldBloomChapterRankingRewardRange;
+    EventRankingRewardRange | IWorldBloomChapterRankingRewardRange;
   rankingData: EventRankingResponse;
   eventDuration: number;
   eventId: number;
@@ -223,8 +222,7 @@ export const HistoryRow: React.FC<{
 
 export const LiveRow: React.FC<{
   rankingReward?:
-    | EventRankingRewardRange
-    | IWorldBloomChapterRankingRewardRange;
+    EventRankingRewardRange | IWorldBloomChapterRankingRewardRange;
   rankingData: EventRankingResponse;
   eventDuration: number;
   rankingPred?: number;

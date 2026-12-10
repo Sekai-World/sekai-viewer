@@ -565,11 +565,9 @@ const Main: React.FC = () => {
       }
       if (data) {
         for (const motion of window.AssetTest.allMotions[model.model]) {
-          if (
-            !(
-              data.motions.includes(motion) || data.expressions.includes(motion)
-            )
-          ) {
+          if (!(
+            data.motions.includes(motion) || data.expressions.includes(motion)
+          )) {
             if (window.AssetTest.motionNotExist[model.model])
               window.AssetTest.motionNotExist[model.model].push(motion);
             else window.AssetTest.motionNotExist[model.model] = [motion];

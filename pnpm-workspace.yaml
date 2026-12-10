@@ -5,3 +5,6 @@ allowBuilds:
   protobufjs: true
   sharp: true
   tesseract.js: true
+overrides:
+  # react-markdown-editor-lite pins nanoid ^4, which has open advisories.
+  react-markdown-editor-lite>nanoid: ^5.1.16

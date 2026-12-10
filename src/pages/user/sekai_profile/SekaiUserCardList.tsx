@@ -1059,11 +1059,10 @@ const SekaiUserCardList = observer(() => {
                         storeName: "user-profile-sekai-cards-filter-attrs",
                         type: "add",
                       });
-                      const charas = bonuses.map(
-                        (bonus) =>
-                          charaUnits!.find(
-                            (cu) => cu.id === bonus.gameCharacterUnitId
-                          )!
+                      const charas = bonuses.map((bonus) =>
+                        charaUnits!.find(
+                          (cu) => cu.id === bonus.gameCharacterUnitId
+                        )!
                       );
                       dispatchCharacterSelected({
                         payload: 0,

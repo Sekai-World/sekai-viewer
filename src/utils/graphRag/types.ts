@@ -109,11 +109,7 @@ export interface FactNode extends BaseNode {
 }
 
 export type GraphNode =
-  | CharacterNode
-  | GroupNode
-  | TermNode
-  | EventNode
-  | FactNode;
+  CharacterNode | GroupNode | TermNode | EventNode | FactNode;
 
 /**
  * Edge with episode tags

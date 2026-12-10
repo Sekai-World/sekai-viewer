@@ -6,14 +6,7 @@ export type DisplayModeType = "dark" | "light" | "auto";
 export type ServerRegion = "jp" | "tw" | "en" | "kr" | "cn";
 export type AssetDomainKey = "minio";
 export type ComicLangType =
-  | "ja"
-  | "fr"
-  | "ru"
-  | "zhs"
-  | "zht"
-  | "en"
-  | "ua"
-  | "kr";
+  "ja" | "fr" | "ru" | "zhs" | "zht" | "en" | "ua" | "kr";
 
 export interface GachaDetail {
   id: number;
@@ -414,10 +407,7 @@ export interface EventRankingRewardRange {
 }
 
 export type EventType =
-  | "marathon"
-  | "cheerful_carnival"
-  | "challenge_live"
-  | "world_bloom";
+  "marathon" | "cheerful_carnival" | "challenge_live" | "world_bloom";
 
 export interface IEventInfo {
   id: number;
