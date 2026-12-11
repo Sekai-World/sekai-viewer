@@ -3,9 +3,6 @@ kind: Deployment
 metadata:
   annotations:
     reloader.stakater.com/search: "true"
-    # Temporary: forces an Argo CD apply so it takes ownership of
-    # spec.strategy.rollingUpdate. Removed with the switch to Recreate.
-    sekai.best/strategy-handover: "1"
   labels:
     app: frontend
   name: frontend
@@ -18,13 +15,8 @@ spec:
   # Recreate stops every old pod before new ones start. With RollingUpdate,
   # index.html from a new pod could send chunk requests to an old pod that
   # lacks them, which blanked the site during the 1.21.8 rollout.
-  # Step 1 of 2: own rollingUpdate under server-side apply so the next
-  # commit can drop it and switch to Recreate.
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
+    type: Recreate
   template:
     metadata:
       labels:
@@ -33,7 +25,7 @@ spec:
       # nodeSelector:
       #   nodegroup: contabo
       containers:
-      - image: zot.dna.moe/sekai-viewer:1.21.8
+      - image: zot.dna.moe/sekai-viewer:1.21.9
         name: frontend
         ports:
         - containerPort: 80
