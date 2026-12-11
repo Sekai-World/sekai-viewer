@@ -15,8 +15,13 @@ spec:
   # Recreate stops every old pod before new ones start. With RollingUpdate,
   # index.html from a new pod could send chunk requests to an old pod that
   # lacks them, which blanked the site during the 1.21.8 rollout.
+  # Step 1 of 2: own rollingUpdate under server-side apply so the next
+  # commit can drop it and switch to Recreate.
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
   template:
     metadata:
       labels:
@@ -25,7 +30,7 @@ spec:
       # nodeSelector:
       #   nodegroup: contabo
       containers:
-      - image: zot.dna.moe/sekai-viewer:1.21.9
+      - image: zot.dna.moe/sekai-viewer:1.21.8
         name: frontend
         ports:
         - containerPort: 80
