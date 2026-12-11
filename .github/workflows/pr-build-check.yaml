@@ -18,7 +18,7 @@ on:
       - "pnpm-workspace.yaml"
       - "vite.config.mts"
       - "tsconfig.json"
-      - ".eslintrc.json"
+      - "eslint.config.mjs"
       - ".github/workflows/pr-build-check.yaml"
 jobs:
   pr-build-check:

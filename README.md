@@ -59,10 +59,6 @@ Learn more about [i18next](https://www.i18next.com/) and [react-i18next](https:/
 Lint and format codes by `eslint`.
 Run this before commit.
 
-### `npm run commit`
-
-Run `commitizen` for format a Conventional Commit message easily.
-
 ## Learn More
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
