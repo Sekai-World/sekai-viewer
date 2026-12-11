@@ -3,6 +3,9 @@ kind: Deployment
 metadata:
   annotations:
     reloader.stakater.com/search: "true"
+    # Temporary: forces an Argo CD apply so it takes ownership of
+    # spec.strategy.rollingUpdate. Removed with the switch to Recreate.
+    sekai.best/strategy-handover: "1"
   labels:
     app: frontend
   name: frontend
