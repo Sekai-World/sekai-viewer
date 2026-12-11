@@ -8,3 +8,11 @@ allowBuilds:
 overrides:
   # react-markdown-editor-lite pins nanoid ^4, which has open advisories.
   react-markdown-editor-lite>nanoid: ^5.1.16
+  # i18next-parser is deprecated (replacement i18next-cli writes v4 plural keys,
+  # so it moves with the i18next runtime upgrade); patch its js-yaml meanwhile.
+  i18next-parser>js-yaml: ^4.3.2
+peerDependencyRules:
+  allowedVersions:
+    # eslint-plugin-react 7.37.5 declares eslint <=9 but runs on 10 with an
+    # explicit settings.react.version (see eslint.config.mjs).
+    eslint-plugin-react>eslint: "10"

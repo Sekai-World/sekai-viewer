@@ -4,7 +4,6 @@ import loadVersion from "vite-plugin-package-version";
 import svgr from "vite-plugin-svgr";
 import Icons from "unplugin-icons/vite";
 import { VitePWA } from "vite-plugin-pwa";
-import { nodeModulesPolyfillPlugin } from "esbuild-plugins-node-modules-polyfill";
 
 const getPackageName = (id: string): string | undefined => {
   const normalizedId = id.replaceAll("\\", "/").split("?")[0];
@@ -41,9 +40,7 @@ const packageChunkNames = new Map<string, string>([
   ["pixi.js", "vendor-pixi-entry"],
 ]);
 
-const manualChunks = (id: string): string | undefined => {
-  if (id === "\0commonjsHelpers.js") return "vendor-commonjs-helpers";
-
+const vendorChunkName = (id: string): string | undefined => {
   const packageName = getPackageName(id);
   if (!packageName) return undefined;
 
@@ -60,17 +57,20 @@ const manualChunks = (id: string): string | undefined => {
 export default defineConfig({
   build: {
     outDir: "build",
-    rollupOptions: {
+    rolldownOptions: {
+      // Required with includeDependenciesRecursively: false, otherwise vendor
+      // chunks can run before their dependencies (seen on /event).
+      preserveEntrySignatures: "allow-extension",
       output: {
-        manualChunks,
-        onlyExplicitManualChunks: true,
+        strictExecutionOrder: true,
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [{ name: vendorChunkName }],
+        },
       },
     },
   },
   optimizeDeps: {
-    esbuildOptions: {
-      plugins: [nodeModulesPolyfillPlugin()],
-    },
     exclude: ["@ffmpeg/ffmpeg", "@ffmpeg/util"],
   },
   plugins: [
