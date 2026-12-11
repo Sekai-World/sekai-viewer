@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.21.9](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.8...v1.21.9) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deploy:** use Recreate so old and new pods never serve together ([#717](https://github.com/Sekai-World/sekai-viewer/issues/717)) ([5ac1d42](https://github.com/Sekai-World/sekai-viewer/commits/5ac1d42f47e23e2255481f0984894fdf5d5e2045))
+* **nginx:** mark 404 responses no-store so Cloudflare does not cache them ([#716](https://github.com/Sekai-World/sekai-viewer/issues/716)) ([811720d](https://github.com/Sekai-World/sekai-viewer/commits/811720d4584030c2c1b76b9391d75ab19ca98ede))
+
 ### [1.21.8](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.7...v1.21.8) (2026-12-11)
 
 ### [1.21.7](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.6...v1.21.7) (2026-11-27)
