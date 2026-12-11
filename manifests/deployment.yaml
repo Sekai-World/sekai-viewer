@@ -12,10 +12,11 @@ spec:
   selector:
     matchLabels:
       app: frontend
+  # Recreate stops every old pod before new ones start. With RollingUpdate,
+  # index.html from a new pod could send chunk requests to an old pod that
+  # lacks them, which blanked the site during the 1.21.8 rollout.
   strategy:
-    type: RollingUpdate
-#    rollingUpdate:
-#      maxUnavailable: 50%
+    type: Recreate
   template:
     metadata:
       labels:
