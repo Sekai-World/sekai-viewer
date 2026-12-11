@@ -1,8 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import type { ILive2dModelListElement } from "../types.d";
+import type { ILive2DModelData, ILive2dModelListElement } from "../types.d";
 import { getModelData } from "./live2dLoader";
 
-const emptyModel3Json = () => ({
+type Model3JsonFixture = Pick<ILive2DModelData, "Groups"> & {
+  Version: number;
+  FileReferences: Pick<
+    ILive2DModelData["FileReferences"],
+    "Moc" | "Physics" | "Textures"
+  >;
+};
+
+const emptyModel3Json = (): Model3JsonFixture => ({
   Version: 3,
   FileReferences: {
     Moc: "model.moc3",
