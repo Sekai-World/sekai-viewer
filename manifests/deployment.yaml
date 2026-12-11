@@ -25,7 +25,7 @@ spec:
       # nodeSelector:
       #   nodegroup: contabo
       containers:
-      - image: zot.dna.moe/sekai-viewer:1.9.14
+      - image: zot.dna.moe/sekai-viewer:1.21.9
         name: frontend
         ports:
         - containerPort: 80
