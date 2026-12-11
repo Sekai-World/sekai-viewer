@@ -61,21 +61,18 @@ const ResourceBox: React.FC<{
         }
 
         setResourceDetails(
-          itemTypeIndexes.map(
-            (index, i): ResourceBoxDetail => ({
-              resourceId: compactResourceBoxDetails.resourceId[index],
-              resourceType:
-                compactResourceBoxDetails.__ENUM__.resourceType[
-                  compactResourceBoxDetails.resourceType[index]
-                ],
-              resourceQuantity:
-                compactResourceBoxDetails.resourceQuantity[index],
-              resourceLevel: compactResourceBoxDetails.resourceLevel[index],
-              resourceBoxId,
-              resourceBoxPurpose,
-              seq: ++i,
-            })
-          )
+          itemTypeIndexes.map((index, i): ResourceBoxDetail => ({
+            resourceId: compactResourceBoxDetails.resourceId[index],
+            resourceType:
+              compactResourceBoxDetails.__ENUM__.resourceType[
+                compactResourceBoxDetails.resourceType[index]
+              ],
+            resourceQuantity: compactResourceBoxDetails.resourceQuantity[index],
+            resourceLevel: compactResourceBoxDetails.resourceLevel[index],
+            resourceBoxId,
+            resourceBoxPurpose,
+            seq: ++i,
+          }))
         );
       }
     } else {

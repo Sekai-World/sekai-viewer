@@ -689,8 +689,7 @@ export async function getLanguages() {
 }
 
 const axiosFetcher = async ([url, params]:
-  | [string]
-  | [string, Record<string, unknown>]) =>
+  [string] | [string, Record<string, unknown>]) =>
   (await Axios.get(url, { params })).data;
 
 export function useRemoteLanguages() {

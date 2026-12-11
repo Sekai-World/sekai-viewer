@@ -106,11 +106,10 @@ export const useTeamCalc = () => {
       // console.log(userCardPowers);
       if (!userCardPowers) return -1;
 
-      const itemLevels = userAreaItems.map(
-        (elem) =>
-          areaItemLevels.find(
-            (ai) => ai.areaItemId === elem.areaItemId && ai.level === elem.level
-          )!
+      const itemLevels = userAreaItems.map((elem) =>
+        areaItemLevels.find(
+          (ai) => ai.areaItemId === elem.areaItemId && ai.level === elem.level
+        )!
       );
       // console.log(
       //   itemLevels,
@@ -251,9 +250,8 @@ export const useTeamCalc = () => {
       const userCardCharas = userTeamCardStates
         .map((elem) => elem.cardId)
         .map((cardId) => cards.find((card) => card.id === cardId)!.characterId)
-        .map(
-          (charaId) =>
-            userCharacters.find((chara) => chara.characterId === charaId)!
+        .map((charaId) =>
+          userCharacters.find((chara) => chara.characterId === charaId)!
         );
 
       const userCards = userTeamCardStates

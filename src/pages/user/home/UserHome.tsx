@@ -345,9 +345,8 @@ const UserHome: React.FC<unknown> = observer(() => {
                       onSubmit={async (values) => {
                         try {
                           await putUserMetadataMe({
-                            languages: values.preferLangs.map(
-                              (elem) =>
-                                languages.find((lang) => lang.id === elem)!
+                            languages: values.preferLangs.map((elem) =>
+                              languages.find((lang) => lang.id === elem)!
                             ),
                           });
                           setPreferLangs(values.preferLangs);

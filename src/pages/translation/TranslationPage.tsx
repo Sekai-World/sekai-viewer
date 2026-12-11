@@ -67,8 +67,8 @@ const Translation: React.FC<unknown> = observer(() => {
             }}
             onSubmit={async (values, { setSubmitting, resetForm }) => {
               await putUserMetadataMe({
-                languages: values.languages.map(
-                  (id) => languages.find((lang) => lang.id === id)!
+                languages: values.languages.map((id) =>
+                  languages.find((lang) => lang.id === id)!
                 ),
               });
               setMetadata((await getUserMetadataMe()) as IUserMetadata);
