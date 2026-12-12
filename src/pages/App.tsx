@@ -94,7 +94,6 @@ import { useRootStore } from "../stores/root";
 import { observer } from "mobx-react-lite";
 import { IUserMetadata } from "../stores/user";
 import { fontFaceOverride, fontList } from "../utils/fonts";
-import { WebpMachine } from "webp-hero";
 import BondsHonorList from "./honor/BondsHonorList";
 
 const CardList = lazy(() => import("./card/CardList"));
@@ -161,9 +160,6 @@ if (import.meta.env.DEV) {
 }
 
 const drawerWidth = 240;
-
-const webpMachine = new WebpMachine();
-webpMachine.polyfillDocument();
 
 interface IListItemLinkProps {
   icon?: React.ReactElement;

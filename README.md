@@ -46,14 +46,6 @@ Instead, it will copy all the configuration files and the transitive dependencie
 
 You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
 
-### `npm run exti18n`
-
-Use `i18next-parser` to extract `i18next` json file from code automatically with configuration file `i18next-parser.config.js`.
-
-Generated json files are located in `public/locales/{lang}/{namespace}.json`.
-
-Learn more about [i18next](https://www.i18next.com/) and [react-i18next](https://react.i18next.com/).
-
 ### `npm run lint`
 
 Lint and format codes by `eslint`.

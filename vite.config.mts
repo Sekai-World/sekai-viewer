@@ -30,7 +30,6 @@ const packageChunkNames = new Map<string, string>([
   ["@mui/lab", "vendor-mui-lab"],
   ["@mui/x-data-grid", "vendor-mui-data-grid"],
   ["@mui/x-date-pickers", "vendor-mui-date-pickers"],
-  ["webp-hero", "vendor-webp-hero"],
   ["@huggingface/transformers", "vendor-huggingface-transformers"],
   ["onnxruntime-web", "vendor-onnxruntime"],
   ["onnxruntime-common", "vendor-onnxruntime"],
