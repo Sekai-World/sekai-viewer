@@ -49,7 +49,7 @@ import {
 } from "react-json-view-lite";
 import "react-json-view-lite/dist/index.css";
 import AudioPlayer from "./music/AudioPlayer";
-import { saveAs } from "file-saver";
+import { saveFile } from "../utils/saveFile";
 import { FixedSizeList, ListOnItemsRenderedProps } from "react-window";
 import AutoSizer from "react-virtualized-auto-sizer";
 import { useRootStore } from "../stores/root";
@@ -221,7 +221,7 @@ const AssetPreview: React.FC<{ filePath: string } & DialogProps> = ({
         </IconButton>
         <IconButton
           onClick={() => {
-            saveAs(url, filePath.split("/").slice(-1)[0]);
+            void saveFile(url, filePath.split("/").slice(-1)[0]);
           }}
         >
           <CloudDownload />

@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 import { createRoot } from "react-dom/client";
-import TagManager from "react-gtm-module";
 
 import App from "./pages/App";
 // import * as serviceWorker from "./serviceWorker";
@@ -13,10 +12,9 @@ import "./index.css";
 // import { UserMetadatumModel, UserModel } from "./strapi-model";
 import AppSkeleton from "./pages/AppSkeleton";
 import { rootStore, RootStoreProvider } from "./stores/root";
+import { initGoogleTagManager } from "./utils/gtm";
 
-TagManager.initialize({
-  gtmId: "GTM-NFC6SW2",
-});
+initGoogleTagManager("GTM-NFC6SW2");
 
 // window.isChinaMainland = false;
 

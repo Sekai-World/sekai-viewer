@@ -19,7 +19,6 @@ import {
   Toolbar,
   Tooltip,
 } from "@mui/material";
-import fscreen from "fscreen";
 import type { Cubism4InternalModel } from "@sekai-world/pixi-live2d-display-mulmotion";
 
 interface Live2DToolbarProps {
@@ -83,7 +82,7 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
           {isFullscreen ? (
             <IconButton
               disabled={!fullScreenEnabled}
-              onClick={() => fscreen.exitFullscreen()}
+              onClick={() => document.exitFullscreen()}
               size="large"
             >
               <FullscreenExit fontSize="inherit" />
@@ -91,9 +90,7 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
           ) : (
             <IconButton
               disabled={!fullScreenEnabled}
-              onClick={() =>
-                wrapElement && fscreen.requestFullscreen(wrapElement)
-              }
+              onClick={() => wrapElement && wrapElement.requestFullscreen()}
               size="medium"
             >
               <Fullscreen fontSize="inherit" />
