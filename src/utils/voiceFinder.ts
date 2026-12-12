@@ -20,6 +20,9 @@ export const getVoiceListElements = async function (
   token?: string
 ) {
   const parser = new XMLParser({
+    // S3 listings escape ' and " in keys as numeric entities, which
+    // fast-xml-parser 5 decodes only with htmlEntities.
+    htmlEntities: true,
     isArray: (name) => {
       if (["CommonPrefixes", "Contents"].includes(name)) return true;
       return false;

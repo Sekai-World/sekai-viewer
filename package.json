@@ -30,7 +30,7 @@
     "clsx": "^2.1.1",
     "cron": "^1.8.3",
     "dayjs": "^1.11.23",
-    "fast-xml-parser": "^4.5.7",
+    "fast-xml-parser": "^5.12.1",
     "file-saver": "^2.0.5",
     "formik": "^2.4.9",
     "formik-mui": "5.0.0-alpha.0",
