@@ -8,9 +8,7 @@ import React, {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import MarkdownIt from "markdown-it";
-// @ts-expect-error missing type definition
-import MarkdownItCollapsible from "markdown-it-collapsible";
+import { createMarkdownParser } from "../../utils/markdown";
 import MdEditor from "react-markdown-editor-lite";
 import "react-markdown-editor-lite/lib/index.css";
 import { AnnouncementModel, UserMetadatumModel } from "../../strapi-model";
@@ -34,10 +32,7 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
 
   const mdParser = useMemo(
-    () =>
-      new MarkdownIt({ linkify: true, typographer: true }).use(
-        MarkdownItCollapsible
-      ),
+    () => createMarkdownParser({ collapsible: true }),
     []
   );
 

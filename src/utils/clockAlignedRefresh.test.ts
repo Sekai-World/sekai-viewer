@@ -89,22 +89,22 @@ describe("getNextClockAlignedDate", () => {
     );
     expectCronEquivalent(
       "10 */3 * * * *",
-      new Date(2025, 10, 2, 1, 59, 59, 999),
-      3,
-      10
-    );
-    expectCronEquivalent(
-      "*/30 * * * *",
-      new Date(2025, 10, 2, 1, 59, 59, 999),
-      30,
-      0
-    );
-    expectCronEquivalent(
-      "10 */3 * * * *",
       new Date("2025-11-02T06:00:00.000Z"),
       3,
       10
     );
+  });
+
+  it("skips the repeated fall-back hour as cron@1.8.3 did", () => {
+    // Once the first 01:xx EDT copy has passed, the second (EST) copy is
+    // skipped. cron 2+ no longer does that, so these are pinned values.
+    process.env.TZ = "America/New_York";
+    expect(
+      getNextClockAlignedDate(new Date(2025, 10, 2, 1, 59, 59, 999), 3, 10)
+    ).toEqual(new Date("2025-11-02T07:00:10.000Z"));
+    expect(
+      getNextClockAlignedDate(new Date(2025, 10, 2, 1, 59, 59, 999), 30, 0)
+    ).toEqual(new Date("2025-11-02T07:00:00.000Z"));
   });
 
   it("rejects invalid timer cadence", () => {
