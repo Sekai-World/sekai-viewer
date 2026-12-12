@@ -16,9 +16,7 @@ import {
 } from "@mui/material";
 import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import MarkdownIt from "markdown-it";
-// @ts-expect-error missing type
-import MarkdownItCollapsible from "markdown-it-collapsible";
+import { createMarkdownParser } from "../../../utils/markdown";
 import MdEditor from "react-markdown-editor-lite";
 import "react-markdown-editor-lite/lib/index.css";
 import {
@@ -71,10 +69,7 @@ const Announcement: React.FC<{
 
   const [sourceModel, contentId] = useMemo(() => slug.split(":"), [slug]);
   const mdParser = useMemo(
-    () =>
-      new MarkdownIt({ linkify: true, typographer: true }).use(
-        MarkdownItCollapsible
-      ),
+    () => createMarkdownParser({ collapsible: true }),
     []
   );
 

@@ -7,7 +7,7 @@ import {
   Typography,
 } from "@mui/material";
 import { Report, ThumbUp } from "@mui/icons-material";
-import MarkdownIt from "markdown-it";
+import { createMarkdownParser } from "../../utils/markdown";
 import React, { useMemo, useState } from "react";
 // import { useTranslation } from "react-i18next";
 import MdEditor from "react-markdown-editor-lite";
@@ -18,10 +18,7 @@ const CommentBlock: React.FC<{
   onThumbsUp?: (id: number) => Promise<void>;
   onReport?: (id: number) => Promise<void>;
 }> = ({ comment, onThumbsUp, onReport }) => {
-  const mdParser = useMemo(
-    () => new MarkdownIt({ linkify: true, typographer: true }),
-    []
-  );
+  const mdParser = useMemo(() => createMarkdownParser(), []);
 
   const [points, setPoints] = useState(comment.points || 0);
 

@@ -15,7 +15,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import MarkdownIt from "markdown-it";
+import { createMarkdownParser } from "../../utils/markdown";
 import React, { Fragment, useEffect, useMemo, useState } from "react";
 import MdEditor, { Plugins } from "react-markdown-editor-lite";
 import "react-markdown-editor-lite/lib/index.css";
@@ -40,10 +40,7 @@ const Comment: React.FC<{
   const { postComment, postCommentAbuse, getComments } = useStrapi(jwtToken);
   const { showSuccess } = useAlertSnackbar();
 
-  const mdParser = useMemo(
-    () => new MarkdownIt({ linkify: true, typographer: true }),
-    []
-  );
+  const mdParser = useMemo(() => createMarkdownParser(), []);
   const [comments, setComments] = useState<CommentModel[]>([]);
 
   useEffect(() => {
