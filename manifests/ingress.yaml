@@ -14,7 +14,7 @@ spec:
         paths:
           - backend:
               service:
-                name: frontend
+                name: frontend-active
                 port:
                   number: 80
             path: /

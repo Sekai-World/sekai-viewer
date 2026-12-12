@@ -90,12 +90,12 @@ jobs:
           ref: ${{github.event.after}}
           repository: ${{github.repository}}
           path: repo
-      - name: Update deployment.yaml, commit and push
+      - name: Update rollout.yaml, commit and push
         working-directory: ./repo
         run: |
-          sed -i "s/zot.dna.moe\/sekai-viewer:.*$/zot.dna.moe\/sekai-viewer:${{ steps.meta.outputs.version }}/g" manifests/deployment.yaml
+          sed -i "s/zot.dna.moe\/sekai-viewer:.*$/zot.dna.moe\/sekai-viewer:${{ steps.meta.outputs.version }}/g" manifests/rollout.yaml
           git config --global user.email "actions@github.com"
           git config --global user.name "GitHub Actions"
-          git add manifests/deployment.yaml
-          git commit -m "Update deployment.yaml to version ${{ steps.meta.outputs.version }}"
+          git add manifests/rollout.yaml
+          git commit -m "Update rollout.yaml to version ${{ steps.meta.outputs.version }}"
           git push origin HEAD:deploy -f
