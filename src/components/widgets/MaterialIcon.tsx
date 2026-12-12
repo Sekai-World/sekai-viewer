@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Image from "mui-image";
+import Image from "../helpers/Image";
 import { Grid, Typography } from "@mui/material";
 import { getRemoteAssetURL } from "../../utils";
 

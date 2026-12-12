@@ -1,6 +1,6 @@
 import { Grid } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
-import Image from "mui-image";
+import Image from "../helpers/Image";
 import {
   IResourceBoxInfo,
   ICompactResourceBoxDetail,

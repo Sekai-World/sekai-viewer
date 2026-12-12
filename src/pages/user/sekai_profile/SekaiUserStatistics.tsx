@@ -20,7 +20,7 @@ import {
 } from "@mui/material";
 import React, { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Image from "mui-image";
+import Image from "../../../components/helpers/Image";
 import { charaIcons } from "../../../utils/resources";
 import DegreeImage from "../../../components/widgets/DegreeImage";
 import {

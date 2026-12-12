@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
-import Image, { ImageProps } from "mui-image";
+import Image, { ImageProps } from "./Image";
 import { getRemoteAssetURL, useIntersectionObserver } from "../../utils";
 import { ServerRegion } from "../../types.d";
 

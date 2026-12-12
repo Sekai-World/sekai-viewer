@@ -2,7 +2,7 @@ import { Divider, Grid, Paper, Typography } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import Image from "mui-image";
+import Image from "../components/helpers/Image";
 import {
   IGameChara,
   IMusicInfo,

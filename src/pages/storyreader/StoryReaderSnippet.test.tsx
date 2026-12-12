@@ -15,7 +15,7 @@ vi.mock("../../utils/resources", () => ({
   chibiIcons: { ChibiIcon1: "chibi-icon.png" },
 }));
 
-vi.mock("mui-image", () => ({
+vi.mock("../../components/helpers/Image", () => ({
   default: (props: { src?: string; alt?: string }) =>
     React.createElement("img", { src: props.src, alt: props.alt }),
 }));

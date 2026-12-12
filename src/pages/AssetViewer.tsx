@@ -40,7 +40,7 @@ import FileMusic from "~icons/mdi/file-music";
 import DotsHorizontal from "~icons/mdi/dots-horizontal";
 import { useLocation, Link as RouterLink } from "react-router-dom";
 import { useToggle } from "../utils";
-import Image from "mui-image";
+import Image from "../components/helpers/Image";
 import {
   JsonView,
   defaultStyles,

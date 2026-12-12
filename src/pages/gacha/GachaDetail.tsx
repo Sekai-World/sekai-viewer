@@ -18,7 +18,7 @@ import {
   TableCell,
   DialogProps,
 } from "@mui/material";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { TabContext } from "@mui/lab";
 import React, { Fragment, useCallback, useLayoutEffect, useState } from "react";
 import { useParams } from "react-router-dom";

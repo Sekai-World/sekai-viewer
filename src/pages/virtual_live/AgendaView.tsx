@@ -6,7 +6,7 @@ import { IVirtualLiveInfo } from "../../types.d";
 import { getRemoteAssetURL } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";
 import SpoilerCard from "../../components/helpers/SpoilerCard";

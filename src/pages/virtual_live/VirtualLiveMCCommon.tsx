@@ -1,6 +1,6 @@
 import { Avatar, Chip, Grid, Typography } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { useTranslation } from "react-i18next";
 import {
   CharacterSpawnEvent,

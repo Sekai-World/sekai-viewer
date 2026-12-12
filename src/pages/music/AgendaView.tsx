@@ -12,7 +12,7 @@ import {
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { charaIcons } from "../../utils/resources";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";

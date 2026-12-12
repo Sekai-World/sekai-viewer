@@ -40,7 +40,7 @@ import { OpenInNew } from "@mui/icons-material";
 import AudioPlayer from "../music/AudioPlayer";
 import AgendaView from "../virtual_live/AgendaView";
 // import AdSense from "../../components/blocks/AdSense";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { useStrapi } from "../../utils/apiClient";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import Comment from "../comment/Comment";

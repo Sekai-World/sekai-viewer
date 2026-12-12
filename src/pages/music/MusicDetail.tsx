@@ -56,7 +56,7 @@ import ResourceBox from "../../components/widgets/ResourceBox";
 import AudioPlayer from "./AudioPlayer";
 import { Howl } from "howler";
 import { saveFile } from "../../utils/saveFile";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { useStrapi } from "../../utils/apiClient";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import Comment from "../comment/Comment";

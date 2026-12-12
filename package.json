@@ -46,7 +46,6 @@
     "mobx": "^7.1.8",
     "mobx-react-lite": "^5.1.4",
     "mobx-state-tree": "^9.0.4",
-    "mui-image": "^1.0.9",
     "notistack": "^2.0.8",
     "openai": "^7.72.0",
     "pixi.js": "^7.4.3",

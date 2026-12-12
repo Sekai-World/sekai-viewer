@@ -2,7 +2,7 @@ import { Avatar, Divider, Grid, Paper, Typography } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import { IGameCharaUnit, IVirtualLiveInfo } from "../../types.d";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
