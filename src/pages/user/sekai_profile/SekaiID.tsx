@@ -21,7 +21,7 @@ import { Field, Form, Formik } from "formik";
 import { TextField } from "formik-mui";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Carousel from "react-material-ui-carousel";
+import StepCarousel from "../../../components/helpers/StepCarousel";
 import { useStrapi } from "../../../utils/apiClient";
 import DegreeImage from "../../../components/widgets/DegreeImage";
 import { useAlertSnackbar, useToggle } from "../../../utils";
@@ -43,7 +43,7 @@ const VerifyDialog: React.FC<
 
   return (
     <Dialog {...dialogProps} fullWidth>
-      <Carousel swipe autoPlay={false}>
+      <StepCarousel>
         <DialogContent>
           <CardMedia
             image={`${
@@ -100,7 +100,7 @@ const VerifyDialog: React.FC<
             </Typography>
           </DialogContentText>
         </DialogContent>
-      </Carousel>
+      </StepCarousel>
       <DialogActions>
         <Button variant="contained" onClick={onVerifyClick}>
           {t("user:profile.label.sekai_id_verify")}
