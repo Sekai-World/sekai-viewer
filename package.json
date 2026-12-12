@@ -42,8 +42,6 @@
     "i18next-fetch-backend": "^8.0.0",
     "idb": "^8.0.4",
     "jszip": "^3.10.2",
-    "lamejs": "^1.2.1",
-    "localforage": "^1.10.0",
     "markdown-it": "^15.0.3",
     "markdown-it-collapsible": "^2.0.2",
     "marvinj-ts": "^0.2.1",
@@ -72,8 +70,7 @@
     "swr": "^2.5.1",
     "tesseract.js": "5.0.5",
     "use-debounce": "^10.1.1",
-    "uuid": "^14.0.3",
-    "webp-hero": "0.0.2"
+    "uuid": "^14.0.3"
   },
   "scripts": {
     "preinstall": "npx only-allow pnpm",
@@ -81,14 +78,12 @@
     "build": "vite build",
     "test": "vitest run",
     "serve": "vite preview",
-    "exti18n": "i18next -c ./i18next-parser.config.js -s",
     "lint": "eslint 'src/**/*.{js,ts,tsx}'",
     "lint:fix": "eslint --fix 'src/**/*.{js,ts,tsx}'",
     "release": "standard-version",
     "release:minor": "standard-version --release-as minor",
     "release:patch": "standard-version --release-as patch",
     "release:major": "standard-version --release-as major",
-    "analyze": "source-map-explorer 'build/static/js/*.js'",
     "prepare": "husky"
   },
   "browserslist": {
@@ -131,12 +126,10 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
-    "i18next-parser": "^4.7.0",
     "jsdom": "^31.2.0",
     "msw": "^3.0.10",
     "nano-staged": "^1.0.2",
     "prettier": "^3.10.2",
-    "source-map-explorer": "^2.5.3",
     "standard-version": "^9.5.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
