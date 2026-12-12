@@ -89,9 +89,6 @@ importers:
       formik:
         specifier: ^2.4.9
         version: 2.4.9(@types/react@18.3.32)(react@18.3.1)
-      formik-mui:
-        specifier: 5.0.0-alpha.1
-        version: 5.0.0-alpha.1(@mui/material@5.18.0(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(formik@2.4.9(@types/react@18.3.32)(react@18.3.1))(react@18.3.1)(tiny-warning@1.0.3)
       graphology:
         specifier: ^0.26.0
         version: 0.26.0(graphology-types@0.24.8)
@@ -3441,14 +3438,6 @@ packages:
   form-data@4.0.7:
     resolution: {integrity: sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==}
     engines: {node: '>= 6'}
-
-  formik-mui@5.0.0-alpha.1:
-    resolution: {integrity: sha512-sHzrQwAWdVuKOdI0Xe1kCzXSjKXr50Jcot+szLc64SPw06J4DqwXN3GNxbhvfyEBGJBIL36e+cSSbm2i++tqqg==}
-    peerDependencies:
-      '@mui/material': '>5.6.0'
-      formik: '>=2.2.9'
-      react: '>=17.0.2'
-      tiny-warning: '>=1.0.3'
 
   formik@2.4.9:
     resolution: {integrity: sha512-5nI94BMnlFDdQRBY4Sz39WkhxajZJ57Fzs8wVbtsQlm5ScKIR1QLYqv/ultBnobObtlUyxpxoLodpixrsf36Og==}
@@ -8663,13 +8652,6 @@ snapshots:
       es-set-tostringtag: 2.1.0
       hasown: 2.0.4
       mime-types: 2.1.35
-
-  formik-mui@5.0.0-alpha.1(@mui/material@5.18.0(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(formik@2.4.9(@types/react@18.3.32)(react@18.3.1))(react@18.3.1)(tiny-warning@1.0.3):
-    dependencies:
-      '@mui/material': 5.18.0(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react@18.3.1))(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      formik: 2.4.9(@types/react@18.3.32)(react@18.3.1)
-      react: 18.3.1
-      tiny-warning: 1.0.3
 
   formik@2.4.9(@types/react@18.3.32)(react@18.3.1):
     dependencies:
