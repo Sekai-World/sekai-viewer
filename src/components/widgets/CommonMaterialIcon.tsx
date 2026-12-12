@@ -1,6 +1,6 @@
 import { Grid, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import Image from "mui-image";
+import Image from "../helpers/Image";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 
 import { IBoostItem, IGachaTicket, ISkillPracticeTicket } from "../../types";

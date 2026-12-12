@@ -9,7 +9,7 @@ import {
 import { ReleaseCondTrans } from "../../components/helpers/ContentTrans";
 import { Sound, SpecialEffect, Talk } from "./StoryReaderSnippet";
 import MysekaiStoryDisplay from "./MysekaiStoryDisplay";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import ContainerContent from "../../components/styled/ContainerContent";
 import { useAlertSnackbar } from "../../utils";
 

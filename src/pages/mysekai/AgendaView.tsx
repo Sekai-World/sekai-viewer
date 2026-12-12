@@ -25,7 +25,7 @@ import {
   getThumbnailURL,
   getSubGenreName,
 } from "../../utils/mysekaiFixtureUtils";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import AgendaBox from "../../components/styled/AgendaBox";
 import AgendaPaper from "../../components/styled/AgendaPaper";
 import { assetUrl } from "../../utils/urls";

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
-import Image, { ImageProps } from "mui-image";
+import Image, { ImageProps } from "../helpers/Image";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { ICheerfulCarnivalTeam, IEventInfo } from "../../types.d";
 import { useRootStore } from "../../stores/root";

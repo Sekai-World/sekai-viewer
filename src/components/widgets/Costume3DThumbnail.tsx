@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ICompactCostume3DModel, ICostume3DModel } from "../../types";
 import { getRemoteAssetURL, useCachedData, useCompactData } from "../../utils";
-import Image from "mui-image";
+import Image from "../helpers/Image";
 
 type Props = { costumeId: number; unit: string };
 

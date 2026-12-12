@@ -3,7 +3,7 @@ import { IBondsHonorWord } from "../../types";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";
-import Image from "mui-image";
+import Image from "../helpers/Image";
 
 const BondsDegreeWord: React.FC<{
   bondsHonorWordId?: number;

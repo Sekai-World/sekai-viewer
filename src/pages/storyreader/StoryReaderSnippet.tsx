@@ -10,7 +10,7 @@ import {
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { charaIcons, chibiIcons } from "../../utils/resources";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import MoviePlayer from "../../components/blocks/MoviePlayer";
 import AudioPlayButton from "../../components/widgets/AudioPlayButton";
 

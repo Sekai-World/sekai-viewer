@@ -34,7 +34,7 @@ import TabPanelPadding from "../../components/styled/TabPanelPadding";
 import { useCachedData } from "../../utils";
 import { useCharaName } from "../../utils/i18n";
 import { chibiIcons } from "../../utils/resources";
-import Image from "mui-image";
+import Image from "../../components/helpers/Image";
 import {
   IMysekaiFixtureInfo,
   IMysekaiFixtureGenre,
