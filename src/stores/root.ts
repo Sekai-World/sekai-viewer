@@ -78,7 +78,6 @@ const initialState: IRoot = {
       },
 };
 
-// @ts-expect-error mobx-state-tree type not recursive
 export const rootStore = Root.create(initialState);
 onSnapshot(rootStore.user, (snapshot) => {
   localStorage.setItem("authToken", snapshot.token);
