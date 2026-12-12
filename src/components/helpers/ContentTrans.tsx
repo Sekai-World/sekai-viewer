@@ -1,5 +1,5 @@
 import { Grid, Typography, TypographyProps } from "@mui/material";
-import { StringMap, TOptions } from "i18next";
+import { TOptions } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useRootStore } from "../../stores/root";
 import { IGameChara, IReleaseCondition } from "../../types.d";
@@ -11,7 +11,7 @@ export const ContentTrans: React.FC<{
   original: string;
   originalProps?: TypographyProps;
   translatedProps?: TypographyProps;
-  assetTOptions?: string | TOptions<StringMap>;
+  assetTOptions?: string | TOptions;
 }> = ({
   contentKey,
   original,
@@ -55,7 +55,7 @@ export const ContentListTrans: React.FC<{
   format: (content: string[]) => string;
   originalProps?: TypographyProps;
   translatedProps?: TypographyProps;
-  assetTOptions?: string | TOptions<StringMap>;
+  assetTOptions?: string | TOptions;
 }> = ({ content, format, originalProps, translatedProps, assetTOptions }) => {
   const {
     settings: { contentTransMode },
@@ -99,7 +99,7 @@ export const CharaNameTrans: React.FC<{
   characterId: number;
   originalProps?: TypographyProps;
   translatedProps?: TypographyProps;
-  assetTOptions?: string | TOptions<StringMap>;
+  assetTOptions?: string | TOptions;
 }> = ({ characterId, originalProps, translatedProps, assetTOptions }) => {
   const {
     settings: { contentTransMode },
@@ -205,7 +205,7 @@ export const ReleaseCondTrans: React.FC<{
   releaseCondId: number;
   originalProps?: TypographyProps;
   translatedProps?: TypographyProps;
-  assetTOptions?: string | TOptions<StringMap>;
+  assetTOptions?: string | TOptions;
 }> = ({ releaseCondId, originalProps, translatedProps, assetTOptions }) => {
   const [releaseConds] = useCachedData<IReleaseCondition>("releaseConditions");
 
