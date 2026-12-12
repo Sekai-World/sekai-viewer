@@ -55,7 +55,7 @@ import {
 import ResourceBox from "../../components/widgets/ResourceBox";
 import AudioPlayer from "./AudioPlayer";
 import { Howl } from "howler";
-import { saveAs } from "file-saver";
+import { saveFile } from "../../utils/saveFile";
 import Image from "mui-image";
 import { useStrapi } from "../../utils/apiClient";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
@@ -471,10 +471,13 @@ const MusicDetail: React.FC<unknown> = observer(() => {
         const buf = await (await fetch(src)).arrayBuffer();
         const trimmed = trimMP3(buf, music.fillerSec);
         if (trimmed)
-          saveAs(await addID3Tags(trimmed, music, vocals, coverImage), fn);
+          await saveFile(
+            await addID3Tags(trimmed, music, vocals, coverImage),
+            fn
+          );
       } else if (format === "mp3") {
         const buf = await (await fetch(src)).arrayBuffer();
-        saveAs(await addID3Tags(buf, music, vocals, coverImage), fn);
+        await saveFile(await addID3Tags(buf, music, vocals, coverImage), fn);
       } else if (format === "flac") {
         try {
           const buf = await (await fetch(src)).arrayBuffer();
@@ -482,13 +485,16 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             trimSilence && vocalPreviewVal === "1"
               ? (trimFlac(buf, music.fillerSec) ?? buf)
               : buf;
-          saveAs(await addFlacTags(body, music, vocals, coverImage), fn);
+          await saveFile(
+            await addFlacTags(body, music, vocals, coverImage),
+            fn
+          );
         } catch (err) {
           console.warn(err);
-          saveAs(src, fn);
+          await saveFile(src, fn);
         }
       } else {
-        saveAs(src, fn);
+        await saveFile(src, fn);
       }
     },
     [

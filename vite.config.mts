@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import loadVersion from "vite-plugin-package-version";
+import { readFileSync } from "node:fs";
 import svgr from "vite-plugin-svgr";
 import Icons from "unplugin-icons/vite";
 import { VitePWA } from "vite-plugin-pwa";
@@ -53,7 +53,14 @@ const vendorChunkName = (id: string): string | undefined => {
   return `vendor-pixi-${pixiPackage}`;
 };
 
+const packageVersion = JSON.parse(
+  readFileSync(new URL("./package.json", import.meta.url), "utf8")
+).version as string;
+
 export default defineConfig({
+  define: {
+    "import.meta.env.PACKAGE_VERSION": JSON.stringify(packageVersion),
+  },
   build: {
     outDir: "build",
     rolldownOptions: {
@@ -75,7 +82,6 @@ export default defineConfig({
   plugins: [
     react(),
     svgr(),
-    loadVersion(),
     Icons({
       autoInstall: true,
       compiler: "jsx",

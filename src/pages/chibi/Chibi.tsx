@@ -40,7 +40,7 @@ import ChibiStage from "./ChibiStage";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import { useAlertSnackbar } from "../../utils";
 
-import { saveAs } from "file-saver";
+import { saveFile } from "../../utils/saveFile";
 import dayjs from "dayjs";
 
 const ChibiView: React.FC<unknown> = () => {
@@ -249,7 +249,7 @@ const ChibiView: React.FC<unknown> = () => {
       setIsCapture(true);
       const blob = await stage.current.player.screenshot();
       if (blob)
-        saveAs(
+        await saveFile(
           blob,
           `SekaiBestChibi-${dayjs().format("YYYY-MM-DD-HH-mm-ss")}.png`
         );
@@ -306,7 +306,7 @@ const ChibiView: React.FC<unknown> = () => {
         try {
           const blob = await stage.current.player.recording(recordOptions);
           if (blob)
-            saveAs(
+            await saveFile(
               blob,
               `SekaiBestChibi-${dayjs().format("YYYY-MM-DD-HH-mm-ss")}${FileTypeInfo[targetType].ext}`
             );

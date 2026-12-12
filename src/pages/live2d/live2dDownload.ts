@@ -1,5 +1,5 @@
 import Axios from "axios";
-import { saveAs } from "file-saver";
+import { saveFile } from "../../utils/saveFile";
 import JSZip from "jszip";
 import type { ILive2DModelData, ILive2dModelListElement } from "../../types.d";
 import { getModelData } from "../../utils/live2dLoader";
@@ -232,7 +232,7 @@ export async function packLive2DModel({
   onProgress(90, getMessage("live2d:pack_progress.generate_zip"));
   const content = await zip.generateAsync({ type: "blob" });
   onProgress(100, getMessage("live2d:pack_progress.generate_zip"));
-  saveAs(content, `${modelName}.zip`);
+  await saveFile(content, `${modelName}.zip`);
 
   return { skippedMotions };
 }

@@ -20,8 +20,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { Stage } from "@pixi/react";
-import { saveAs } from "file-saver";
-import fscreen from "fscreen";
+import { saveFile } from "../../utils/saveFile";
 import { useTranslation } from "react-i18next";
 import ContainerContent from "../../components/styled/ContainerContent";
 import TypographyHeader from "../../components/styled/TypographyHeader";
@@ -92,7 +91,7 @@ const Live2DView: React.FC<unknown> = () => {
   const [stageWidth, setStageWidth] = useState(0);
   const [stageHeight, setStageHeight] = useState(0);
 
-  const fullScreenEnabled = fscreen.fullscreenEnabled;
+  const fullScreenEnabled = document.fullscreenEnabled;
 
   const updateSize = useCallback(() => {
     if (wrap.current && modelData) {
@@ -144,11 +143,11 @@ const Live2DView: React.FC<unknown> = () => {
   useLayoutEffect(() => {
     let handler: (e?: Event) => void;
     if (fullScreenEnabled) {
-      handler = () => setIsFullscreen(!!fscreen.fullscreenElement);
-      fscreen.addEventListener("fullscreenchange", handler);
+      handler = () => setIsFullscreen(!!document.fullscreenElement);
+      document.addEventListener("fullscreenchange", handler);
     }
     return () => {
-      if (handler) fscreen.removeEventListener("fullscreenchange", handler);
+      if (handler) document.removeEventListener("fullscreenchange", handler);
     };
   }, [fullScreenEnabled]);
 
@@ -243,7 +242,7 @@ const Live2DView: React.FC<unknown> = () => {
       app.renderer.extract
         .image(imageThis, "image/png", 1.0)
         .then((image: HTMLImageElement) => {
-          saveAs(
+          void saveFile(
             image.src,
             `${modelName}-${new Date().toISOString().split("T", 1)[0]}.png`
           );
