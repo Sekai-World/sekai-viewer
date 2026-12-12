@@ -1,0 +1,64 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  labels:
+    app: frontend
+  name: frontend
+  namespace: sekai-viewer
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: frontend
+  # Blue/green: frontend-active switches to the new pods only once all of them
+  # are ready, so there is no downtime and old and new versions never take new
+  # requests together (mixed versions blanked the site during the 1.21.8
+  # rollout). Old pods stay 30 s after the switch for in-flight requests.
+  strategy:
+    blueGreen:
+      activeService: frontend-active
+      autoPromotionEnabled: true
+      scaleDownDelaySeconds: 30
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      # nodeSelector:
+      #   nodegroup: contabo
+      containers:
+      - image: zot.dna.moe/sekai-viewer:1.21.9
+        name: frontend
+        ports:
+        - containerPort: 80
+          name: http
+        resources:
+          requests:
+            cpu: 100m
+            memory: 50Mi
+          limits:
+            cpu: 500m
+            memory: 300Mi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /
+            port: 80
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      imagePullSecrets:
+        - name: registry-credentials
