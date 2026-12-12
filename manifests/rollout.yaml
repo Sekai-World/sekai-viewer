@@ -1,8 +1,6 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
-  annotations:
-    reloader.stakater.com/search: "true"
   labels:
     app: frontend
   name: frontend
@@ -12,11 +10,15 @@ spec:
   selector:
     matchLabels:
       app: frontend
-  # Recreate stops every old pod before new ones start. With RollingUpdate,
-  # index.html from a new pod could send chunk requests to an old pod that
-  # lacks them, which blanked the site during the 1.21.8 rollout.
+  # Blue/green: frontend-active switches to the new pods only once all of them
+  # are ready, so there is no downtime and old and new versions never take new
+  # requests together (mixed versions blanked the site during the 1.21.8
+  # rollout). Old pods stay 30 s after the switch for in-flight requests.
   strategy:
-    type: Recreate
+    blueGreen:
+      activeService: frontend-active
+      autoPromotionEnabled: true
+      scaleDownDelaySeconds: 30
   template:
     metadata:
       labels:
