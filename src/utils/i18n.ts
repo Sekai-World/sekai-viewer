@@ -3,6 +3,7 @@ import i18n, { TOptions } from "i18next";
 import { initReactI18next } from "react-i18next";
 import fetchBackend from "i18next-fetch-backend";
 import detector from "i18next-browser-languagedetector";
+import { parseWithV3Plurals } from "./i18nV3Plurals";
 import { useCallback } from "react";
 import { useCachedData } from ".";
 import { ContentTransModeType, IGameChara } from "../types";
@@ -19,6 +20,7 @@ export async function initGlobalI18n() {
     .init({
       backend: {
         loadPath: import.meta.env.VITE_JSON_DOMAIN_WW + "/{{lng}}/{{ns}}.json",
+        parse: parseWithV3Plurals,
       },
       defaultNS: "common",
       fallbackLng: {
@@ -132,7 +134,10 @@ export function useAssetI18n() {
   } = useRootStore();
   const assetT = useCallback(
     (key: string, original: string, options?: string | TOptions): string => {
-      const translated = assetI18n.t(key, options);
+      const translated =
+        typeof options === "string"
+          ? assetI18n.t(key, options)
+          : assetI18n.t(key, options ?? {});
       return translated === key.split(":")[1] ? original : translated;
     },
     []

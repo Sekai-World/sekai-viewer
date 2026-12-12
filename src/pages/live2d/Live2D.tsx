@@ -39,6 +39,12 @@ import { Live2DModelDownloadError, packLive2DModel } from "./live2dDownload";
 
 const Live2DView: React.FC<unknown> = () => {
   const { t } = useTranslation();
+  // The download helper and toolbar take a plain (key, options?) function.
+  const getMessage = useCallback(
+    (key: string, options?: Record<string, string | number>) =>
+      t(key, options ?? {}),
+    [t]
+  );
   const theme = useTheme();
 
   const [selectedModelItem, setSelectedModelItem] =
@@ -196,7 +202,7 @@ const Live2DView: React.FC<unknown> = () => {
       const { skippedMotions } = await packLive2DModel({
         modelItem: selectedModelItem,
         modelName,
-        getMessage: t,
+        getMessage,
         onProgress: (nextProgress, nextWords) => {
           setProgress(nextProgress);
           setProgressWords(nextWords);
@@ -220,7 +226,7 @@ const Live2DView: React.FC<unknown> = () => {
       setProgress(0);
       setProgressWords("");
     }
-  }, [modelName, selectedModelItem, t]);
+  }, [getMessage, modelName, selectedModelItem]);
 
   const handleScreenshot = useCallback(() => {
     if (stage.current && live2dModel.current) {
@@ -421,7 +427,7 @@ const Live2DView: React.FC<unknown> = () => {
             selectedExpression={selectedExpression}
             selectedMotion={selectedMotion}
             selectedParameter={selectedParameter}
-            t={t}
+            t={getMessage}
             wrapElement={wrap.current}
             onApplyExpression={handleApplyExpression}
             onApplyMotion={handleApplyMotion}
