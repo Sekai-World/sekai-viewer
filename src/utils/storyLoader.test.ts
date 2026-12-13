@@ -4,7 +4,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { SnippetAction } from "../types.d";
 import { fixVoiceUrl } from "./voiceFinder";
 import { useMediaUrlForLive2D } from "./storyLoader";
-import type { IScenarioInfo, IScenarioData } from "../types.d";
+import type { IScenarioData } from "../types.d";
+import type { IScenarioInfo } from "./storyLoader";
 
 vi.mock("./index", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./index")>()),
