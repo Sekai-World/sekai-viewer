@@ -5,6 +5,7 @@ import {
   Grid,
   Paper,
   Slider,
+  SliderProps,
   Tab,
   Tabs,
   Typography,
@@ -92,6 +93,168 @@ const BoxSliderContainer = styled(Box)(({ theme }) => ({
     paddingRight: theme.spacing(5),
   },
 }));
+
+const SliderRow: React.FC<{
+  label: React.ReactNode;
+  value: number;
+  onChange: (value: number) => void;
+  min: number;
+  max?: number;
+  marks?: SliderProps["marks"];
+}> = ({ label, value, onChange, min, max, marks }) => (
+  <Grid
+    item
+    container
+    xs={12}
+    alignItems="center"
+    justifyContent="space-between"
+  >
+    <Grid item xs={12} md={2}>
+      <TypographyCaption>{label}</TypographyCaption>
+    </Grid>
+    <Grid item xs={12} md={9}>
+      <BoxSliderContainer>
+        <Slider
+          value={value}
+          onChange={(e, value) => onChange(value as number)}
+          valueLabelDisplay="auto"
+          step={1}
+          min={min}
+          max={max}
+          marks={marks}
+        />
+      </BoxSliderContainer>
+    </Grid>
+  </Grid>
+);
+
+const CardEpisodePanel: React.FC<{
+  value: string;
+  episode: ICardEpisode;
+  defaultRewardResourceBoxId: number;
+  characterId: number;
+  cardId: number;
+}> = ({ value, episode, defaultRewardResourceBoxId, characterId, cardId }) => {
+  const { t } = useTranslation();
+
+  return (
+    <TabPanelPadding value={value}>
+      <Grid container direction="column">
+        <Grid
+          container
+          direction="row"
+          wrap="nowrap"
+          justifyContent="space-between"
+          alignItems="center"
+        >
+          <Grid item xs={2}>
+            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
+              {t("common:releaseCondition")}
+            </Typography>
+          </Grid>
+          <Grid item xs={8} container justifyContent="flex-end">
+            <ReleaseCondTrans
+              releaseCondId={episode.releaseConditionId}
+              originalProps={{ align: "right" }}
+              translatedProps={{ align: "right" }}
+            />
+          </Grid>
+        </Grid>
+        <Divider style={{ margin: "1% 0" }} />
+        <Grid
+          container
+          direction="row"
+          wrap="nowrap"
+          justifyContent="space-between"
+          alignItems="center"
+        >
+          <Grid item xs={2}>
+            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
+              {t("common:releaseCosts")}
+            </Typography>
+          </Grid>
+          <Grid item xs={10}>
+            <Grid container spacing={1} justifyContent="flex-end">
+              {episode.costs.map((c, idx) => (
+                <Grid key={`episode-cost-${idx}`} item>
+                  <MaterialIcon
+                    materialId={c.resourceId}
+                    quantity={c.quantity}
+                    justify="center"
+                  />
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+        </Grid>
+        <Divider style={{ margin: "1% 0" }} />
+        <Grid
+          container
+          direction="row"
+          wrap="nowrap"
+          justifyContent="space-between"
+          alignItems="center"
+        >
+          <Grid item xs={2}>
+            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
+              {t("common:rewards")}
+            </Typography>
+          </Grid>
+          <Grid item xs={10}>
+            <Grid container spacing={1} justifyContent="flex-end">
+              {(
+                episode.rewardResourceBoxIds || [defaultRewardResourceBoxId]
+              ).map((id) => (
+                <Grid key={`episode-reward-${id}`} item>
+                  <ResourceBox
+                    resourceBoxId={id}
+                    resourceBoxPurpose="episode_reward"
+                    justifyContent="center"
+                    key={id}
+                  />
+                </Grid>
+              ))}
+            </Grid>
+          </Grid>
+        </Grid>
+        <Divider style={{ margin: "1% 0" }} />
+        <Grid
+          container
+          direction="row"
+          wrap="nowrap"
+          justifyContent="space-between"
+          alignItems="center"
+        >
+          <Grid item xs={8}>
+            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
+              {t("common:storyReader")}
+            </Typography>
+          </Grid>
+          <Grid item container justifyContent="flex-end">
+            <LinkNoDecoration
+              to={`/storyreader/cardStory/${characterId}/${cardId}/${episode.id}`}
+            >
+              <Grid container alignItems="center">
+                <Typography variant="subtitle1">{t("common:text")}</Typography>
+                <OpenInNew />
+              </Grid>
+            </LinkNoDecoration>
+            <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />
+            <LinkNoDecoration
+              to={`/storyreader-live2d/cardStory/${characterId}/${cardId}/${episode.id}`}
+            >
+              <Grid container alignItems="center">
+                <Typography variant="subtitle1">Live2D</Typography>
+                <OpenInNew />
+              </Grid>
+            </LinkNoDecoration>
+          </Grid>
+        </Grid>
+        <Divider style={{ margin: "1% 0" }} />
+      </Grid>
+    </TabPanelPadding>
+  );
+};
 
 interface IExtendCardInfo extends ICardInfo {
   maxTrainedLevel?: number;
@@ -1293,96 +1456,41 @@ const CardDetail: React.FC<unknown> = observer(() => {
           <ContainerContent maxWidth="md">
             <PaperContainer>
               <Grid container direction="column" spacing={1}>
-                <Grid
-                  item
-                  container
-                  xs={12}
-                  alignItems="center"
-                  justifyContent="space-between"
-                >
-                  <Grid item xs={12} md={2}>
-                    <TypographyCaption>
-                      {t("card:skillLevel")}
-                    </TypographyCaption>
-                  </Grid>
-                  <Grid item xs={12} md={9}>
-                    <BoxSliderContainer>
-                      <Slider
-                        value={skillLevel}
-                        onChange={(e, value) => setSkillLevel(value as number)}
-                        valueLabelDisplay="auto"
-                        step={1}
-                        min={1}
-                        max={
-                          skill!.skillEffects[0].skillEffectDetails[
-                            skill!.skillEffects[0].skillEffectDetails.length - 1
-                          ].level
-                        }
-                      />
-                    </BoxSliderContainer>
-                  </Grid>
-                </Grid>
+                <SliderRow
+                  label={t("card:skillLevel")}
+                  value={skillLevel}
+                  onChange={setSkillLevel}
+                  min={1}
+                  max={
+                    skill!.skillEffects[0].skillEffectDetails[
+                      skill!.skillEffects[0].skillEffectDetails.length - 1
+                    ].level
+                  }
+                />
                 {charaRankNecessary && (
-                  <Grid
-                    item
-                    container
-                    xs={12}
-                    alignItems="center"
-                    justifyContent="space-between"
-                  >
-                    <Grid item xs={12} md={2}>
-                      <TypographyCaption>
-                        {t("common:characterRank")}
-                      </TypographyCaption>
-                    </Grid>
-                    <Grid item xs={12} md={9}>
-                      <BoxSliderContainer>
-                        <Slider
-                          value={charaRank}
-                          onChange={(e, value) => setCharaRank(value as number)}
-                          valueLabelDisplay="auto"
-                          step={1}
-                          min={1}
-                          max={
-                            charaRanks
-                              .filter(
-                                (chara) =>
-                                  chara.characterId === card.characterId
-                              )
-                              .map((chara) => chara.characterRank)
-                              .sort((a, b) => b - a)[0] || 1
-                          }
-                        />
-                      </BoxSliderContainer>
-                    </Grid>
-                  </Grid>
+                  <SliderRow
+                    label={t("common:characterRank")}
+                    value={charaRank}
+                    onChange={setCharaRank}
+                    min={1}
+                    max={
+                      charaRanks
+                        .filter(
+                          (chara) => chara.characterId === card.characterId
+                        )
+                        .map((chara) => chara.characterRank)
+                        .sort((a, b) => b - a)[0] || 1
+                    }
+                  />
                 )}
                 {unitCountNecessary && (
-                  <Grid
-                    item
-                    container
-                    xs={12}
-                    alignItems="center"
-                    justifyContent="space-between"
-                  >
-                    <Grid item xs={12} md={2}>
-                      <TypographyCaption>
-                        {t("card:unitCount")}
-                      </TypographyCaption>
-                    </Grid>
-                    <Grid item xs={12} md={9}>
-                      <BoxSliderContainer>
-                        <Slider
-                          value={unitCount}
-                          onChange={(e, value) => setUnitCount(value as number)}
-                          valueLabelDisplay="auto"
-                          step={1}
-                          min={0}
-                          max={unitCountMax}
-                        />
-                      </BoxSliderContainer>
-                    </Grid>
-                  </Grid>
+                  <SliderRow
+                    label={t("card:unitCount")}
+                    value={unitCount}
+                    onChange={setUnitCount}
+                    min={0}
+                    max={unitCountMax}
+                  />
                 )}
               </Grid>
             </PaperContainer>
@@ -1483,31 +1591,13 @@ const CardDetail: React.FC<unknown> = observer(() => {
       <ContainerContent maxWidth="md">
         <PaperContainer>
           <Grid container direction="column" spacing={1}>
-            <Grid
-              item
-              container
-              xs={12}
-              alignItems="center"
-              justifyContent="space-between"
-            >
-              <Grid item xs={12} md={2}>
-                <TypographyCaption>
-                  {t("card:masterRankLevel")}
-                </TypographyCaption>
-              </Grid>
-              <Grid item xs={12} md={9}>
-                <BoxSliderContainer>
-                  <Slider
-                    value={masterRank}
-                    onChange={(e, value) => setMasterRank(value as number)}
-                    valueLabelDisplay="auto"
-                    step={1}
-                    min={0}
-                    max={masterLessons.slice(-1)[0].masterRank}
-                  />
-                </BoxSliderContainer>
-              </Grid>
-            </Grid>
+            <SliderRow
+              label={t("card:masterRankLevel")}
+              value={masterRank}
+              onChange={setMasterRank}
+              min={0}
+              max={masterLessons.slice(-1)[0].masterRank}
+            />
           </Grid>
         </PaperContainer>
         <GridOut container direction="column">
@@ -1605,52 +1695,36 @@ const CardDetail: React.FC<unknown> = observer(() => {
       <ContainerContent maxWidth="md">
         <PaperContainer>
           <Grid container direction="column" spacing={1}>
-            <Grid
-              item
-              container
-              xs={12}
-              alignItems="center"
-              justifyContent="space-between"
-            >
-              <Grid item xs={12} md={2}>
-                <TypographyCaption>{t("card:cardLevel")}</TypographyCaption>
-              </Grid>
-              <Grid item xs={12} md={9}>
-                <BoxSliderContainer>
-                  <Slider
-                    value={cardLevel}
-                    onChange={(e, value) => setCardLevel(value as number)}
-                    valueLabelDisplay="auto"
-                    step={1}
-                    min={1}
-                    max={
-                      isTrainableCard && !isBirthdayCard
-                        ? card.maxTrainedLevel
-                        : card.maxNormalLevel
-                    }
-                    marks={
-                      isTrainableCard && !isBirthdayCard
-                        ? [
-                            {
-                              label: t("card:normal"),
-                              value: card.maxNormalLevel,
-                            },
-                            {
-                              label: t("card:trained"),
-                              value: card.maxTrainedLevel!,
-                            },
-                          ]
-                        : [
-                            {
-                              label: t("card:normal"),
-                              value: card.maxNormalLevel,
-                            },
-                          ]
-                    }
-                  />
-                </BoxSliderContainer>
-              </Grid>
-            </Grid>
+            <SliderRow
+              label={t("card:cardLevel")}
+              value={cardLevel}
+              onChange={setCardLevel}
+              min={1}
+              max={
+                isTrainableCard && !isBirthdayCard
+                  ? card.maxTrainedLevel
+                  : card.maxNormalLevel
+              }
+              marks={
+                isTrainableCard && !isBirthdayCard
+                  ? [
+                      {
+                        label: t("card:normal"),
+                        value: card.maxNormalLevel,
+                      },
+                      {
+                        label: t("card:trained"),
+                        value: card.maxTrainedLevel!,
+                      },
+                    ]
+                  : [
+                      {
+                        label: t("card:normal"),
+                        value: card.maxNormalLevel,
+                      },
+                    ]
+              }
+            />
             {!!cardEpisode.length && (
               <Grid
                 item
@@ -1878,264 +1952,20 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   ></Tab>
                 </Tabs>
               </PaperContainer>
-              <TabPanelPadding value="1">
-                <Grid container direction="column">
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:releaseCondition")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={8} container justifyContent="flex-end">
-                      <ReleaseCondTrans
-                        releaseCondId={cardEpisode[0].releaseConditionId}
-                        originalProps={{ align: "right" }}
-                        translatedProps={{ align: "right" }}
-                      />
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:releaseCosts")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={10}>
-                      <Grid container spacing={1} justifyContent="flex-end">
-                        {cardEpisode[0].costs.map((c, idx) => (
-                          <Grid key={`episode-cost-${idx}`} item>
-                            <MaterialIcon
-                              materialId={c.resourceId}
-                              quantity={c.quantity}
-                              justify="center"
-                            />
-                          </Grid>
-                        ))}
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:rewards")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={10}>
-                      <Grid container spacing={1} justifyContent="flex-end">
-                        {(cardEpisode[0].rewardResourceBoxIds || [3]).map(
-                          (id) => (
-                            <Grid key={`episode-reward-${id}`} item>
-                              <ResourceBox
-                                resourceBoxId={id}
-                                resourceBoxPurpose="episode_reward"
-                                justifyContent="center"
-                                key={id}
-                              />
-                            </Grid>
-                          )
-                        )}
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={8}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:storyReader")}
-                      </Typography>
-                    </Grid>
-                    <Grid item container justifyContent="flex-end">
-                      <LinkNoDecoration
-                        to={`/storyreader/cardStory/${card.characterId}/${card.id}/${cardEpisode[0].id}`}
-                      >
-                        <Grid container alignItems="center">
-                          <Typography variant="subtitle1">
-                            {t("common:text")}
-                          </Typography>
-                          <OpenInNew />
-                        </Grid>
-                      </LinkNoDecoration>
-                      <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />
-                      <LinkNoDecoration
-                        to={`/storyreader-live2d/cardStory/${card.characterId}/${card.id}/${cardEpisode[0].id}`}
-                      >
-                        <Grid container alignItems="center">
-                          <Typography variant="subtitle1">Live2D</Typography>
-                          <OpenInNew />
-                        </Grid>
-                      </LinkNoDecoration>
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                </Grid>
-              </TabPanelPadding>
-              <TabPanelPadding value="2">
-                <Grid container direction="column">
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:releaseCondition")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={8} container justifyContent="flex-end">
-                      <ReleaseCondTrans
-                        releaseCondId={cardEpisode[1].releaseConditionId}
-                        originalProps={{ align: "right" }}
-                        translatedProps={{ align: "right" }}
-                      />
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:releaseCosts")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={10}>
-                      <Grid container spacing={1} justifyContent="flex-end">
-                        {cardEpisode[1].costs.map((c, idx) => (
-                          <Grid key={`episode-cost-${idx}`} item>
-                            <MaterialIcon
-                              materialId={c.resourceId}
-                              quantity={c.quantity}
-                              justify="center"
-                            />
-                          </Grid>
-                        ))}
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:rewards")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={10}>
-                      <Grid container spacing={1} justifyContent="flex-end">
-                        {(cardEpisode[1].rewardResourceBoxIds || [4]).map(
-                          (id) => (
-                            <Grid key={`episode-reward-${id}`} item>
-                              <ResourceBox
-                                resourceBoxId={id}
-                                resourceBoxPurpose="episode_reward"
-                                justifyContent="center"
-                                key={id}
-                              />
-                            </Grid>
-                          )
-                        )}
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                  <Grid
-                    container
-                    direction="row"
-                    wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={8}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("common:storyReader")}
-                      </Typography>
-                    </Grid>
-                    <Grid item container justifyContent="flex-end">
-                      <LinkNoDecoration
-                        to={`/storyreader/cardStory/${card.characterId}/${card.id}/${cardEpisode[1].id}`}
-                      >
-                        <Grid container alignItems="center">
-                          <Typography variant="subtitle1">
-                            {t("common:text")}
-                          </Typography>
-                          <OpenInNew />
-                        </Grid>
-                      </LinkNoDecoration>
-                      <Divider orientation="vertical" flexItem sx={{ mx: 1 }} />
-                      <LinkNoDecoration
-                        to={`/storyreader-live2d/cardStory/${card.characterId}/${card.id}/${cardEpisode[1].id}`}
-                      >
-                        <Grid container alignItems="center">
-                          <Typography variant="subtitle1">Live2D</Typography>
-                          <OpenInNew />
-                        </Grid>
-                      </LinkNoDecoration>
-                    </Grid>
-                  </Grid>
-                  <Divider style={{ margin: "1% 0" }} />
-                </Grid>
-              </TabPanelPadding>
+              <CardEpisodePanel
+                value="1"
+                episode={cardEpisode[0]}
+                defaultRewardResourceBoxId={3}
+                characterId={card.characterId}
+                cardId={card.id}
+              />
+              <CardEpisodePanel
+                value="2"
+                episode={cardEpisode[1]}
+                defaultRewardResourceBoxId={4}
+                characterId={card.characterId}
+                cardId={card.id}
+              />
             </TabContext>
           </ContainerContent>
         </Fragment>

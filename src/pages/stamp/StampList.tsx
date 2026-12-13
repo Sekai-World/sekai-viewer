@@ -1,22 +1,4 @@
-import {
-  Avatar,
-  Chip,
-  Collapse,
-  Grid,
-  IconButton,
-  TextField,
-  Tooltip,
-} from "@mui/material";
-import {
-  GetApp,
-  GetAppOutlined,
-  Publish,
-  PublishOutlined,
-  Sort,
-  SortOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-} from "@mui/icons-material";
+import { Chip, Collapse, Grid, TextField } from "@mui/material";
 // import Pound from "~icons/mdi/pound";
 import React, {
   Fragment,
@@ -30,16 +12,16 @@ import { useDebounce } from "use-debounce";
 import { characterSelectReducer } from "../../stores/reducers";
 import { IGameChara, IStampInfo } from "../../types.d";
 import { useCachedData, useLocalStorage, useToggle } from "../../utils";
-import { charaIcons } from "../../utils/resources";
 import GridView from "./GridView";
 import InfiniteScroll from "../../components/helpers/InfiniteScroll";
-import { ToggleButtonGroup, ToggleButton } from "@mui/material";
-import { useAssetI18n, useCharaName } from "../../utils/i18n";
+import { useAssetI18n } from "../../utils/i18n";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
-import TypographyCaption from "../../components/styled/TypographyCaption";
-import clsx from "clsx";
+import FilterRow from "../../components/filter/FilterRow";
+import FilterToggleButton from "../../components/filter/FilterToggleButton";
+import CharaIconFilterGroup from "../../components/filter/CharaIconFilterGroup";
+import { SortTypeToggleGroup } from "../../components/filter/SortToggleBar";
 
 const CHARACTER1_SELECTED_STORAGE_KEY = "stamp-list-filter-chara1";
 const CHARACTER2_SELECTED_STORAGE_KEY = "stamp-list-filter-chara2";
@@ -48,7 +30,6 @@ const ListCard: React.FC<{ data?: IStampInfo }> = GridView;
 
 const StampList: React.FC<unknown> = () => {
   const { t } = useTranslation();
-  const getCharaName = useCharaName();
   const { assetT } = useAssetI18n();
 
   const [stampsCache] = useCachedData<IStampInfo>("stamps");
@@ -254,19 +235,10 @@ const StampList: React.FC<unknown> = () => {
           <Grid item>
             <Grid container spacing={1}>
               <Grid item>
-                <ToggleButtonGroup
+                <SortTypeToggleGroup
                   value={sortType}
-                  color="primary"
-                  exclusive
                   onChange={handleUpdateSortType}
-                >
-                  <ToggleButton value="asc">
-                    {sortType === "asc" ? <Publish /> : <PublishOutlined />}
-                  </ToggleButton>
-                  <ToggleButton value="desc">
-                    {sortType === "desc" ? <GetApp /> : <GetAppOutlined />}
-                  </ToggleButton>
-                </ToggleButtonGroup>
+                />
               </Grid>
               {/* <Grid item>
                 <ToggleButtonGroup
@@ -284,164 +256,57 @@ const StampList: React.FC<unknown> = () => {
             </Grid>
           </Grid>
           <Grid item>
-            <ToggleButton
-              value=""
-              color="primary"
+            <FilterToggleButton
+              withBadge={false}
+              showSortIcon
               selected={filterOpen}
               onClick={() => toggleFilterOpen()}
-            >
-              {filterOpen ? <Filter /> : <FilterOutline />}
-              {filterOpen ? <Sort /> : <SortOutlined />}
-            </ToggleButton>
+            />
           </Grid>
         </Grid>
         <Collapse in={filterOpen}>
           <PaperContainer>
             <Grid container direction="column" spacing={1}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:character.caption")} 1
-                  </TypographyCaption>
+              <FilterRow label={<>{t("filter:character.caption")} 1</>}>
+                <CharaIconFilterGroup
+                  charas={charas}
+                  selected={character1Selected}
+                  onClick={handleChara1IconClick}
+                />
+              </FilterRow>
+              <FilterRow label={<>{t("filter:character.caption")} 2</>}>
+                <CharaIconFilterGroup
+                  charas={charas}
+                  selected={character2Selected}
+                  onClick={handleChara2IconClick}
+                />
+              </FilterRow>
+              <FilterRow label={t("filter:stampType.caption")}>
+                <Grid container spacing={1}>
+                  {["text", "illustration"].map((type) => (
+                    <Grid key={"stamp-type-filter-" + type} item>
+                      <Chip
+                        clickable
+                        color={stampType === type ? "primary" : "default"}
+                        label={t(`filter:stampType.${type}`)}
+                        onClick={() => {
+                          if (stampType === type) setStampType("");
+                          else setStampType(type);
+                        }}
+                      />
+                    </Grid>
+                  ))}
                 </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {(charas || []).map((chara) => (
-                      <Grid key={"chara-filter-" + chara.id} item>
-                        <Tooltip title={getCharaName(chara.id)} placement="top">
-                          <IconButton
-                            size="small"
-                            onClick={() => handleChara1IconClick(chara)}
-                            className={clsx({
-                              "icon-not-selected": !character1Selected.includes(
-                                chara.id
-                              ),
-                              "icon-selected": character1Selected.includes(
-                                chara.id
-                              ),
-                            })}
-                          >
-                            <Avatar
-                              alt={getCharaName(chara.id)}
-                              src={
-                                charaIcons[
-                                  `CharaIcon${chara.id}` as "CharaIcon1"
-                                ]
-                              }
-                              sx={{ width: 32, height: 32 }}
-                            />
-                          </IconButton>
-                        </Tooltip>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:character.caption")} 2
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {(charas || []).map((chara) => (
-                      <Grid key={"chara-filter-" + chara.id} item>
-                        <Tooltip title={getCharaName(chara.id)} placement="top">
-                          <IconButton
-                            size="small"
-                            onClick={() => handleChara2IconClick(chara)}
-                            className={clsx({
-                              "icon-not-selected": !character2Selected.includes(
-                                chara.id
-                              ),
-                              "icon-selected": character2Selected.includes(
-                                chara.id
-                              ),
-                            })}
-                          >
-                            <Avatar
-                              alt={getCharaName(chara.id)}
-                              src={
-                                charaIcons[
-                                  `CharaIcon${chara.id}` as "CharaIcon1"
-                                ]
-                              }
-                              sx={{ width: 32, height: 32 }}
-                            />
-                          </IconButton>
-                        </Tooltip>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:stampType.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {["text", "illustration"].map((type) => (
-                      <Grid key={"stamp-type-filter-" + type} item>
-                        <Chip
-                          clickable
-                          color={stampType === type ? "primary" : "default"}
-                          label={t(`filter:stampType.${type}`)}
-                          onClick={() => {
-                            if (stampType === type) setStampType("");
-                            else setStampType(type);
-                          }}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:search")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <TextField
-                    size="small"
-                    fullWidth
-                    value={searchText}
-                    inputProps={{ "aria-label": t("common:search") }}
-                    onChange={(e) => setSearchText(e.target.value)}
-                  />
-                </Grid>
-              </Grid>
+              </FilterRow>
+              <FilterRow label={t("common:search")}>
+                <TextField
+                  size="small"
+                  fullWidth
+                  value={searchText}
+                  inputProps={{ "aria-label": t("common:search") }}
+                  onChange={(e) => setSearchText(e.target.value)}
+                />
+              </FilterRow>
             </Grid>
           </PaperContainer>
         </Collapse>

@@ -1,36 +1,18 @@
-import clsx from "clsx";
 import {
   Button,
   Grid,
   Container,
   Collapse,
   FormControl,
-  Select,
   MenuItem,
   Chip,
-  Avatar,
-  Badge,
   TextField,
   IconButton,
   Popover,
-  Tooltip,
   capitalize,
   Switch,
 } from "@mui/material";
-import {
-  Check,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-  RotateLeft,
-  Sort,
-  SortOutlined,
-  ViewAgenda,
-  ViewAgendaOutlined,
-  ViewComfy,
-  ViewComfyOutlined,
-  GridView as ViewGrid,
-  GridViewOutlined as ViewGridOutlined,
-} from "@mui/icons-material";
+import { Check } from "@mui/icons-material";
 import React, {
   Fragment,
   useCallback,
@@ -79,24 +61,26 @@ import {
   has3dmvCutInReducer,
   cardSupplySelectReducer,
 } from "../../stores/reducers";
-import {
-  charaIcons,
-  attrIconMap,
-  UnitLogoMiniMap,
-} from "../../utils/resources";
+import { attrIconMap, UnitLogoMiniMap } from "../../utils/resources";
 import GridView from "./GridView";
 import AgendaView from "./AgendaView";
 import ComfyView from "./ComfyView";
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import { useCurrentEvent } from "../../utils/apiClient";
-import { useAssetI18n, useCharaName } from "../../utils/i18n";
+import { useAssetI18n } from "../../utils/i18n";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
-import TypographyCaption from "../../components/styled/TypographyCaption";
+import FilterRow from "../../components/filter/FilterRow";
+import FilterIconButton from "../../components/filter/FilterIconButton";
+import FilterToggleButton from "../../components/filter/FilterToggleButton";
+import FilterSearchField from "../../components/filter/FilterSearchField";
+import FilterButtonsRow from "../../components/filter/FilterButtonsRow";
+import CharaIconFilterGroup from "../../components/filter/CharaIconFilterGroup";
+import SortSelects from "../../components/filter/SortSelects";
+import ViewTypeToggleGroup from "../../components/filter/ViewTypeToggleGroup";
 
 // LocalStorage 键名常量
 const STORAGE_KEYS = {
@@ -172,7 +156,6 @@ const CardList: React.FC<unknown> = observer(() => {
   const {
     settings: { isShowSpoiler, region },
   } = useRootStore();
-  const getCharaName = useCharaName();
   const { currEvent, isLoading: isCurrEventLoading } = useCurrentEvent();
   const { getTranslated } = useAssetI18n();
   const skillMapping = useSkillMapping();
@@ -691,537 +674,260 @@ const CardList: React.FC<unknown> = observer(() => {
           style={{ marginBottom: "0.5rem" }}
         >
           <Grid item>
-            <ToggleButtonGroup
+            <ViewTypeToggleGroup
               value={viewGridType}
-              color="primary"
-              exclusive
+              types={["grid", "agenda", "comfy"]}
               onChange={(_, gridType) => {
                 setViewGridType((gridType || "grid") as "grid");
               }}
-            >
-              <ToggleButton value="grid">
-                {viewGridType === "grid" ? (
-                  <ViewGrid></ViewGrid>
-                ) : (
-                  <ViewGridOutlined></ViewGridOutlined>
-                )}
-              </ToggleButton>
-              <ToggleButton value="agenda">
-                {viewGridType === "agenda" ? (
-                  <ViewAgenda></ViewAgenda>
-                ) : (
-                  <ViewAgendaOutlined></ViewAgendaOutlined>
-                )}
-              </ToggleButton>
-              <ToggleButton value="comfy">
-                {viewGridType === "comfy" ? (
-                  <ViewComfy></ViewComfy>
-                ) : (
-                  <ViewComfyOutlined></ViewComfyOutlined>
-                )}
-              </ToggleButton>
-            </ToggleButtonGroup>
+            />
           </Grid>
           <Grid item>
-            <Badge
-              color="secondary"
-              variant="dot"
-              invisible={!hasActiveFilters}
-            >
-              <ToggleButton
-                value=""
-                color="primary"
-                selected={filterOpened}
-                onClick={() => toggleFilterOpen()}
-              >
-                {filterOpened ? <Filter /> : <FilterOutline />}
-                {filterOpened ? <Sort /> : <SortOutlined />}
-              </ToggleButton>
-            </Badge>
+            <FilterToggleButton
+              showSortIcon
+              badgeInvisible={!hasActiveFilters}
+              selected={filterOpened}
+              onClick={() => toggleFilterOpen()}
+            />
           </Grid>
         </Grid>
         <Collapse in={filterOpened}>
           <PaperContainer>
             <Grid container direction="column" spacing={2}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:unit")}</TypographyCaption>
+              <FilterRow label={t("common:unit")}>
+                <Grid container spacing={1}>
+                  {(unitProfiles || [])
+                    .sort((a, b) => a.seq - b.seq)
+                    .map((unitProfile) => (
+                      <Grid
+                        key={"unit-profile-filter-" + unitProfile.unit}
+                        item
+                      >
+                        <FilterIconButton
+                          title={getTranslated(
+                            `unit_profile:${unitProfile.unit}.name`,
+                            unitProfile.unitName
+                          )}
+                          alt={unitProfile.unit}
+                          src={UnitLogoMiniMap[unitProfile.unit as "idol"]}
+                          selected={unitSelected.includes(unitProfile.unit)}
+                          onClick={() => handleUnitIconClick(unitProfile)}
+                        />
+                      </Grid>
+                    ))}
                 </Grid>
-                <Grid item xs={12} md={11}>
+              </FilterRow>
+              <FilterRow
+                label={t("filter:character.caption")}
+                alignCenter={false}
+                labelSx={{ paddingTop: "0.375em" }}
+              >
+                <CharaIconFilterGroup
+                  charas={charas}
+                  selected={characterSelected}
+                  onClick={handleCharaIconClick}
+                />
+              </FilterRow>
+              <FilterRow label={t("common:attribute")}>
+                <Grid container spacing={1}>
+                  {["cute", "mysterious", "cool", "happy", "pure"].map(
+                    (attr) => (
+                      <Grid key={"attr-filter-" + attr} item>
+                        <FilterIconButton
+                          title={capitalize(attr)}
+                          alt={attr}
+                          src={attrIconMap[attr as "cool"]}
+                          selected={attrSelected.includes(attr)}
+                          onClick={() => handleAttrIconClick(attr)}
+                        />
+                      </Grid>
+                    )
+                  )}
+                </Grid>
+              </FilterRow>
+              {characterSelected.some((cId) => cId >= 21) && (
+                <FilterRow label={t("common:support_unit")}>
                   <Grid container spacing={1}>
-                    {(unitProfiles || [])
-                      .sort((a, b) => a.seq - b.seq)
-                      .map((unitProfile) => (
-                        <Grid
-                          key={"unit-profile-filter-" + unitProfile.unit}
-                          item
-                        >
-                          <Tooltip
-                            title={getTranslated(
-                              `unit_profile:${unitProfile.unit}.name`,
-                              unitProfile.unitName
-                            )}
-                            placement="top"
-                          >
-                            <IconButton
-                              size="small"
-                              onClick={() => handleUnitIconClick(unitProfile)}
-                              className={clsx({
-                                "icon-not-selected": !unitSelected.includes(
-                                  unitProfile.unit
-                                ),
-                                "icon-selected": unitSelected.includes(
-                                  unitProfile.unit
-                                ),
-                              })}
-                            >
-                              <Avatar
-                                alt={unitProfile.unit}
-                                src={
-                                  UnitLogoMiniMap[unitProfile.unit as "idol"]
-                                }
-                                sx={{ width: 32, height: 32 }}
-                              />
-                            </IconButton>
-                          </Tooltip>
+                    {unitProfiles &&
+                      [
+                        "none",
+                        "theme_park",
+                        "street",
+                        "idol",
+                        "school_refusal",
+                        "light_sound",
+                      ].map((supportUnit) => (
+                        <Grid key={"supportUnit-filter-" + supportUnit} item>
+                          <FilterIconButton
+                            title={
+                              supportUnit === "none"
+                                ? getTranslated(
+                                    `unit_profile:piapro.name`,
+                                    unitProfiles.find(
+                                      (up) => up.unit === "piapro"
+                                    )!.unitName
+                                  )
+                                : getTranslated(
+                                    `unit_profile:${supportUnit}.name`,
+                                    unitProfiles.find(
+                                      (up) => up.unit === supportUnit
+                                    )!.unitName
+                                  )
+                            }
+                            alt={supportUnit}
+                            src={
+                              supportUnit === "none"
+                                ? UnitLogoMiniMap["piapro"]
+                                : UnitLogoMiniMap[supportUnit as "idol"]
+                            }
+                            selected={supportUnitSelected.includes(supportUnit)}
+                            onClick={() =>
+                              handleSupportUnitIconClick(supportUnit)
+                            }
+                          />
                         </Grid>
                       ))}
                   </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption sx={{ paddingTop: "0.375em" }}>
-                    {t("filter:character.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {(charas || []).map((chara) => (
-                      <Grid key={"chara-filter-" + chara.id} item>
-                        <Tooltip title={getCharaName(chara.id)} placement="top">
-                          <IconButton
-                            size="small"
-                            onClick={() => handleCharaIconClick(chara)}
-                            className={clsx({
-                              "icon-not-selected": !characterSelected.includes(
-                                chara.id
-                              ),
-                              "icon-selected": characterSelected.includes(
-                                chara.id
-                              ),
-                            })}
-                          >
-                            <Avatar
-                              alt={getCharaName(chara.id)}
-                              src={
-                                charaIcons[
-                                  `CharaIcon${chara.id}` as "CharaIcon1"
-                                ]
-                              }
-                              sx={{ width: 32, height: 32 }}
-                            />
-                          </IconButton>
-                        </Tooltip>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:attribute")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {["cute", "mysterious", "cool", "happy", "pure"].map(
-                      (attr) => (
-                        <Grid key={"attr-filter-" + attr} item>
-                          <Tooltip title={capitalize(attr)} placement="top">
-                            <IconButton
-                              size="small"
-                              onClick={() => handleAttrIconClick(attr)}
-                              className={clsx({
-                                "icon-not-selected":
-                                  !attrSelected.includes(attr),
-                                "icon-selected": attrSelected.includes(attr),
-                              })}
-                            >
-                              <Avatar
-                                alt={attr}
-                                src={attrIconMap[attr as "cool"]}
-                                sx={{ width: 32, height: 32 }}
-                              />
-                            </IconButton>
-                          </Tooltip>
-                        </Grid>
-                      )
-                    )}
-                  </Grid>
-                </Grid>
-              </Grid>
-              {characterSelected.some((cId) => cId >= 21) && (
-                <Grid
-                  item
-                  container
-                  xs={12}
-                  alignItems="center"
-                  justifyContent="space-between"
-                  spacing={1}
-                >
-                  <Grid item xs={12} md={1}>
-                    <TypographyCaption>
-                      {t("common:support_unit")}
-                    </TypographyCaption>
-                  </Grid>
-                  <Grid item xs={12} md={11}>
-                    <Grid container spacing={1}>
-                      {unitProfiles &&
-                        [
-                          "none",
-                          "theme_park",
-                          "street",
-                          "idol",
-                          "school_refusal",
-                          "light_sound",
-                        ].map((supportUnit) => (
-                          <Grid key={"supportUnit-filter-" + supportUnit} item>
-                            <Tooltip
-                              title={
-                                supportUnit === "none"
-                                  ? getTranslated(
-                                      `unit_profile:piapro.name`,
-                                      unitProfiles.find(
-                                        (up) => up.unit === "piapro"
-                                      )!.unitName
-                                    )
-                                  : getTranslated(
-                                      `unit_profile:${supportUnit}.name`,
-                                      unitProfiles.find(
-                                        (up) => up.unit === supportUnit
-                                      )!.unitName
-                                    )
-                              }
-                              placement="top"
-                            >
-                              <IconButton
-                                size="small"
-                                onClick={() =>
-                                  handleSupportUnitIconClick(supportUnit)
-                                }
-                                className={clsx({
-                                  "icon-not-selected":
-                                    !supportUnitSelected.includes(supportUnit),
-                                  "icon-selected":
-                                    supportUnitSelected.includes(supportUnit),
-                                })}
-                              >
-                                <Avatar
-                                  alt={supportUnit}
-                                  src={
-                                    supportUnit === "none"
-                                      ? UnitLogoMiniMap["piapro"]
-                                      : UnitLogoMiniMap[supportUnit as "idol"]
-                                  }
-                                  sx={{ width: 32, height: 32 }}
-                                />
-                              </IconButton>
-                            </Tooltip>
-                          </Grid>
-                        ))}
-                    </Grid>
-                  </Grid>
-                </Grid>
+                </FilterRow>
               )}
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:skill")}</TypographyCaption>
+              <FilterRow label={t("common:skill")}>
+                <Grid container spacing={1}>
+                  {skillMapping.map((skill, index) => (
+                    <Grid key={"skill-filter-" + index} item>
+                      <Chip
+                        clickable
+                        color={
+                          skillSelected.includes(skill.descriptionSpriteName)
+                            ? "primary"
+                            : "default"
+                        }
+                        label={
+                          <Grid container>
+                            <Grid item>{skill.name}</Grid>
+                          </Grid>
+                        }
+                        onClick={() => handleSkillIconClick(skill)}
+                      />
+                    </Grid>
+                  ))}
                 </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {skillMapping.map((skill, index) => (
-                      <Grid key={"skill-filter-" + index} item>
-                        <Chip
-                          clickable
-                          color={
-                            skillSelected.includes(skill.descriptionSpriteName)
-                              ? "primary"
-                              : "default"
-                          }
-                          label={
-                            <Grid container>
-                              <Grid item>{skill.name}</Grid>
-                            </Grid>
-                          }
-                          onClick={() => handleSkillIconClick(skill)}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("card:rarity")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {[1, 2, 3, 4, 5].map((rarity) => (
-                      <Grid key={rarity} item>
-                        <Chip
-                          clickable
-                          color={
-                            raritySelected
-                              .map((rs) => rs.rarity)
-                              .includes(rarity)
-                              ? "primary"
-                              : "default"
-                          }
-                          label={
-                            <Grid container alignItems="center">
-                              {Array.from({
-                                length: rarity === 5 ? 1 : rarity,
-                              }).map((_, idx) => (
-                                <Grid
-                                  item
-                                  key={`rarity-${idx}`}
-                                  sx={{ height: 16 }}
-                                >
-                                  <img
-                                    src={
-                                      rarity >= 5
-                                        ? rarityBirthday
-                                        : rarity >= 3
-                                          ? rarityAfterTraining
-                                          : rarityNormal
-                                    }
-                                    alt="rarity star"
-                                    height="16"
-                                  ></img>
-                                </Grid>
-                              ))}
-                            </Grid>
-                          }
-                          onClick={() => handleRarityIconClick(rarity)}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("card:supplyType")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {(cardSupplies || []).map((cs, index) => (
-                      <Grid key={"supply-filter-" + index} item>
-                        <Chip
-                          clickable
-                          color={
-                            cardSupplySelected.includes(cs.id)
-                              ? "primary"
-                              : "default"
-                          }
-                          label={
-                            <Grid container>
-                              <Grid item>
-                                {
-                                  supplyTypeMapping.find(
-                                    (item) => item.type === cs.cardSupplyType
-                                  )?.name
-                                }
+              </FilterRow>
+              <FilterRow label={t("card:rarity")}>
+                <Grid container spacing={1}>
+                  {[1, 2, 3, 4, 5].map((rarity) => (
+                    <Grid key={rarity} item>
+                      <Chip
+                        clickable
+                        color={
+                          raritySelected.map((rs) => rs.rarity).includes(rarity)
+                            ? "primary"
+                            : "default"
+                        }
+                        label={
+                          <Grid container alignItems="center">
+                            {Array.from({
+                              length: rarity === 5 ? 1 : rarity,
+                            }).map((_, idx) => (
+                              <Grid
+                                item
+                                key={`rarity-${idx}`}
+                                sx={{ height: 16 }}
+                              >
+                                <img
+                                  src={
+                                    rarity >= 5
+                                      ? rarityBirthday
+                                      : rarity >= 3
+                                        ? rarityAfterTraining
+                                        : rarityNormal
+                                  }
+                                  alt="rarity star"
+                                  height="16"
+                                ></img>
                               </Grid>
+                            ))}
+                          </Grid>
+                        }
+                        onClick={() => handleRarityIconClick(rarity)}
+                      />
+                    </Grid>
+                  ))}
+                </Grid>
+              </FilterRow>
+              <FilterRow label={t("card:supplyType")}>
+                <Grid container spacing={1}>
+                  {(cardSupplies || []).map((cs, index) => (
+                    <Grid key={"supply-filter-" + index} item>
+                      <Chip
+                        clickable
+                        color={
+                          cardSupplySelected.includes(cs.id)
+                            ? "primary"
+                            : "default"
+                        }
+                        label={
+                          <Grid container>
+                            <Grid item>
+                              {
+                                supplyTypeMapping.find(
+                                  (item) => item.type === cs.cardSupplyType
+                                )?.name
+                              }
                             </Grid>
-                          }
-                          onClick={() => handleCardSupplyClick(cs)}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>
-                    {t("card:specialCutIn")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <FormControl size="small">
-                    <Switch
-                      checked={has3dmvCutIn}
-                      onChange={(e) =>
-                        dispatchHas3dmvCutIn({
-                          type: "set",
-                          payload: e.target.checked,
-                        })
-                      }
-                    />
-                  </FormControl>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:title")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <FormControl size="small">
-                    <TextField
-                      size="small"
-                      fullWidth
-                      value={searchTitle}
-                      onChange={(e) => setSearchTitle(e.target.value)}
-                      sx={{ minWidth: "200px" }}
-                    />
-                  </FormControl>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:sort.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortType}
-                          onChange={(e) => {
-                            setSortType(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="asc">
-                            {t("filter:sort.ascending")}
-                          </MenuItem>
-                          <MenuItem value="desc">
-                            {t("filter:sort.descending")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
+                          </Grid>
+                        }
+                        onClick={() => handleCardSupplyClick(cs)}
+                      />
                     </Grid>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortBy}
-                          onChange={(e) => {
-                            setSortBy(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="id">{t("common:id")}</MenuItem>
-                          <MenuItem value="rarity">
-                            {t("common:rarity")}
-                          </MenuItem>
-                          <MenuItem value="releaseAt">
-                            {t("common:startAt")}
-                          </MenuItem>
-                          <MenuItem value="power">{t("card:power")}</MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </Grid>
+                  ))}
                 </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                // justify="space-between"
-                spacing={1}
+              </FilterRow>
+              <FilterRow
+                label={t("card:specialCutIn")}
+                labelMd={2}
+                contentMd={10}
               >
-                <Grid item xs={false} md={1}></Grid>
-                <Grid item>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    onClick={() => {
-                      doFilter();
-                      toggleFilterOpen();
-                    }}
-                    startIcon={<Check />}
-                  >
-                    {t("common:apply")}
-                  </Button>
-                </Grid>
-                <Grid item>
-                  <Button
-                    variant="contained"
-                    color="secondary"
-                    disabled={!hasActiveFilters}
-                    onClick={() => resetFilter()}
-                    startIcon={<RotateLeft />}
-                  >
-                    {t("common:reset")}
-                  </Button>
-                </Grid>
+                <FormControl size="small">
+                  <Switch
+                    checked={has3dmvCutIn}
+                    onChange={(e) =>
+                      dispatchHas3dmvCutIn({
+                        type: "set",
+                        payload: e.target.checked,
+                      })
+                    }
+                  />
+                </FormControl>
+              </FilterRow>
+              <FilterRow label={t("common:title")}>
+                <FilterSearchField
+                  value={searchTitle}
+                  onChange={setSearchTitle}
+                />
+              </FilterRow>
+              <FilterRow label={t("filter:sort.caption")}>
+                <SortSelects
+                  size="small"
+                  sortType={sortType}
+                  onSortTypeChange={setSortType}
+                  sortBy={sortBy}
+                  onSortByChange={setSortBy}
+                  sortByOptions={[
+                    { value: "id", label: t("common:id") },
+                    { value: "rarity", label: t("common:rarity") },
+                    { value: "releaseAt", label: t("common:startAt") },
+                    { value: "power", label: t("card:power") },
+                  ]}
+                />
+              </FilterRow>
+              <FilterButtonsRow
+                onApply={() => {
+                  doFilter();
+                  toggleFilterOpen();
+                }}
+                onReset={() => resetFilter()}
+                resetDisabled={!hasActiveFilters}
+              >
                 <Grid item>
                   <Button
                     variant="contained"
@@ -1234,7 +940,7 @@ const CardList: React.FC<unknown> = observer(() => {
                     {t("card:apply_event_filter")}
                   </Button>
                 </Grid>
-              </Grid>
+              </FilterButtonsRow>
             </Grid>
           </PaperContainer>
         </Collapse>

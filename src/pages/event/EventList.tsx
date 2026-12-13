@@ -19,21 +19,11 @@ import InfiniteScroll from "../../components/helpers/InfiniteScroll";
 
 import { useTranslation } from "react-i18next";
 import GridView from "./GridView";
-import {
-  GetApp,
-  GetAppOutlined,
-  Publish,
-  PublishOutlined,
-  Update,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutlined,
-} from "@mui/icons-material";
-import { Badge, Grid, ToggleButtonGroup, ToggleButton } from "@mui/material";
-import Pound from "~icons/mdi/pound";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
+import SortToggleBar from "../../components/filter/SortToggleBar";
 import EventListFilter, { EventFilterData } from "./EventListFilter";
 import { eventListFilterReducer } from "../../stores/reducers";
 
@@ -343,77 +333,20 @@ const EventList: React.FC<unknown> = observer(() => {
     [isReady, lastQueryFin, limit, page, sortedCache.length]
   );
 
-  const handleUpdateSortType = useCallback(
-    (_: React.MouseEvent<HTMLElement>, sort: EventSortType | null) => {
-      setSortType(sort || "asc");
-    },
-    [setSortType]
-  );
-
-  const handleUpdateSortBy = useCallback(
-    (_: React.MouseEvent<HTMLElement>, sort: EventSortBy | null) => {
-      setSortBy(sort || "id");
-    },
-    [setSortBy]
-  );
-
   return (
     <Fragment>
       <TypographyHeader>{t("common:event")}</TypographyHeader>
       <ContainerContent>
-        <Grid container justifyContent="space-between">
-          <Grid item>
-            <Grid container spacing={1} style={{ marginBottom: "0.5rem" }}>
-              <Grid item>
-                <ToggleButtonGroup
-                  value={sortType}
-                  color="primary"
-                  exclusive
-                  onChange={handleUpdateSortType}
-                >
-                  <ToggleButton value="asc">
-                    {sortType === "asc" ? <Publish /> : <PublishOutlined />}
-                  </ToggleButton>
-                  <ToggleButton value="desc">
-                    {sortType === "desc" ? <GetApp /> : <GetAppOutlined />}
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </Grid>
-              <Grid item>
-                <ToggleButtonGroup
-                  size="medium"
-                  value={sortBy}
-                  color="primary"
-                  exclusive
-                  onChange={handleUpdateSortBy}
-                >
-                  <ToggleButton value="id">
-                    <Pound />
-                  </ToggleButton>
-                  <ToggleButton value="startAt">
-                    <Update />
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </Grid>
-            </Grid>
-          </Grid>
-          <Grid item>
-            <Badge
-              color="secondary"
-              variant="dot"
-              invisible={!isFilterNotEmpty}
-            >
-              <ToggleButton
-                value=""
-                color="primary"
-                selected={filterOpened}
-                onClick={() => toggleFilterOpened()}
-              >
-                {filterOpened ? <Filter /> : <FilterOutlined />}
-              </ToggleButton>
-            </Badge>
-          </Grid>
-        </Grid>
+        <SortToggleBar
+          sortType={sortType}
+          onSortTypeChange={setSortType}
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+          sortGroupStyle={{ marginBottom: "0.5rem" }}
+          filterOpened={filterOpened}
+          onFilterToggle={() => toggleFilterOpened()}
+          filterBadgeInvisible={!isFilterNotEmpty}
+        />
         <EventListFilter
           filterOpened={filterOpened}
           toggleFilterOpened={toggleFilterOpened}

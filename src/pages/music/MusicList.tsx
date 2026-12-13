@@ -1,31 +1,12 @@
-import clsx from "clsx";
 import {
-  Button,
   Grid,
   Collapse,
   FormControl,
-  MenuItem,
-  Select,
   Chip,
-  Badge,
   Avatar,
-  IconButton,
-  Tooltip,
   Autocomplete,
   TextField,
 } from "@mui/material";
-import {
-  ViewAgenda,
-  ViewAgendaOutlined,
-  Sort,
-  SortOutlined,
-  RotateLeft,
-  GridView as ViewGrid,
-  GridViewOutlined as ViewGridOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutlined,
-  Check,
-} from "@mui/icons-material";
 import React, {
   Fragment,
   useCallback,
@@ -52,7 +33,6 @@ import {
   IMusicVocalInfo,
   IOutCharaProfile,
 } from "../../types.d";
-import { ToggleButton, ToggleButtonGroup } from "@mui/material";
 import {
   attrSelectReducer,
   characterSelectReducer,
@@ -64,7 +44,14 @@ import { useRootStore } from "../../stores/root";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
-import TypographyCaption from "../../components/styled/TypographyCaption";
+import FilterRow from "../../components/filter/FilterRow";
+import FilterIconButton from "../../components/filter/FilterIconButton";
+import FilterToggleButton from "../../components/filter/FilterToggleButton";
+import FilterSearchField from "../../components/filter/FilterSearchField";
+import FilterButtonsRow from "../../components/filter/FilterButtonsRow";
+import SortSelects from "../../components/filter/SortSelects";
+import ToggleChipGroup from "../../components/filter/ToggleChipGroup";
+import ViewTypeToggleGroup from "../../components/filter/ViewTypeToggleGroup";
 
 type ViewGridType = "grid" | "agenda" | "comfy";
 
@@ -76,6 +63,33 @@ const ListCard: { [key: string]: React.FC<{ data?: IMusicInfo }> } = {
   agenda: AgendaView,
   grid: GridView,
 };
+
+/** Filter row picking one composer, arranger or lyricist. */
+const AutocompleteFilterRow: React.FC<{
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: string[];
+}> = ({ label, value, onChange, options }) => (
+  <FilterRow label={label}>
+    <Grid container spacing={1}>
+      <Grid item>
+        <FormControl size="small">
+          <Autocomplete
+            value={value}
+            onChange={(e, newVal) => {
+              onChange(newVal || "");
+            }}
+            disablePortal
+            options={options}
+            renderInput={(params) => <TextField {...params} size="small" />}
+            sx={{ minWidth: "200px" }}
+          />
+        </FormControl>
+      </Grid>
+    </Grid>
+  </FilterRow>
+);
 
 const MusicList: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
@@ -380,6 +394,16 @@ const MusicList: React.FC<unknown> = observer(() => {
     [characterSelected]
   );
 
+  const isFilterEmpty =
+    musicTag === "all" &&
+    !musicMVTypes.length &&
+    !characterSelected.length &&
+    !outsideCharacterSelected.length &&
+    !composer &&
+    !arranger &&
+    !lyricist &&
+    !searchTitle;
+
   return (
     <Fragment>
       <TypographyHeader>{t("common:music")}</TypographyHeader>
@@ -390,491 +414,207 @@ const MusicList: React.FC<unknown> = observer(() => {
           style={{ marginBottom: "0.5rem" }}
         >
           <Grid item>
-            <ToggleButtonGroup
+            <ViewTypeToggleGroup
               value={viewGridType}
-              color="primary"
-              exclusive
+              types={["grid", "agenda"]}
               onChange={(_, gridType) => {
                 setViewGridType((gridType || "grid") as "grid");
               }}
-            >
-              <ToggleButton value="grid">
-                {viewGridType === "grid" ? (
-                  <ViewGrid></ViewGrid>
-                ) : (
-                  <ViewGridOutlined></ViewGridOutlined>
-                )}
-              </ToggleButton>
-              <ToggleButton value="agenda">
-                {viewGridType === "agenda" ? (
-                  <ViewAgenda></ViewAgenda>
-                ) : (
-                  <ViewAgendaOutlined></ViewAgendaOutlined>
-                )}
-              </ToggleButton>
-            </ToggleButtonGroup>
+            />
           </Grid>
           <Grid item>
-            <Badge
-              color="secondary"
-              variant="dot"
-              invisible={
-                musicTag === "all" &&
-                !musicMVTypes.length &&
-                !characterSelected.length &&
-                !outsideCharacterSelected.length &&
-                !composer &&
-                !arranger &&
-                !lyricist &&
-                !searchTitle
-              }
-            >
-              <ToggleButton
-                value=""
-                color="primary"
-                selected={filterOpened}
-                onClick={() => toggleFilterOpened()}
-              >
-                {filterOpened ? <Filter /> : <FilterOutlined />}
-                {filterOpened ? <Sort /> : <SortOutlined />}
-              </ToggleButton>
-            </Badge>
+            <FilterToggleButton
+              showSortIcon
+              badgeInvisible={isFilterEmpty}
+              selected={filterOpened}
+              onClick={() => toggleFilterOpened()}
+            />
           </Grid>
         </Grid>
         <Collapse in={filterOpened}>
           <PaperContainer>
             <Grid container direction="column" spacing={2}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
+              <FilterRow label={t("filter:music_tag.caption")}>
+                <Grid container spacing={1} alignItems="center">
+                  {[
+                    "all",
+                    "vocaloid",
+                    "theme_park",
+                    "street",
+                    "idol",
+                    "school_refusal",
+                    "light_music_club",
+                    "other",
+                  ].map((tag) => (
+                    <Grid key={tag} item>
+                      {Object.hasOwn(UnitLogoMiniMap, tag) ? (
+                        <FilterIconButton
+                          title={musicTagToName[tag as "all"]}
+                          alt={musicTagToName[tag as "all"]}
+                          src={UnitLogoMiniMap[tag as "idol"]}
+                          selected={musicTag === tag}
+                          onClick={() => handleTagFilterClick(tag)}
+                        />
+                      ) : (
+                        <Chip
+                          clickable
+                          color={musicTag === tag ? "primary" : "default"}
+                          label={musicTagToName[tag as "all"]}
+                          onClick={() => handleTagFilterClick(tag)}
+                        />
+                      )}
+                    </Grid>
+                  ))}
+                </Grid>
+              </FilterRow>
+              <FilterRow label={t("filter:music_mv.caption")}>
+                <ToggleChipGroup
+                  options={["mv", "mv_2d", "original", "image"]}
+                  selected={musicMVTypes}
+                  dispatch={dispatchMusicMVTypes}
+                  storeName="music-list-filter-mv-types"
+                  getKey={(cat) => cat}
+                  getLabel={(cat) => t(`music:categoryType.${cat}`)}
+                />
+              </FilterRow>
+              <FilterRow
+                label={t("filter:character.caption")}
+                alignCenter={false}
+                labelSx={{ paddingTop: "0.5em" }}
               >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:music_tag.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1} alignItems="center">
-                    {[
-                      "all",
-                      "vocaloid",
-                      "theme_park",
-                      "street",
-                      "idol",
-                      "school_refusal",
-                      "light_music_club",
-                      "other",
-                    ].map((tag) => (
-                      <Grid key={tag} item>
-                        {Object.hasOwn(UnitLogoMiniMap, tag) ? (
-                          <Tooltip
-                            title={musicTagToName[tag as "all"]}
-                            placement="top"
-                          >
-                            <IconButton
-                              size="small"
-                              onClick={() => handleTagFilterClick(tag)}
-                              className={clsx({
-                                "icon-not-selected": musicTag !== tag,
-                                "icon-selected": musicTag === tag,
-                              })}
-                            >
-                              <Avatar
-                                alt={musicTagToName[tag as "all"]}
-                                src={UnitLogoMiniMap[tag as "idol"]}
-                                sx={{ width: 32, height: 32 }}
-                              />
-                            </IconButton>
-                          </Tooltip>
-                        ) : (
-                          <Chip
-                            clickable
-                            color={musicTag === tag ? "primary" : "default"}
-                            label={musicTagToName[tag as "all"]}
-                            onClick={() => handleTagFilterClick(tag)}
-                          />
-                        )}
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:music_mv.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {["mv", "mv_2d", "original", "image"].map((cat) => (
-                      <Grid key={cat} item>
+                <Grid container spacing={1} alignItems="center">
+                  {Array.from({ length: 26 }).map((_, idx) => (
+                    <Grid key={"chara-filter-" + idx} item>
+                      {charaIcons[`CharaIcon${idx + 1}` as "CharaIcon1"] ? (
+                        <FilterIconButton
+                          title={getCharaName(idx + 1)}
+                          alt={getCharaName(idx + 1)}
+                          src={
+                            charaIcons[`CharaIcon${idx + 1}` as "CharaIcon1"]
+                          }
+                          selected={characterSelected.includes(idx + 1)}
+                          onClick={() => handleCharaFilterClick(idx)}
+                        />
+                      ) : (
                         <Chip
                           clickable
                           color={
-                            musicMVTypes.includes(cat) ? "primary" : "default"
+                            characterSelected.includes(idx + 1)
+                              ? "primary"
+                              : "default"
                           }
-                          label={t(`music:categoryType.${cat}`)}
-                          onClick={() => {
-                            musicMVTypes.includes(cat)
-                              ? dispatchMusicMVTypes({
-                                  payload: cat,
-                                  storeName: "music-list-filter-mv-types",
-                                  type: "remove",
-                                })
-                              : dispatchMusicMVTypes({
-                                  payload: cat,
-                                  storeName: "music-list-filter-mv-types",
-                                  type: "add",
-                                });
-                          }}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption sx={{ paddingTop: "0.5em" }}>
-                    {t("filter:character.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1} alignItems="center">
-                    {Array.from({ length: 26 }).map((_, idx) => (
-                      <Grid key={"chara-filter-" + idx} item>
-                        {charaIcons[`CharaIcon${idx + 1}` as "CharaIcon1"] ? (
-                          <Tooltip
-                            title={getCharaName(idx + 1)}
-                            placement="top"
-                          >
-                            <IconButton
-                              size="small"
-                              onClick={() => handleCharaFilterClick(idx)}
-                              className={clsx({
-                                "icon-not-selected":
-                                  !characterSelected.includes(idx + 1),
-                                "icon-selected": characterSelected.includes(
-                                  idx + 1
-                                ),
-                              })}
-                            >
-                              <Avatar
-                                alt={getCharaName(idx + 1)}
-                                src={
-                                  charaIcons[
-                                    `CharaIcon${idx + 1}` as "CharaIcon1"
-                                  ]
-                                }
-                                sx={{ width: 32, height: 32 }}
-                              />
-                            </IconButton>
-                          </Tooltip>
-                        ) : (
-                          <Chip
-                            clickable
-                            color={
-                              characterSelected.includes(idx + 1)
-                                ? "primary"
-                                : "default"
-                            }
-                            avatar={
-                              <Avatar
-                                alt={getCharaName(idx + 1)}
-                                src={
-                                  charaIcons[
-                                    `CharaIcon${idx + 1}` as "CharaIcon1"
-                                  ]
-                                }
-                              />
-                            }
-                            label={getCharaName(idx + 1)}
-                            onClick={() => handleCharaFilterClick(idx)}
-                          />
-                        )}
-                      </Grid>
-                    ))}
-                    {outCharas &&
-                      outCharas.map((outChara, idx) => (
-                        <Grid key={"outside-chara-filter-" + idx} item>
-                          <Chip
-                            clickable
-                            color={
-                              outsideCharacterSelected.includes(outChara.id)
-                                ? "primary"
-                                : "default"
-                            }
-                            label={outChara.name}
-                            onClick={() => {
-                              if (
-                                outsideCharacterSelected.includes(outChara.id)
-                              ) {
-                                dispatchOutsideCharacterSelected({
-                                  payload: outChara.id,
-                                  storeName: "music-list-filter-outside-charas",
-                                  type: "remove",
-                                });
-                              } else {
-                                dispatchOutsideCharacterSelected({
-                                  payload: outChara.id,
-                                  storeName: "music-list-filter-outside-charas",
-                                  type: "add",
-                                });
+                          avatar={
+                            <Avatar
+                              alt={getCharaName(idx + 1)}
+                              src={
+                                charaIcons[
+                                  `CharaIcon${idx + 1}` as "CharaIcon1"
+                                ]
                               }
-                            }}
-                          />
-                        </Grid>
-                      ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("music:composer")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Autocomplete
-                          value={composer}
-                          onChange={(e, newVal) => {
-                            setComposer(newVal || "");
-                          }}
-                          disablePortal
-                          options={Array.from(
-                            new Set((musicsCache ?? []).map((m) => m.composer))
-                          ).sort()}
-                          renderInput={(params) => (
-                            <TextField {...params} size="small" />
-                          )}
-                          sx={{ minWidth: "200px" }}
+                            />
+                          }
+                          label={getCharaName(idx + 1)}
+                          onClick={() => handleCharaFilterClick(idx)}
                         />
-                      </FormControl>
+                      )}
                     </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("music:arranger")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Autocomplete
-                          value={arranger}
-                          onChange={(e, newVal) => {
-                            setArranger(newVal || "");
+                  ))}
+                  {outCharas &&
+                    outCharas.map((outChara, idx) => (
+                      <Grid key={"outside-chara-filter-" + idx} item>
+                        <Chip
+                          clickable
+                          color={
+                            outsideCharacterSelected.includes(outChara.id)
+                              ? "primary"
+                              : "default"
+                          }
+                          label={outChara.name}
+                          onClick={() => {
+                            if (
+                              outsideCharacterSelected.includes(outChara.id)
+                            ) {
+                              dispatchOutsideCharacterSelected({
+                                payload: outChara.id,
+                                storeName: "music-list-filter-outside-charas",
+                                type: "remove",
+                              });
+                            } else {
+                              dispatchOutsideCharacterSelected({
+                                payload: outChara.id,
+                                storeName: "music-list-filter-outside-charas",
+                                type: "add",
+                              });
+                            }
                           }}
-                          disablePortal
-                          options={Array.from(
-                            new Set((musicsCache ?? []).map((m) => m.arranger))
-                          ).sort()}
-                          renderInput={(params) => (
-                            <TextField {...params} size="small" />
-                          )}
-                          sx={{ minWidth: "200px" }}
                         />
-                      </FormControl>
-                    </Grid>
-                  </Grid>
+                      </Grid>
+                    ))}
                 </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("music:lyricist")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Autocomplete
-                          value={lyricist}
-                          onChange={(e, newVal) => {
-                            setLyricist(newVal || "");
-                          }}
-                          disablePortal
-                          options={Array.from(
-                            new Set((musicsCache ?? []).map((m) => m.lyricist))
-                          ).sort()}
-                          renderInput={(params) => (
-                            <TextField {...params} size="small" />
-                          )}
-                          sx={{ minWidth: "200px" }}
-                        />
-                      </FormControl>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:title")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <FormControl size="small">
-                    <TextField
-                      size="small"
-                      fullWidth
-                      value={searchTitle}
-                      onChange={(e) => setSearchTitle(e.target.value)}
-                      sx={{ minWidth: "200px" }}
-                    />
-                  </FormControl>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:sort.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortType}
-                          onChange={(e) => {
-                            setSortType(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="asc">
-                            {t("filter:sort.ascending")}
-                          </MenuItem>
-                          <MenuItem value="desc">
-                            {t("filter:sort.descending")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortBy}
-                          onChange={(e) => {
-                            setSortBy(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="id">{t("common:id")}</MenuItem>
-                          <MenuItem value="publishedAt">
-                            {t("common:startAt")}
-                          </MenuItem>
-                          <MenuItem value="master">
-                            {t("music:difficulty")} (Master)
-                          </MenuItem>
-                          <MenuItem value="expert">
-                            {t("music:difficulty")} (Expert)
-                          </MenuItem>
-                          <MenuItem value="append">
-                            {t("music:difficulty")} (Append)
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                // justify="space-between"
-                spacing={1}
-              >
-                <Grid item xs={false} md={1}></Grid>
-                <Grid item>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    onClick={() => {
-                      doFilter();
-                      toggleFilterOpened();
-                    }}
-                    startIcon={<Check />}
-                  >
-                    {t("common:apply")}
-                  </Button>
-                </Grid>
-                <Grid item>
-                  <Button
-                    variant="contained"
-                    color="secondary"
-                    disabled={
-                      musicTag === "all" &&
-                      !musicMVTypes.length &&
-                      !characterSelected.length &&
-                      !outsideCharacterSelected.length &&
-                      !composer &&
-                      !arranger &&
-                      !lyricist &&
-                      !searchTitle
-                    }
-                    onClick={() => resetFilter()}
-                    startIcon={<RotateLeft />}
-                  >
-                    {t("common:reset")}
-                  </Button>
-                </Grid>
-              </Grid>
+              </FilterRow>
+              <AutocompleteFilterRow
+                label={t("music:composer")}
+                value={composer}
+                onChange={setComposer}
+                options={Array.from(
+                  new Set((musicsCache ?? []).map((m) => m.composer))
+                ).sort()}
+              />
+              <AutocompleteFilterRow
+                label={t("music:arranger")}
+                value={arranger}
+                onChange={setArranger}
+                options={Array.from(
+                  new Set((musicsCache ?? []).map((m) => m.arranger))
+                ).sort()}
+              />
+              <AutocompleteFilterRow
+                label={t("music:lyricist")}
+                value={lyricist}
+                onChange={setLyricist}
+                options={Array.from(
+                  new Set((musicsCache ?? []).map((m) => m.lyricist))
+                ).sort()}
+              />
+              <FilterRow label={t("common:title")}>
+                <FilterSearchField
+                  value={searchTitle}
+                  onChange={setSearchTitle}
+                />
+              </FilterRow>
+              <FilterRow label={t("filter:sort.caption")}>
+                <SortSelects
+                  size="small"
+                  sortType={sortType}
+                  onSortTypeChange={setSortType}
+                  sortBy={sortBy}
+                  onSortByChange={setSortBy}
+                  sortByOptions={[
+                    { value: "id", label: t("common:id") },
+                    { value: "publishedAt", label: t("common:startAt") },
+                    {
+                      value: "master",
+                      label: <>{t("music:difficulty")} (Master)</>,
+                    },
+                    {
+                      value: "expert",
+                      label: <>{t("music:difficulty")} (Expert)</>,
+                    },
+                    {
+                      value: "append",
+                      label: <>{t("music:difficulty")} (Append)</>,
+                    },
+                  ]}
+                />
+              </FilterRow>
+              <FilterButtonsRow
+                onApply={() => {
+                  doFilter();
+                  toggleFilterOpened();
+                }}
+                onReset={() => resetFilter()}
+                resetDisabled={isFilterEmpty}
+              />
             </Grid>
           </PaperContainer>
         </Collapse>

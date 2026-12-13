@@ -10,8 +10,6 @@ import type {
   ServerRegion,
 } from "../../types.d";
 
-import { charaIcons } from "../../utils/resources";
-
 import { Grid, CardContent, Card, styled } from "@mui/material";
 
 import LinkNoDecorationAlsoNoHover from "../styled/LinkNoDecorationAlsoHover";
@@ -22,8 +20,9 @@ const CardSelect = styled(Card)`
   }
 `;
 
-import { ContentTrans, CharaNameTrans } from "../helpers/ContentTrans";
+import { ContentTrans } from "../helpers/ContentTrans";
 import ImageWrapper from "../helpers/ImageWrapper";
+import CharaSelectGrid from "./CharaSelectGrid";
 
 const CardStory: React.FC<{
   onSetStory: (data?: {
@@ -60,48 +59,7 @@ const CardStory: React.FC<{
   return (
     <Switch>
       <Route path={`${path}`} exact>
-        <Grid container spacing={1}>
-          {!!characterProfiles &&
-            characterProfiles.map((character) => (
-              <Grid item xs={12} sm={6} md={3} key={character.characterId}>
-                <LinkNoDecorationAlsoNoHover
-                  to={`${path}/${character.characterId}`}
-                >
-                  <CardSelect>
-                    <CardContent>
-                      <Grid container justifyContent="center">
-                        <Grid item xs={4}>
-                          <ImageWrapper
-                            src={
-                              charaIcons[
-                                `CharaIcon${character.characterId}` as "CharaIcon1"
-                              ]
-                            }
-                            bgColor=""
-                            directSrc
-                            duration={0}
-                          />
-                        </Grid>
-                      </Grid>
-                    </CardContent>
-                    <CardContent>
-                      <CharaNameTrans
-                        characterId={character.characterId}
-                        originalProps={{
-                          style: { overflow: "hidden" },
-                          align: "center",
-                        }}
-                        translatedProps={{
-                          style: { overflow: "hidden" },
-                          align: "center",
-                        }}
-                      />
-                    </CardContent>
-                  </CardSelect>
-                </LinkNoDecorationAlsoNoHover>
-              </Grid>
-            ))}
-        </Grid>
+        <CharaSelectGrid path={path} characterProfiles={characterProfiles} />
       </Route>
       <Route path={`${path}/:charaId`} exact>
         {({ match }) => {

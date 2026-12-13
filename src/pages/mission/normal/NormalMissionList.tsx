@@ -1,21 +1,3 @@
-import {
-  Badge,
-  Button,
-  Chip,
-  Collapse,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-  ToggleButton,
-} from "@mui/material";
-import {
-  RotateLeft,
-  Sort,
-  SortOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-} from "@mui/icons-material";
 import React, {
   useState,
   useEffect,
@@ -31,8 +13,7 @@ import InfiniteScroll from "../../../components/helpers/InfiniteScroll";
 import GridView from "./GridView";
 import TypographyHeader from "../../../components/styled/TypographyHeader";
 import ContainerContent from "../../../components/styled/ContainerContent";
-import PaperContainer from "../../../components/styled/PaperContainer";
-import TypographyCaption from "../../../components/styled/TypographyCaption";
+import MissionFilterPanel from "../../../components/filter/MissionFilterPanel";
 
 type ViewGridType = "grid" | "agenda" | "comfy";
 
@@ -144,169 +125,29 @@ const NormalMissionList: React.FC<unknown> = () => {
         {t("common:mission.main")} - {t("common:mission.normal")}
       </TypographyHeader>
       <ContainerContent>
-        <Grid
-          container
-          justifyContent="flex-end"
-          style={{ marginBottom: "0.5rem" }}
-        >
-          <Badge
-            color="secondary"
-            variant="dot"
-            invisible={!missionTypeSelected.length}
-          >
-            <ToggleButton
-              value=""
-              color="primary"
-              selected={filterOpen}
-              onClick={() => toggleFilterOpen()}
-            >
-              {filterOpen ? <Filter /> : <FilterOutline />}
-              {filterOpen ? <Sort /> : <SortOutlined />}
-            </ToggleButton>
-          </Badge>
-        </Grid>
-        <Collapse in={filterOpen}>
-          <PaperContainer>
-            <Grid container direction="column" spacing={1}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:missionType.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {[
-                      "make",
-                      "skill_level",
-                      "master_rank",
-                      "character_rank",
-                      "set_honor",
-                      "clear",
-                      "read",
-                      "use",
-                      "buy",
-                      "inherit",
-                    ].map((tag) => (
-                      <Grid key={"mission-type-" + tag} item>
-                        <Chip
-                          clickable
-                          color={
-                            missionTypeSelected.includes(tag)
-                              ? "primary"
-                              : "default"
-                          }
-                          label={t(`mission:type.${tag}`)}
-                          onClick={() => {
-                            if (missionTypeSelected.includes(tag)) {
-                              dispatchMissionTypeSelected({
-                                type: "remove",
-                                payload: tag,
-                                storeName: "mission-normal-list-filter-type",
-                              });
-                            } else {
-                              dispatchMissionTypeSelected({
-                                type: "add",
-                                payload: tag,
-                                storeName: "mission-normal-list-filter-type",
-                              });
-                            }
-                          }}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:sort.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl>
-                        <Select
-                          value={sortType}
-                          onChange={(e) => {
-                            setSortType(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="asc">
-                            {t("filter:sort.ascending")}
-                          </MenuItem>
-                          <MenuItem value="desc">
-                            {t("filter:sort.descending")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item>
-                      <FormControl>
-                        <Select
-                          value={sortBy}
-                          onChange={(e) => {
-                            setSortBy(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="id">{t("common:id")}</MenuItem>
-                          <MenuItem value="seq">
-                            {t("common:sequence")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                // justify="space-between"
-                spacing={1}
-              >
-                <Grid item xs={false} md={1}></Grid>
-                <Grid item>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    disabled={!missionTypeSelected.length}
-                    onClick={() => {
-                      dispatchMissionTypeSelected({
-                        type: "reset",
-                        payload: "",
-                        storeName: "mission-normal-list-filter-type",
-                      });
-                    }}
-                    startIcon={<RotateLeft />}
-                  >
-                    {t("common:reset")}
-                  </Button>
-                </Grid>
-              </Grid>
-            </Grid>
-          </PaperContainer>
-        </Collapse>
+        <MissionFilterPanel
+          filterOpen={filterOpen}
+          onToggleFilterOpen={() => toggleFilterOpen()}
+          missionTypes={[
+            "make",
+            "skill_level",
+            "master_rank",
+            "character_rank",
+            "set_honor",
+            "clear",
+            "read",
+            "use",
+            "buy",
+            "inherit",
+          ]}
+          missionTypeSelected={missionTypeSelected}
+          dispatchMissionTypeSelected={dispatchMissionTypeSelected}
+          storeName="mission-normal-list-filter-type"
+          sortType={sortType}
+          onSortTypeChange={setSortType}
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+        />
         <InfiniteScroll<INormalMission>
           ViewComponent={ListCard[viewGridType]}
           callback={callback}

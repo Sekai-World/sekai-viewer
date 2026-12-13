@@ -95,6 +95,64 @@ const DescDialog: React.FC<
   );
 };
 
+const RateSection: React.FC<{
+  title: string;
+  gachaRarityRates: (GachaCardRarityRate & ICardRarity)[];
+  rates: number[];
+}> = ({ title, gachaRarityRates, rates }) => (
+  <Fragment>
+    <Grid item xs={12}>
+      <Grid
+        container
+        direction="row"
+        justifyContent="space-between"
+        alignItems="center"
+      >
+        <Grid item xs={2} md={4}>
+          <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
+            {title}
+          </Typography>
+        </Grid>
+        <Grid item xs={9} md={4}>
+          <Grid container direction="row" alignItems="flex-end" spacing={1}>
+            {gachaRarityRates.map((rate, idx) => (
+              <Grid item xs={12} key={idx}>
+                <Grid container alignItems="center">
+                  <Grid item xs={7}>
+                    {rate.cardRarityType === "rarity_birthday" ? (
+                      <Grid container justifyContent="flex-end">
+                        <Grid item>
+                          <BirthdayIcon />
+                        </Grid>
+                      </Grid>
+                    ) : (
+                      <StarIcon
+                        num={cardRarityTypeToRarity[rate.cardRarityType]}
+                        right
+                        trained={
+                          cardRarityTypeToRarity[rate.cardRarityType] >= 3
+                        }
+                      />
+                    )}
+                  </Grid>
+                  <Grid item xs={5}>
+                    <Grid container justifyContent="flex-end">
+                      <Grid item>{rates[idx].toPrecision(3)} %</Grid>
+                    </Grid>
+                  </Grid>
+                </Grid>
+              </Grid>
+            ))}
+          </Grid>
+        </Grid>
+      </Grid>
+    </Grid>
+    <Grid item xs={12}>
+      <Divider style={{ margin: "1% 0" }} />
+    </Grid>
+  </Fragment>
+);
+
 const GachaDetailPage: React.FC<unknown> = observer(() => {
   const { gachaId } = useParams<{ gachaId: string }>();
   const { t } = useTranslation();
@@ -708,142 +766,18 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
         <ContainerContent maxWidth="md">
           <Grid container direction="row">
             {!!gachaRarityRates && !!normalRates.length && (
-              <Fragment>
-                <Grid item xs={12}>
-                  <Grid
-                    container
-                    direction="row"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2} md={4}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("gacha:normalRate")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={9} md={4}>
-                      <Grid
-                        container
-                        direction="row"
-                        alignItems="flex-end"
-                        spacing={1}
-                      >
-                        {gachaRarityRates.map((rate, idx) => (
-                          <Grid item xs={12} key={idx}>
-                            <Grid container alignItems="center">
-                              <Grid item xs={7}>
-                                {rate.cardRarityType === "rarity_birthday" ? (
-                                  <Grid container justifyContent="flex-end">
-                                    <Grid item>
-                                      <BirthdayIcon />
-                                    </Grid>
-                                  </Grid>
-                                ) : (
-                                  <StarIcon
-                                    num={
-                                      cardRarityTypeToRarity[
-                                        rate.cardRarityType
-                                      ]
-                                    }
-                                    right
-                                    trained={
-                                      cardRarityTypeToRarity[
-                                        rate.cardRarityType
-                                      ] >= 3
-                                    }
-                                  />
-                                )}
-                              </Grid>
-                              <Grid item xs={5}>
-                                <Grid container justifyContent="flex-end">
-                                  <Grid item>
-                                    {normalRates[idx].toPrecision(3)} %
-                                  </Grid>
-                                </Grid>
-                              </Grid>
-                            </Grid>
-                          </Grid>
-                        ))}
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                </Grid>
-                <Grid item xs={12}>
-                  <Divider style={{ margin: "1% 0" }} />
-                </Grid>
-              </Fragment>
+              <RateSection
+                title={t("gacha:normalRate")}
+                gachaRarityRates={gachaRarityRates}
+                rates={normalRates}
+              />
             )}
             {!!gachaRarityRates && !!guaranteedRates.length && (
-              <Fragment>
-                <Grid item xs={12}>
-                  <Grid
-                    container
-                    direction="row"
-                    justifyContent="space-between"
-                    alignItems="center"
-                  >
-                    <Grid item xs={2} md={4}>
-                      <Typography
-                        variant="subtitle1"
-                        style={{ fontWeight: 600 }}
-                      >
-                        {t("gacha:guaranteedRate")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={9} md={4}>
-                      <Grid
-                        container
-                        direction="row"
-                        alignItems="flex-end"
-                        spacing={1}
-                      >
-                        {gachaRarityRates.map((rate, idx) => (
-                          <Grid item xs={12} key={idx}>
-                            <Grid container alignItems="center">
-                              <Grid item xs={7}>
-                                {rate.cardRarityType === "rarity_birthday" ? (
-                                  <Grid container justifyContent="flex-end">
-                                    <Grid item>
-                                      <BirthdayIcon />
-                                    </Grid>
-                                  </Grid>
-                                ) : (
-                                  <StarIcon
-                                    num={
-                                      cardRarityTypeToRarity[
-                                        rate.cardRarityType
-                                      ]
-                                    }
-                                    right
-                                    trained={
-                                      cardRarityTypeToRarity[
-                                        rate.cardRarityType
-                                      ] >= 3
-                                    }
-                                  />
-                                )}
-                              </Grid>
-                              <Grid item xs={5}>
-                                <Grid container justifyContent="flex-end">
-                                  <Grid item>
-                                    {guaranteedRates[idx].toPrecision(3)} %
-                                  </Grid>
-                                </Grid>
-                              </Grid>
-                            </Grid>
-                          </Grid>
-                        ))}
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                </Grid>
-                <Grid item xs={12}>
-                  <Divider style={{ margin: "1% 0" }} />
-                </Grid>
-              </Fragment>
+              <RateSection
+                title={t("gacha:guaranteedRate")}
+                gachaRarityRates={gachaRarityRates}
+                rates={guaranteedRates}
+              />
             )}
           </Grid>
         </ContainerContent>
