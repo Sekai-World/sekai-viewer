@@ -101,7 +101,13 @@ import { fetchMusicCategories, mergeMusicCategories } from "./musicCategories";
 import { useAssetI18n } from "./i18n";
 import { useLocation } from "react-router-dom";
 import useSWR from "swr";
-import { useSnackbar, VariantType } from "notistack";
+import {
+  OptionsObject,
+  SnackbarKey,
+  SnackbarMessage,
+  useSnackbar,
+  VariantType,
+} from "notistack";
 import { useTranslation } from "react-i18next";
 import { assetUrl, masterUrl } from "./urls";
 import { UserModel } from "../strapi-model";
@@ -779,8 +785,9 @@ export function useAlertSnackbar() {
   const snackbar = useSnackbar();
   const { enqueueSnackbar, closeSnackbar } = snackbar;
   return useMemo(() => {
-    const showMessage: (type: VariantType) => typeof enqueueSnackbar =
-      (type: VariantType) => (message, options) =>
+    const showMessage =
+      (type: VariantType) =>
+      (message: SnackbarMessage, options?: OptionsObject): SnackbarKey =>
         enqueueSnackbar(
           message,
           Object.assign({}, options, {
