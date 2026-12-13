@@ -61,7 +61,7 @@
     "recharts": "^3.11.3",
     "sigma": "^3.0.3",
     "swr": "^2.5.1",
-    "tesseract.js": "5.0.5",
+    "tesseract.js": "7.0.0",
     "use-debounce": "^10.1.1",
     "uuid": "^14.0.3"
   },
