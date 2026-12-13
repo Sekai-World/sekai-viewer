@@ -1044,7 +1044,8 @@ function modelNameFix(info: IScenarioInfo, data: IScenarioData) {
  * rules see "map".
  */
 function scenarioIdToAssetbundleName(scenarioId: string) {
-  let result = scenarioId;
+  // Some card scenario ids carry a " のコピー" ("copy") suffix; strip it.
+  let result = scenarioId.replace(/ のコピー$/, "");
 
   // Handle event number offset: if contains "event_" and number between 166 and 177, increment by 1
   const eventMatch = result.match(/event_(\d+)/);
