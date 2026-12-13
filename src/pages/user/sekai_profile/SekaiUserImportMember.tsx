@@ -669,8 +669,11 @@ const SekaiUserImportMember = observer(() => {
               trained:
                 (!!hashResults[idx].length &&
                   hashResults[idx][0][0].includes("after_training")) ||
-                level >=
-                  trainingLevels[cardRarityTypeToRarity[card!.cardRarityType!]],
+                (!!card &&
+                  level >=
+                    trainingLevels[
+                      cardRarityTypeToRarity[card.cardRarityType!]
+                    ]),
               useIndex: cardIds.findIndex((cardId) => cardId !== -1),
             };
           });
