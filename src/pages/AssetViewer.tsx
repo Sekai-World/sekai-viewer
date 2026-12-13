@@ -50,8 +50,7 @@ import {
 import "react-json-view-lite/dist/index.css";
 import AudioPlayer from "./music/AudioPlayer";
 import { saveFile } from "../utils/saveFile";
-import { FixedSizeList, ListOnItemsRenderedProps } from "react-window";
-import AutoSizer from "react-virtualized-auto-sizer";
+import { List, RowComponentProps } from "react-window";
 import { useRootStore } from "../stores/root";
 import { assetUrl } from "../utils/urls";
 import LinkNoDecoration from "../components/styled/LinkNoDecoration";
@@ -287,6 +286,40 @@ const Breadcrumb: React.FC<{ paths: string[] } & BreadcrumbsProps> = ({
   );
 };
 
+type AssetListRowProps = {
+  hasMore: boolean;
+  listElements: IAssetListElement[];
+  onFileClick: (filePath: string) => void;
+};
+
+const AssetListRow = ({
+  ariaAttributes,
+  index,
+  style,
+  hasMore,
+  listElements,
+  onFileClick,
+}: RowComponentProps<AssetListRowProps>) => {
+  const isLoaded =
+    (!hasMore && !!listElements.length) || index < listElements.length;
+  const element = listElements[index];
+  return (
+    <div style={style} {...ariaAttributes}>
+      {isLoaded ? (
+        element.type === "folder" ? (
+          <AssetListDirectory prefix={element.path} />
+        ) : element.type === "file" ? (
+          <AssetListFile filePath={element.path} onClick={onFileClick} />
+        ) : (
+          "Unknown Element Type!"
+        )
+      ) : (
+        <AssetListMore />
+      )}
+    </div>
+  );
+};
+
 const AssetViewer = () => {
   const { region } = useRootStore();
   const { t } = useTranslation();
@@ -323,13 +356,6 @@ const AssetViewer = () => {
   const itemCount = useMemo(
     () =>
       !!continuationToken ? listElements.length + 1 : listElements.length || 1,
-    [continuationToken, listElements.length]
-  );
-
-  const isItemLoaded = useCallback(
-    (index: number) =>
-      (!continuationToken && !!listElements.length) ||
-      index < listElements.length,
     [continuationToken, listElements.length]
   );
 
@@ -423,18 +449,33 @@ const AssetViewer = () => {
     }
   }, [initialFetching, loadMoreItems]);
 
-  const onItemsRendered = useCallback(
-    (props: ListOnItemsRenderedProps) => {
+  const onRowsRendered = useCallback(
+    (
+      _visibleRows: { startIndex: number; stopIndex: number },
+      allRows: { startIndex: number; stopIndex: number }
+    ) => {
+      // allRows includes the overscan, like overscan*Index in v1.
       if (
-        // eslint-disable-next-line react/prop-types
-        props.overscanStopIndex !== props.overscanStartIndex &&
-        // eslint-disable-next-line react/prop-types
-        props.overscanStopIndex >= listElements.length
+        allRows.stopIndex !== allRows.startIndex &&
+        allRows.stopIndex >= listElements.length
       ) {
         loadMoreItems();
       }
     },
     [listElements.length, loadMoreItems]
+  );
+
+  const onFileClick = useCallback(
+    (filePath: string) => {
+      setPreviewFilePath(filePath);
+      toggleDialogOpen();
+    },
+    [toggleDialogOpen]
+  );
+
+  const rowProps = useMemo(
+    () => ({ hasMore: !!continuationToken, listElements, onFileClick }),
+    [continuationToken, listElements, onFileClick]
   );
 
   return (
@@ -471,39 +512,16 @@ const AssetViewer = () => {
         >
           <CircularProgress color="inherit" />
         </Backdrop>
-        <AutoSizer>
-          {({ height, width }: { height: number; width: number }) => (
-            <FixedSizeList
-              itemCount={itemCount}
-              itemSize={56}
-              width={width}
-              height={height}
-              onItemsRendered={onItemsRendered}
-            >
-              {({ index, style }) => (
-                <div style={style}>
-                  {isItemLoaded(index) ? (
-                    listElements[index].type === "folder" ? (
-                      <AssetListDirectory prefix={listElements[index].path} />
-                    ) : listElements[index].type === "file" ? (
-                      <AssetListFile
-                        filePath={listElements[index].path}
-                        onClick={(filePath) => {
-                          setPreviewFilePath(filePath);
-                          toggleDialogOpen();
-                        }}
-                      />
-                    ) : (
-                      "Unknown Element Type!"
-                    )
-                  ) : (
-                    <AssetListMore />
-                  )}
-                </div>
-              )}
-            </FixedSizeList>
-          )}
-        </AutoSizer>
+        {/* Out of flow, so the Paper keeps its flex height and the list scrolls inside it. */}
+        <List
+          style={{ inset: 0, position: "absolute" }}
+          rowComponent={AssetListRow}
+          rowProps={rowProps}
+          rowCount={itemCount}
+          rowHeight={56}
+          overscanCount={2}
+          onRowsRendered={onRowsRendered}
+        />
       </Paper>
       <AssetPreview
         filePath={previewFilePath}
