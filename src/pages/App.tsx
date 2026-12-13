@@ -278,9 +278,8 @@ function ListItemWithChildren(props: {
 
   return (
     <Root>
-      <ListItem
+      <ListItemButton
         disabled={item.disabled}
-        button
         key={item.to}
         classes={{
           root: "list-item-children",
@@ -307,12 +306,11 @@ function ListItemWithChildren(props: {
           ></ListItemText>
           {/* {expansionState ? <ExpandLess /> : <ExpandMore />} */}
         </ListItem>
-      </ListItem>
+      </ListItemButton>
       <Collapse in={expansionState} timeout="auto" unmountOnExit>
         {item.children!.map((elem) => (
-          <ListItem
+          <ListItemButton
             disabled={elem.disabled}
-            button
             key={elem.to}
             classes={{
               root: "list-item-children",
@@ -328,7 +326,7 @@ function ListItemWithChildren(props: {
                 disabled={elem.disabled}
               />
             )}
-          </ListItem>
+          </ListItemButton>
         ))}
       </Collapse>
     </Root>
