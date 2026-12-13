@@ -1,6 +1,26 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+
+## [1.21.10](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.9...v1.21.10) (2026-12-13)
+
+### Features
+
+* **deploy:** release through a blue/green Argo Rollout ([#719](https://github.com/Sekai-World/sekai-viewer/issues/719)) ([e6b38ff](https://github.com/Sekai-World/sekai-viewer/commits/e6b38ff6ab6449a8398ac0687a841b4982a674ae))
+* **deps:** upgrade i18next to 27 and react-i18next to 18 ([#720](https://github.com/Sekai-World/sekai-viewer/issues/720)) ([58a961e](https://github.com/Sekai-World/sekai-viewer/commits/58a961ec7f7fa5bf8c2b5e89a039a74d7bb2bf68))
+* **deps:** upgrade mobx to 7, mobx-react-lite to 5, mobx-state-tree to 9 ([#722](https://github.com/Sekai-World/sekai-viewer/issues/722)) ([d6fad18](https://github.com/Sekai-World/sekai-viewer/commits/d6fad18d5b35993ee847642763ef26e8305949fa))
+* **deps:** upgrade small runtime libraries ([#723](https://github.com/Sekai-World/sekai-viewer/issues/723)) ([0ecae87](https://github.com/Sekai-World/sekai-viewer/commits/0ecae874c99fb607f63432f3ec8ae25bc3bda84b))
+
+### Bug Fixes
+
+* **deps:** upgrade fast-xml-parser to 5 ([#721](https://github.com/Sekai-World/sekai-viewer/issues/721)) ([a7fc70a](https://github.com/Sekai-World/sekai-viewer/commits/a7fc70a001007a39c1261c58b5760d0ab41d5110)), references [#39](https://github.com/Sekai-World/sekai-viewer/issues/39) [#34](https://github.com/Sekai-World/sekai-viewer/issues/34)
+
+### Refactors
+
+* **deps:** replace formik-mui with own Formik field bindings ([#728](https://github.com/Sekai-World/sekai-viewer/issues/728)) ([01168e9](https://github.com/Sekai-World/sekai-viewer/commits/01168e9828f77a4d7fbcc5f5cbc4a81b38f1141a))
+* **deps:** replace mui-image with an own Image component ([#726](https://github.com/Sekai-World/sekai-viewer/issues/726)) ([936972c](https://github.com/Sekai-World/sekai-viewer/commits/936972c907e422537934d2986686f266153e2b36))
+* **deps:** replace react-material-ui-carousel with StepCarousel ([#727](https://github.com/Sekai-World/sekai-viewer/issues/727)) ([93da3db](https://github.com/Sekai-World/sekai-viewer/commits/93da3dbe12d2ac2400736bd11b832dc7f173e161))
+* **deps:** replace small unmaintained libraries with native code ([#725](https://github.com/Sekai-World/sekai-viewer/issues/725)) ([c93d816](https://github.com/Sekai-World/sekai-viewer/commits/c93d8167b5e849df4e9fc1a09b2d4533cde4c70b))
 
 ### [1.21.9](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.8...v1.21.9) (2026-12-11)
 
