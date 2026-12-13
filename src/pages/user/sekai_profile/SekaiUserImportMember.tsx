@@ -50,7 +50,7 @@ import {
 } from "../../../utils";
 import { ICardInfo } from "../../../types.d";
 import { useStrapi } from "../../../utils/apiClient";
-import Carousel from "react-material-ui-carousel";
+import StepCarousel from "../../../components/helpers/StepCarousel";
 import { Alert } from "@mui/material";
 import { LoadingButton } from "@mui/lab";
 import { useRootStore } from "../../../stores/root";
@@ -1353,7 +1353,7 @@ const SekaiUserImportMember = observer(() => {
         fullWidth
         fullScreen={fullScreen}
       >
-        <Carousel swipe autoPlay={false}>
+        <StepCarousel>
           <DialogContent>
             <CardMedia
               image={`${
@@ -1490,7 +1490,7 @@ const SekaiUserImportMember = observer(() => {
               </Typography>
             </DialogContentText>
           </DialogContent>
-        </Carousel>
+        </StepCarousel>
         {fullScreen && (
           <DialogActions>
             <Button onClick={() => toggleHelpOpen()} variant="contained">
