@@ -31,7 +31,6 @@
     "dayjs": "^1.11.23",
     "fast-xml-parser": "^5.12.1",
     "formik": "^2.4.9",
-    "formik-mui": "5.0.0-alpha.1",
     "graphology": "^0.26.0",
     "howler": "^2.2.4",
     "humanize-duration": "^3.36.1",

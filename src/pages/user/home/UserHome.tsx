@@ -14,7 +14,7 @@ import {
 } from "@mui/material";
 import { Check, Clear, Create, Upload, Logout } from "@mui/icons-material";
 import { Field, Form, Formik } from "formik";
-import { Select, TextField } from "formik-mui";
+import { Select, TextField } from "../../../components/helpers/FormikFields";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useHistory } from "react-router-dom";

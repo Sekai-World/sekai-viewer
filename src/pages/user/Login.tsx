@@ -11,7 +11,7 @@ import {
 } from "@mui/material";
 import { AccountCircle, Twitter, VpnKey } from "@mui/icons-material";
 import { Field, Form, Formik } from "formik";
-import { TextField } from "formik-mui";
+import { TextField } from "../../components/helpers/FormikFields";
 import Discord from "~icons/mdi/discord";
 import React, { Fragment, useEffect } from "react";
 import { useTranslation } from "react-i18next";

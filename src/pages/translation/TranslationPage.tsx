@@ -6,7 +6,7 @@ import {
   MenuItem,
 } from "@mui/material";
 import { Field, Formik } from "formik";
-import { Select } from "formik-mui";
+import { Select } from "../../components/helpers/FormikFields";
 import React, { Fragment, useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";

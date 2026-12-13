@@ -18,7 +18,7 @@ import {
 } from "@mui/material";
 import { Check, Clear, Delete, Twitter, Update } from "@mui/icons-material";
 import { Field, Form, Formik } from "formik";
-import { TextField } from "formik-mui";
+import { TextField } from "../../../components/helpers/FormikFields";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import StepCarousel from "../../../components/helpers/StepCarousel";
