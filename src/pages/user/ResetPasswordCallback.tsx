@@ -1,4 +1,4 @@
-import { Button, CircularProgress, Grid, InputAdornment } from "@mui/material";
+import { Grid, InputAdornment } from "@mui/material";
 import { Alert } from "@mui/material";
 import { Field, Form, Formik } from "formik";
 import { TextField } from "../../components/helpers/FormikFields";
@@ -11,6 +11,7 @@ import { VpnKey } from "@mui/icons-material";
 import { useHistory } from "react-router-dom";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
+import SubmitButtonRow from "./SubmitButtonRow";
 
 const ResetPassword: React.FC<unknown> = () => {
   const { t } = useTranslation();
@@ -124,26 +125,12 @@ const ResetPassword: React.FC<unknown> = () => {
                 ></Field>
                 <br />
                 <br />
-                <input type="submit" style={{ display: "none" }} />
-                <Grid container spacing={1}>
-                  <Grid item xs={12} container alignItems="center">
-                    <Grid item>
-                      <Button
-                        variant="contained"
-                        color="primary"
-                        disabled={isSubmitting || !dirty || !isValid}
-                        onClick={submitForm}
-                      >
-                        {t("auth:common.sendResetPasswordButton")}
-                      </Button>
-                    </Grid>
-                    {isSubmitting && (
-                      <Grid item>
-                        <CircularProgress size={24} />
-                      </Grid>
-                    )}
-                  </Grid>
-                </Grid>
+                <SubmitButtonRow
+                  label={t("auth:common.sendResetPasswordButton")}
+                  disabled={isSubmitting || !dirty || !isValid}
+                  isSubmitting={isSubmitting}
+                  onClick={submitForm}
+                />
               </Form>
             </Grid>
           )}

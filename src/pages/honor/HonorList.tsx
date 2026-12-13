@@ -1,21 +1,4 @@
-import {
-  Badge,
-  Chip,
-  Collapse,
-  FormControl,
-  Grid,
-  MenuItem,
-  Select,
-  Switch,
-  TextField,
-  ToggleButton,
-} from "@mui/material";
-import {
-  Sort,
-  SortOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-} from "@mui/icons-material";
+import { Chip, Collapse, Grid } from "@mui/material";
 import React, {
   Fragment,
   useCallback,
@@ -32,7 +15,9 @@ import DetailDialog from "./HonorDetailDialog";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
-import TypographyCaption from "../../components/styled/TypographyCaption";
+import FilterRow from "../../components/filter/FilterRow";
+import FilterToggleButton from "../../components/filter/FilterToggleButton";
+import HonorCommonFilterRows from "../../components/filter/HonorCommonFilterRows";
 import { useDebounce } from "use-debounce";
 
 type ViewGridType = "grid";
@@ -169,168 +154,62 @@ const HonorList = () => {
           justifyContent="flex-end"
           style={{ marginBottom: "0.5rem" }}
         >
-          <Badge
-            color="secondary"
-            variant="dot"
-            invisible={!honorType || !searchTitle}
-          >
-            <ToggleButton
-              value=""
-              color="primary"
-              selected={filterOpen}
-              onClick={() => toggleFilterOpen()}
-            >
-              {filterOpen ? <Filter /> : <FilterOutline />}
-              {filterOpen ? <Sort /> : <SortOutlined />}
-            </ToggleButton>
-          </Badge>
+          <FilterToggleButton
+            showSortIcon
+            badgeInvisible={!honorType || !searchTitle}
+            selected={filterOpen}
+            onClick={() => toggleFilterOpen()}
+          />
         </Grid>
         <Collapse in={filterOpen}>
           <PaperContainer>
             <Grid container direction="column" spacing={1}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
+              <FilterRow
+                label={t("filter:honorType.caption")}
+                labelMd={2}
+                contentMd={10}
               >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>
-                    {t("filter:honorType.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <Grid container spacing={1}>
-                    <Grid item>
+                <Grid container spacing={1}>
+                  <Grid item>
+                    <Chip
+                      clickable
+                      color={honorType === "" ? "primary" : "default"}
+                      label={t("filter:not_set")}
+                      onClick={() => {
+                        setHonorType("");
+                      }}
+                    />
+                  </Grid>
+                  {Array.from(
+                    new Set(honorGroups.map((hg) => hg.honorType))
+                  ).map((hg) => (
+                    <Grid key={hg} item>
                       <Chip
                         clickable
-                        color={honorType === "" ? "primary" : "default"}
-                        label={t("filter:not_set")}
+                        color={honorType === hg ? "primary" : "default"}
+                        label={t(`honor:type.${hg}`)}
                         onClick={() => {
-                          setHonorType("");
+                          honorType === hg
+                            ? setHonorType("")
+                            : setHonorType(hg);
                         }}
                       />
                     </Grid>
-                    {Array.from(
-                      new Set(honorGroups.map((hg) => hg.honorType))
-                    ).map((hg) => (
-                      <Grid key={hg} item>
-                        <Chip
-                          clickable
-                          color={honorType === hg ? "primary" : "default"}
-                          label={t(`honor:type.${hg}`)}
-                          onClick={() => {
-                            honorType === hg
-                              ? setHonorType("")
-                              : setHonorType(hg);
-                          }}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
+                  ))}
                 </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>
-                    {t("filter:sort.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortType}
-                          onChange={(e) => {
-                            setSortType(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="asc">
-                            {t("filter:sort.ascending")}
-                          </MenuItem>
-                          <MenuItem value="desc">
-                            {t("filter:sort.descending")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortBy}
-                          onChange={(e) => {
-                            setSortBy(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="id">{t("common:id")}</MenuItem>
-                          <MenuItem value="seq">
-                            {t("common:sequence")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>{t("common:title")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <FormControl size="small">
-                    <TextField
-                      size="small"
-                      fullWidth
-                      value={searchTitle}
-                      onChange={(e) => setSearchTitle(e.target.value)}
-                      sx={{ minWidth: "200px" }}
-                    />
-                  </FormControl>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>
-                    {t("filter:honorType.group_only_once")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <Switch
-                        checked={isHonorGroupOnce}
-                        onChange={() => setIsHonorGroupOnce((state) => !state)}
-                      />
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
+              </FilterRow>
+              <HonorCommonFilterRows
+                sortType={sortType}
+                onSortTypeChange={setSortType}
+                sortBy={sortBy}
+                onSortByChange={setSortBy}
+                searchTitle={searchTitle}
+                onSearchTitleChange={setSearchTitle}
+                isHonorGroupOnce={isHonorGroupOnce}
+                onHonorGroupOnceToggle={() =>
+                  setIsHonorGroupOnce((state) => !state)
+                }
+              />
             </Grid>
           </PaperContainer>
         </Collapse>

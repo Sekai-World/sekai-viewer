@@ -1,34 +1,21 @@
 import {
   Avatar,
-  Badge,
   Button,
   Chip,
   CircularProgress,
   Collapse,
   Container,
-  FormControl,
   FormControlLabel,
   Grid,
   IconButton,
   InputAdornment,
   MenuItem,
   Popover,
-  Select,
   Switch,
   TextField,
-  ToggleButton,
   Typography,
 } from "@mui/material";
-import {
-  Add,
-  Check,
-  RotateLeft,
-  Save as SaveIcon,
-  Sort,
-  SortOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-} from "@mui/icons-material";
+import { Add, Check, RotateLeft, Save as SaveIcon } from "@mui/icons-material";
 import React, {
   useCallback,
   useEffect,
@@ -74,7 +61,11 @@ import { ISekaiCardState, ISekaiCardTeam } from "../../../stores/sekai";
 import { observer } from "mobx-react-lite";
 import { autorun } from "mobx";
 import FilterCardsModal from "../../../components/widgets/FilterCardsModal";
-import TypographyCaption from "../../../components/styled/TypographyCaption";
+import FilterRow from "../../../components/filter/FilterRow";
+import FilterToggleButton from "../../../components/filter/FilterToggleButton";
+import FilterButtonsRow from "../../../components/filter/FilterButtonsRow";
+import SortSelects from "../../../components/filter/SortSelects";
+import ToggleChipGroup from "../../../components/filter/ToggleChipGroup";
 
 type EditableSekaiCardField =
   | "level"
@@ -495,25 +486,16 @@ const SekaiUserCardList = observer(() => {
           <Grid item>
             <Grid container spacing={1}>
               <Grid item>
-                <Badge
-                  color="secondary"
-                  variant="dot"
-                  invisible={
+                <FilterToggleButton
+                  showSortIcon
+                  badgeInvisible={
                     !characterSelected.length &&
                     !attrSelected.length &&
                     !raritySelected.length
                   }
-                >
-                  <ToggleButton
-                    value=""
-                    color="primary"
-                    selected={filterOpen}
-                    onClick={() => toggleFilterOpen()}
-                  >
-                    {filterOpen ? <Filter /> : <FilterOutline />}
-                    {filterOpen ? <Sort /> : <SortOutlined />}
-                  </ToggleButton>
-                </Badge>
+                  selected={filterOpen}
+                  onClick={() => toggleFilterOpen()}
+                />
               </Grid>
             </Grid>
           </Grid>
@@ -522,358 +504,202 @@ const SekaiUserCardList = observer(() => {
       <Grid item xs={12}>
         <Collapse in={filterOpen}>
           <Grid container direction="column" spacing={2}>
-            <Grid item container xs={12} alignItems="center" spacing={1}>
-              <Grid item xs={12} md={1}>
-                <TypographyCaption>
-                  {t("filter:character.caption")}
-                </TypographyCaption>
-              </Grid>
-              <Grid item xs={12} md={11}>
-                <Grid container spacing={1}>
-                  {Array.from({ length: 26 }).map((_, idx) => (
-                    <Grid key={"chara-filter-" + idx} item>
-                      <Chip
-                        clickable
-                        color={
-                          characterSelected.includes(idx + 1)
-                            ? "primary"
-                            : "default"
-                        }
-                        avatar={
-                          <Avatar
-                            alt={getCharaName(idx + 1)}
-                            src={
-                              charaIcons[`CharaIcon${idx + 1}` as "CharaIcon1"]
-                            }
-                          />
-                        }
-                        label={getCharaName(idx + 1)}
-                        onClick={() => {
-                          if (characterSelected.includes(idx + 1)) {
-                            dispatchCharacterSelected({
-                              payload: idx + 1,
-                              storeName:
-                                "user-profile-sekai-cards-filter-charas",
-                              type: "remove",
-                            });
-                          } else {
-                            dispatchCharacterSelected({
-                              payload: idx + 1,
-                              storeName:
-                                "user-profile-sekai-cards-filter-charas",
-                              type: "add",
-                            });
-                          }
-                        }}
-                      />
-                    </Grid>
-                  ))}
-                </Grid>
-              </Grid>
-            </Grid>
-            <Grid item container xs={12} alignItems="center" spacing={1}>
-              <Grid item xs={12} md={1}>
-                <TypographyCaption>{t("common:attribute")}</TypographyCaption>
-              </Grid>
-              <Grid item xs={12} md={11}>
-                <Grid container spacing={1}>
-                  {["cute", "mysterious", "cool", "happy", "pure"].map(
-                    (attr) => (
-                      <Grid key={"attr-filter-" + attr} item>
-                        <Chip
-                          clickable
-                          color={
-                            attrSelected.includes(attr) ? "primary" : "default"
-                          }
-                          avatar={
-                            <Avatar
-                              alt={attr}
-                              src={attrIconMap[attr as "cool"]}
-                            />
-                          }
-                          label={
-                            <Typography
-                              variant="body2"
-                              style={{ textTransform: "capitalize" }}
-                            >
-                              {attr}
-                            </Typography>
-                          }
-                          onClick={() => {
-                            if (attrSelected.includes(attr)) {
-                              dispatchAttrSelected({
-                                payload: attr,
-                                storeName:
-                                  "user-profile-sekai-cards-filter-attrs",
-                                type: "remove",
-                              });
-                            } else {
-                              dispatchAttrSelected({
-                                payload: attr,
-                                storeName:
-                                  "user-profile-sekai-cards-filter-attrs",
-                                type: "add",
-                              });
-                            }
-                          }}
-                        />
-                      </Grid>
-                    )
-                  )}
-                </Grid>
-              </Grid>
-            </Grid>
-            {characterSelected.some((cId) => cId >= 21) && (
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("common:support_unit")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {unitProfiles &&
-                      [
-                        "theme_park",
-                        "street",
-                        "idol",
-                        "school_refusal",
-                        "light_sound",
-                      ].map((supportUnit) => (
-                        <Grid key={"supportUnit-filter-" + supportUnit} item>
-                          <Chip
-                            clickable
-                            color={
-                              supportUnitSelected.includes(supportUnit)
-                                ? "primary"
-                                : "default"
-                            }
-                            avatar={
-                              <Avatar
-                                alt={supportUnit}
-                                src={UnitLogoMiniMap[supportUnit as "idol"]}
-                              />
-                            }
-                            label={
-                              <Typography variant="body2">
-                                {getTranslated(
-                                  `unit_profile:${supportUnit}.name`,
-                                  unitProfiles.find(
-                                    (up) => up.unit === supportUnit
-                                  )!.unitName
-                                )}
-                              </Typography>
-                            }
-                            onClick={() => {
-                              if (supportUnitSelected.includes(supportUnit)) {
-                                dispatchSupportUnitSelected({
-                                  payload: supportUnit,
-                                  storeName:
-                                    "user-profile-sekai-cards-filter-support-units",
-                                  type: "remove",
-                                });
-                              } else {
-                                dispatchSupportUnitSelected({
-                                  payload: supportUnit,
-                                  storeName:
-                                    "user-profile-sekai-cards-filter-support-units",
-                                  type: "add",
-                                });
-                              }
-                            }}
-                          />
-                        </Grid>
-                      ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-            )}
-            <Grid item container xs={12} alignItems="center" spacing={1}>
-              <Grid item xs={12} md={1}>
-                <TypographyCaption>{t("card:rarity")}</TypographyCaption>
-              </Grid>
-              <Grid item xs={12} md={11}>
-                <Grid container spacing={1}>
-                  {[1, 2, 3, 4, 5].map((rarity) => (
-                    <Grid key={rarity} item>
-                      <Chip
-                        clickable
-                        color={
-                          raritySelected.map((rs) => rs.rarity).includes(rarity)
-                            ? "primary"
-                            : "default"
-                        }
-                        label={
-                          <Grid container>
-                            {Array.from({
-                              length: rarity === 5 ? 1 : rarity,
-                            }).map((_, idx) => (
-                              <Grid item key={`rarity-${idx}`}>
-                                <img
-                                  src={
-                                    rarity >= 5
-                                      ? rarityBirthday
-                                      : rarity >= 3
-                                        ? rarityAfterTraining
-                                        : rarityNormal
-                                  }
-                                  alt="rarity star"
-                                  height="16"
-                                ></img>
-                              </Grid>
-                            ))}
-                          </Grid>
-                        }
-                        onClick={() => {
-                          if (
-                            raritySelected
-                              .map((rs) => rs.rarity)
-                              .includes(rarity)
-                          ) {
-                            dispatchRaritySelected({
-                              payload: {
-                                cardRarityType:
-                                  rarity === 5
-                                    ? "rarity_birthday"
-                                    : `rarity_${rarity}`,
-                                rarity,
-                              },
-                              storeName:
-                                "user-profile-sekai-cards-filter-rarities",
-                              type: "remove",
-                            });
-                          } else {
-                            dispatchRaritySelected({
-                              payload: {
-                                cardRarityType:
-                                  rarity === 5
-                                    ? "rarity_birthday"
-                                    : `rarity_${rarity}`,
-                                rarity,
-                              },
-                              storeName:
-                                "user-profile-sekai-cards-filter-rarities",
-                              type: "add",
-                            });
-                          }
-                        }}
-                      />
-                    </Grid>
-                  ))}
-                </Grid>
-              </Grid>
-            </Grid>
-            <Grid item container xs={12} alignItems="center" spacing={1}>
-              <Grid item xs={12} md={1}>
-                <TypographyCaption>
-                  {t("filter:sort.caption")}
-                </TypographyCaption>
-              </Grid>
-              <Grid item xs={12} md={11}>
-                <Grid container spacing={1}>
-                  <Grid item>
-                    <FormControl>
-                      <Select
-                        value={sortType}
-                        onChange={(e) => {
-                          setSortType(e.target.value as string);
-                        }}
-                        style={{ minWidth: "100px" }}
-                      >
-                        <MenuItem value="asc">
-                          {t("filter:sort.ascending")}
-                        </MenuItem>
-                        <MenuItem value="desc">
-                          {t("filter:sort.descending")}
-                        </MenuItem>
-                      </Select>
-                    </FormControl>
-                  </Grid>
-                  <Grid item>
-                    <FormControl>
-                      <Select
-                        value={sortBy}
-                        onChange={(e) => {
-                          setSortBy(e.target.value as string);
-                        }}
-                        style={{ minWidth: "100px" }}
-                      >
-                        <MenuItem value="id">{t("common:id")}</MenuItem>
-                        <MenuItem value="rarity">{t("common:rarity")}</MenuItem>
-                        <MenuItem value="level">{t("common:level")}</MenuItem>
-                        <MenuItem value="releaseAt">
-                          {t("common:startAt")}
-                        </MenuItem>
-                        <MenuItem value="power" disabled>
-                          {t("card:power")}
-                        </MenuItem>
-                      </Select>
-                    </FormControl>
-                  </Grid>
-                </Grid>
-              </Grid>
-            </Grid>
-            <Grid
-              item
-              container
-              xs={12}
-              alignItems="center"
-              // justify="space-between"
-              spacing={1}
+            <FilterRow
+              label={t("filter:character.caption")}
+              spaceBetween={false}
             >
-              <Grid item xs={false} md={1}></Grid>
-              <Grid item>
-                <Button
-                  variant="contained"
-                  color="primary"
-                  disabled={
-                    !characterSelected.length &&
-                    !attrSelected.length &&
-                    // !skillSelected.length &&
-                    !raritySelected.length
+              <ToggleChipGroup
+                options={Array.from({ length: 26 }, (_, idx) => idx + 1)}
+                selected={characterSelected}
+                dispatch={dispatchCharacterSelected}
+                storeName="user-profile-sekai-cards-filter-charas"
+                getKey={(charaId) => "chara-filter-" + (charaId - 1)}
+                getAvatar={(charaId) => (
+                  <Avatar
+                    alt={getCharaName(charaId)}
+                    src={charaIcons[`CharaIcon${charaId}` as "CharaIcon1"]}
+                  />
+                )}
+                getLabel={(charaId) => getCharaName(charaId)}
+              />
+            </FilterRow>
+            <FilterRow label={t("common:attribute")} spaceBetween={false}>
+              <ToggleChipGroup
+                options={["cute", "mysterious", "cool", "happy", "pure"]}
+                selected={attrSelected}
+                dispatch={dispatchAttrSelected}
+                storeName="user-profile-sekai-cards-filter-attrs"
+                getKey={(attr) => "attr-filter-" + attr}
+                getAvatar={(attr) => (
+                  <Avatar alt={attr} src={attrIconMap[attr as "cool"]} />
+                )}
+                getLabel={(attr) => (
+                  <Typography
+                    variant="body2"
+                    style={{ textTransform: "capitalize" }}
+                  >
+                    {attr}
+                  </Typography>
+                )}
+              />
+            </FilterRow>
+            {characterSelected.some((cId) => cId >= 21) && (
+              <FilterRow label={t("common:support_unit")}>
+                <ToggleChipGroup
+                  options={
+                    unitProfiles
+                      ? [
+                          "theme_park",
+                          "street",
+                          "idol",
+                          "school_refusal",
+                          "light_sound",
+                        ]
+                      : []
                   }
-                  onClick={() => {
-                    dispatchCharacterSelected({
-                      payload: 0,
-                      storeName: "user-profile-sekai-cards-filter-charas",
-                      type: "reset",
-                    });
-                    dispatchAttrSelected({
-                      payload: "",
-                      storeName: "user-profile-sekai-cards-filter-attrs",
-                      type: "reset",
-                    });
-                    dispatchRaritySelected({
-                      payload: {
-                        cardRarityType: "",
-                        rarity: 0,
-                      },
-                      storeName: "user-profile-sekai-cards-filter-rarities",
-                      type: "reset",
-                    });
-                    // dispatchSkillSelected({
-                    //   type: "reset",
-                    //   payload: "",
-                    // });
-                    dispatchSupportUnitSelected({
-                      payload: "",
-                      storeName:
-                        "user-profile-sekai-cards-filter-support-units",
-                      type: "reset",
-                    });
-                  }}
-                  startIcon={<RotateLeft />}
-                >
-                  {t("common:reset")}
-                </Button>
+                  selected={supportUnitSelected}
+                  dispatch={dispatchSupportUnitSelected}
+                  storeName="user-profile-sekai-cards-filter-support-units"
+                  getKey={(supportUnit) => "supportUnit-filter-" + supportUnit}
+                  getAvatar={(supportUnit) => (
+                    <Avatar
+                      alt={supportUnit}
+                      src={UnitLogoMiniMap[supportUnit as "idol"]}
+                    />
+                  )}
+                  getLabel={(supportUnit) => (
+                    <Typography variant="body2">
+                      {getTranslated(
+                        `unit_profile:${supportUnit}.name`,
+                        unitProfiles!.find((up) => up.unit === supportUnit)!
+                          .unitName
+                      )}
+                    </Typography>
+                  )}
+                />
+              </FilterRow>
+            )}
+            <FilterRow label={t("card:rarity")} spaceBetween={false}>
+              <Grid container spacing={1}>
+                {[1, 2, 3, 4, 5].map((rarity) => (
+                  <Grid key={rarity} item>
+                    <Chip
+                      clickable
+                      color={
+                        raritySelected.map((rs) => rs.rarity).includes(rarity)
+                          ? "primary"
+                          : "default"
+                      }
+                      label={
+                        <Grid container>
+                          {Array.from({
+                            length: rarity === 5 ? 1 : rarity,
+                          }).map((_, idx) => (
+                            <Grid item key={`rarity-${idx}`}>
+                              <img
+                                src={
+                                  rarity >= 5
+                                    ? rarityBirthday
+                                    : rarity >= 3
+                                      ? rarityAfterTraining
+                                      : rarityNormal
+                                }
+                                alt="rarity star"
+                                height="16"
+                              ></img>
+                            </Grid>
+                          ))}
+                        </Grid>
+                      }
+                      onClick={() => {
+                        if (
+                          raritySelected.map((rs) => rs.rarity).includes(rarity)
+                        ) {
+                          dispatchRaritySelected({
+                            payload: {
+                              cardRarityType:
+                                rarity === 5
+                                  ? "rarity_birthday"
+                                  : `rarity_${rarity}`,
+                              rarity,
+                            },
+                            storeName:
+                              "user-profile-sekai-cards-filter-rarities",
+                            type: "remove",
+                          });
+                        } else {
+                          dispatchRaritySelected({
+                            payload: {
+                              cardRarityType:
+                                rarity === 5
+                                  ? "rarity_birthday"
+                                  : `rarity_${rarity}`,
+                              rarity,
+                            },
+                            storeName:
+                              "user-profile-sekai-cards-filter-rarities",
+                            type: "add",
+                          });
+                        }
+                      }}
+                    />
+                  </Grid>
+                ))}
               </Grid>
+            </FilterRow>
+            <FilterRow label={t("filter:sort.caption")} spaceBetween={false}>
+              <SortSelects
+                sortType={sortType}
+                onSortTypeChange={setSortType}
+                sortBy={sortBy}
+                onSortByChange={setSortBy}
+                sortByOptions={[
+                  { value: "id", label: t("common:id") },
+                  { value: "rarity", label: t("common:rarity") },
+                  { value: "level", label: t("common:level") },
+                  { value: "releaseAt", label: t("common:startAt") },
+                  { value: "power", label: t("card:power"), disabled: true },
+                ]}
+              />
+            </FilterRow>
+            <FilterButtonsRow
+              resetColor="primary"
+              resetDisabled={
+                !characterSelected.length &&
+                !attrSelected.length &&
+                // !skillSelected.length &&
+                !raritySelected.length
+              }
+              onReset={() => {
+                dispatchCharacterSelected({
+                  payload: 0,
+                  storeName: "user-profile-sekai-cards-filter-charas",
+                  type: "reset",
+                });
+                dispatchAttrSelected({
+                  payload: "",
+                  storeName: "user-profile-sekai-cards-filter-attrs",
+                  type: "reset",
+                });
+                dispatchRaritySelected({
+                  payload: {
+                    cardRarityType: "",
+                    rarity: 0,
+                  },
+                  storeName: "user-profile-sekai-cards-filter-rarities",
+                  type: "reset",
+                });
+                // dispatchSkillSelected({
+                //   type: "reset",
+                //   payload: "",
+                // });
+                dispatchSupportUnitSelected({
+                  payload: "",
+                  storeName: "user-profile-sekai-cards-filter-support-units",
+                  type: "reset",
+                });
+              }}
+            >
               <Grid item>
                 <Button
                   variant="contained"
@@ -886,7 +712,7 @@ const SekaiUserCardList = observer(() => {
                   {t("card:apply_event_filter")}
                 </Button>
               </Grid>
-            </Grid>
+            </FilterButtonsRow>
           </Grid>
         </Collapse>
       </Grid>

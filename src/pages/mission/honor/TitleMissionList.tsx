@@ -1,25 +1,10 @@
 import {
-  Badge,
-  Button,
-  Chip,
-  Collapse,
   Dialog,
   DialogContent,
   Divider,
-  FormControl,
   Grid,
-  MenuItem,
-  Select,
-  ToggleButton,
   Typography,
 } from "@mui/material";
-import {
-  RotateLeft,
-  Sort,
-  SortOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-} from "@mui/icons-material";
 import React, {
   useState,
   useEffect,
@@ -42,8 +27,13 @@ import InfiniteScroll from "../../../components/helpers/InfiniteScroll";
 import GridView from "./GridView";
 import TypographyHeader from "../../../components/styled/TypographyHeader";
 import ContainerContent from "../../../components/styled/ContainerContent";
-import PaperContainer from "../../../components/styled/PaperContainer";
-import TypographyCaption from "../../../components/styled/TypographyCaption";
+import MissionFilterPanel from "../../../components/filter/MissionFilterPanel";
+import {
+  DetailContentTransRow,
+  DetailDescriptionRow,
+  DetailRow,
+  HonorLevelRows,
+} from "../../honor/HonorDetailDialog";
 
 type ViewGridType = "grid" | "agenda" | "comfy";
 
@@ -102,32 +92,20 @@ const DetailDialog: React.FC<{
             <DegreeImage resourceBoxId={resourceBoxId} type="mission_reward" />
           </Grid>
         </Grid>
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-            {t("common:id")}
-          </Typography>
+        <DetailRow label={t("common:id")}>
           <Typography>{honor.id}</Typography>
-        </Grid>
+        </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-            {t("common:title")}
-          </Typography>
+        <DetailContentTransRow
+          label={t("common:title")}
+          contentKey={`honor_name:${honor.name}`}
+          original={honor.name}
+        />
+        <Divider style={{ margin: "1% 0" }} />
+        <DetailDescriptionRow label={t("common:description")}>
           <ContentTrans
-            contentKey={`honor_name:${honor.name}`}
-            original={honor.name}
+            contentKey={`honor_mission:${missionData.id}`}
+            original={missionData.sentence}
             originalProps={{
               align: "right",
             }}
@@ -135,48 +113,13 @@ const DetailDialog: React.FC<{
               align: "right",
             }}
           />
-        </Grid>
+        </DetailDescriptionRow>
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Grid item xs={3} md={2}>
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:description")}
-            </Typography>
-          </Grid>
-          <Grid item xs={8} md={9}>
-            <ContentTrans
-              contentKey={`honor_mission:${missionData.id}`}
-              original={missionData.sentence}
-              originalProps={{
-                align: "right",
-              }}
-              translatedProps={{
-                align: "right",
-              }}
-            />
-          </Grid>
-        </Grid>
-        <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-            {t("mission:type.caption")}
-          </Typography>
+        <DetailRow label={t("mission:type.caption")}>
           <Typography>
             {t(`mission:type.${missionData.honorMissionType}`)}
           </Typography>
-        </Grid>
+        </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
         <Grid
           container
@@ -195,72 +138,19 @@ const DetailDialog: React.FC<{
           </Grid>
         </Grid>
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-            {t("honor:honor_group")}
-          </Typography>
-          <ContentTrans
-            contentKey={`honorGroup_name:${honorGroup.id}`}
-            original={honorGroup.name}
-            originalProps={{
-              align: "right",
-            }}
-            translatedProps={{
-              align: "right",
-            }}
-          />
-        </Grid>
+        <DetailContentTransRow
+          label={t("honor:honor_group")}
+          contentKey={`honorGroup_name:${honorGroup.id}`}
+          original={honorGroup.name}
+        />
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-            {t("common:rarity")}
-          </Typography>
+        <DetailRow label={t("common:rarity")}>
           <Typography>{t(`honor:rarity.${honor.honorRarity}`)}</Typography>
-        </Grid>
+        </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
         {honor.levels.map((level) => (
           <Fragment key={level.honorId}>
-            <Grid
-              container
-              direction="row"
-              wrap="nowrap"
-              justifyContent="space-between"
-              alignItems="center"
-            >
-              <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-                {t("common:level")}
-              </Typography>
-              <Typography>{level.level}</Typography>
-            </Grid>
-            <Divider style={{ margin: "1% 0" }} />
-            <Grid
-              container
-              direction="row"
-              wrap="nowrap"
-              justifyContent="space-between"
-              alignItems="center"
-            >
-              <Grid item xs={3} md={2}>
-                <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-                  {t("common:description")}
-                </Typography>
-              </Grid>
-              <Grid item xs={8} md={9}>
-                <Typography align="right">{level.description}</Typography>
-              </Grid>
-            </Grid>
+            <HonorLevelRows level={level} />
             <Divider style={{ margin: "1% 0" }} />
           </Fragment>
         ))}
@@ -365,173 +255,33 @@ const TitleMissionList: React.FC<unknown> = () => {
         {t("common:mission.main")} - {t("common:mission.honor")}
       </TypographyHeader>
       <ContainerContent>
-        <Grid
-          container
-          justifyContent="flex-end"
-          style={{ marginBottom: "0.5rem" }}
-        >
-          <Badge
-            color="secondary"
-            variant="dot"
-            invisible={!missionTypeSelected.length}
-          >
-            <ToggleButton
-              value=""
-              color="primary"
-              selected={filterOpen}
-              onClick={() => toggleFilterOpen()}
-            >
-              {filterOpen ? <Filter /> : <FilterOutline />}
-              {filterOpen ? <Sort /> : <SortOutlined />}
-            </ToggleButton>
-          </Badge>
-        </Grid>
-        <Collapse in={filterOpen}>
-          <PaperContainer>
-            <Grid container direction="column" spacing={1}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:missionType.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {[
-                      "clear_live",
-                      "player_rank",
-                      "character_rank",
-                      "unit_rank",
-                      "collect",
-                      "duplicate_card",
-                      "area_item",
-                      "login",
-                      "master",
-                      "multi_live",
-                      "action_set",
-                      "read_story",
-                      "virtual_live",
-                      "friend",
-                    ].map((tag) => (
-                      <Grid key={"mission-type-" + tag} item>
-                        <Chip
-                          clickable
-                          color={
-                            missionTypeSelected.includes(tag)
-                              ? "primary"
-                              : "default"
-                          }
-                          label={t(`mission:type.${tag}`)}
-                          onClick={() => {
-                            if (missionTypeSelected.includes(tag)) {
-                              dispatchMissionTypeSelected({
-                                type: "remove",
-                                payload: tag,
-                                storeName: "mission-honor-list-filter-type",
-                              });
-                            } else {
-                              dispatchMissionTypeSelected({
-                                type: "add",
-                                payload: tag,
-                                storeName: "mission-honor-list-filter-type",
-                              });
-                            }
-                          }}
-                        />
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>
-                    {t("filter:sort.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl>
-                        <Select
-                          value={sortType}
-                          onChange={(e) => {
-                            setSortType(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="asc">
-                            {t("filter:sort.ascending")}
-                          </MenuItem>
-                          <MenuItem value="desc">
-                            {t("filter:sort.descending")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item>
-                      <FormControl>
-                        <Select
-                          value={sortBy}
-                          onChange={(e) => {
-                            setSortBy(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="id">{t("common:id")}</MenuItem>
-                          <MenuItem value="seq">
-                            {t("common:sequence")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                // justify="space-between"
-                spacing={1}
-              >
-                <Grid item xs={false} md={1}></Grid>
-                <Grid item>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    disabled={!missionTypeSelected.length}
-                    onClick={() => {
-                      dispatchMissionTypeSelected({
-                        type: "reset",
-                        payload: "",
-                        storeName: "mission-honor-list-filter-type",
-                      });
-                    }}
-                    startIcon={<RotateLeft />}
-                  >
-                    {t("common:reset")}
-                  </Button>
-                </Grid>
-              </Grid>
-            </Grid>
-          </PaperContainer>
-        </Collapse>
+        <MissionFilterPanel
+          filterOpen={filterOpen}
+          onToggleFilterOpen={() => toggleFilterOpen()}
+          missionTypes={[
+            "clear_live",
+            "player_rank",
+            "character_rank",
+            "unit_rank",
+            "collect",
+            "duplicate_card",
+            "area_item",
+            "login",
+            "master",
+            "multi_live",
+            "action_set",
+            "read_story",
+            "virtual_live",
+            "friend",
+          ]}
+          missionTypeSelected={missionTypeSelected}
+          dispatchMissionTypeSelected={dispatchMissionTypeSelected}
+          storeName="mission-honor-list-filter-type"
+          sortType={sortType}
+          onSortTypeChange={setSortType}
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+        />
         <InfiniteScroll<IHonorMission>
           ViewComponent={ListCard[viewGridType]}
           callback={callback}

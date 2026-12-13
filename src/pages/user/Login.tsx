@@ -1,6 +1,5 @@
 import {
   Button,
-  CircularProgress,
   Divider,
   Grid,
   InputAdornment,
@@ -30,6 +29,7 @@ import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import { getErrorId } from "../../utils/errors";
+import SubmitButtonRow from "./SubmitButtonRow";
 
 const Login: React.FC<unknown> = observer(() => {
   const theme = useTheme();
@@ -149,32 +149,13 @@ const Login: React.FC<unknown> = observer(() => {
                     </Grid>
                   </Grid>
                   <br />
-                  <input type="submit" style={{ display: "none" }} />
-                  <Grid container spacing={1}>
-                    <Grid
-                      item
-                      xs={12}
-                      container
-                      alignItems="center"
-                      spacing={1}
-                    >
-                      <Grid item>
-                        <Button
-                          variant="contained"
-                          color="primary"
-                          disabled={isSubmitting || !dirty || !isValid}
-                          onClick={submitForm}
-                        >
-                          {t("auth:common.loginButton")}
-                        </Button>
-                      </Grid>
-                      {isSubmitting && (
-                        <Grid item>
-                          <CircularProgress size={24} />
-                        </Grid>
-                      )}
-                    </Grid>
-                  </Grid>
+                  <SubmitButtonRow
+                    label={t("auth:common.loginButton")}
+                    disabled={isSubmitting || !dirty || !isValid}
+                    isSubmitting={isSubmitting}
+                    onClick={submitForm}
+                    spacing={1}
+                  />
                 </Form>
               </Grid>
               <Grid item xs={12} md={1}>

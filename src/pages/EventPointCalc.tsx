@@ -65,6 +65,34 @@ const difficulties: Record<number, string> = {
   4: "Master",
 };
 
+const ResultRow: React.FC<{
+  label: React.ReactNode;
+  value: React.ReactNode;
+}> = ({ label, value }) => (
+  <Grid item xs={12}>
+    <Grid
+      container
+      justifyContent="space-between"
+      sx={(theme) => ({ margin: theme.spacing(1, 0) })}
+    >
+      <Grid item xs={4}>
+        <Typography
+          align="center"
+          sx={(theme) => ({
+            fontWeight: theme.typography.fontWeightBold,
+          })}
+        >
+          {label}
+        </Typography>
+      </Grid>
+      <Grid item xs={4}>
+        <Typography align="center">{value}</Typography>
+      </Grid>
+    </Grid>
+    <Divider />
+  </Grid>
+);
+
 const EventPointCalc: React.FC<unknown> = () => {
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
@@ -886,122 +914,28 @@ const EventPointCalc: React.FC<unknown> = () => {
                 <ContainerContent maxWidth="md">
                   <Paper variant="outlined">
                     <Grid container>
-                      <Grid item xs={12}>
-                        <Grid
-                          container
-                          justifyContent="space-between"
-                          sx={(theme) => ({ margin: theme.spacing(1, 0) })}
-                        >
-                          <Grid item xs={4}>
-                            <Typography
-                              align="center"
-                              sx={(theme) => ({
-                                fontWeight: theme.typography.fontWeightBold,
-                              })}
-                            >
-                              {t("event_calc:result.eventPointPerPlay")}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={4}>
-                            <Typography align="center">{eventPoint}</Typography>
-                          </Grid>
-                        </Grid>
-                        <Divider />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Grid
-                          container
-                          justifyContent="space-between"
-                          sx={(theme) => ({ margin: theme.spacing(1, 0) })}
-                        >
-                          <Grid item xs={4}>
-                            <Typography
-                              align="center"
-                              sx={(theme) => ({
-                                fontWeight: theme.typography.fontWeightBold,
-                              })}
-                            >
-                              {t("event_calc:result.playClount")}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={4}>
-                            <Typography align="center">{needCount}</Typography>
-                          </Grid>
-                        </Grid>
-                        <Divider />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Grid
-                          container
-                          justifyContent="space-between"
-                          sx={(theme) => ({ margin: theme.spacing(1, 0) })}
-                        >
-                          <Grid item xs={4}>
-                            <Typography
-                              align="center"
-                              sx={(theme) => ({
-                                fontWeight: theme.typography.fontWeightBold,
-                              })}
-                            >
-                              {t("event_calc:result.playTime")}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={4}>
-                            <Typography align="center">
-                              {humanizeShort(needTimeSeconds * 1000, {
-                                round: true,
-                              })}
-                            </Typography>
-                          </Grid>
-                        </Grid>
-                        <Divider />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Grid
-                          container
-                          justifyContent="space-between"
-                          sx={(theme) => ({ margin: theme.spacing(1, 0) })}
-                        >
-                          <Grid item xs={4}>
-                            <Typography
-                              align="center"
-                              sx={(theme) => ({
-                                fontWeight: theme.typography.fontWeightBold,
-                              })}
-                            >
-                              {t("event_calc:result.useBoost")}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={4}>
-                            <Typography align="center">{needBoost}</Typography>
-                          </Grid>
-                        </Grid>
-                        <Divider />
-                      </Grid>
-                      <Grid item xs={12}>
-                        <Grid
-                          container
-                          justifyContent="space-between"
-                          sx={(theme) => ({ margin: theme.spacing(1, 0) })}
-                        >
-                          <Grid item xs={4}>
-                            <Typography
-                              align="center"
-                              sx={(theme) => ({
-                                fontWeight: theme.typography.fontWeightBold,
-                              })}
-                            >
-                              {t("event_calc:result.totalPoint")}
-                            </Typography>
-                          </Grid>
-                          <Grid item xs={4}>
-                            <Typography align="center">
-                              {eventPoint * needCount + currentPoint}
-                            </Typography>
-                          </Grid>
-                        </Grid>
-                        <Divider />
-                      </Grid>
+                      <ResultRow
+                        label={t("event_calc:result.eventPointPerPlay")}
+                        value={eventPoint}
+                      />
+                      <ResultRow
+                        label={t("event_calc:result.playClount")}
+                        value={needCount}
+                      />
+                      <ResultRow
+                        label={t("event_calc:result.playTime")}
+                        value={humanizeShort(needTimeSeconds * 1000, {
+                          round: true,
+                        })}
+                      />
+                      <ResultRow
+                        label={t("event_calc:result.useBoost")}
+                        value={needBoost}
+                      />
+                      <ResultRow
+                        label={t("event_calc:result.totalPoint")}
+                        value={eventPoint * needCount + currentPoint}
+                      />
                     </Grid>
                   </Paper>
                 </ContainerContent>

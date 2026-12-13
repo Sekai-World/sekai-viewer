@@ -1,22 +1,4 @@
-import {
-  GetApp,
-  GetAppOutlined,
-  Publish,
-  PublishOutlined,
-  Update,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutlined,
-} from "@mui/icons-material";
-import {
-  Badge,
-  Grid,
-  ToggleButtonGroup,
-  ToggleButton,
-  Collapse,
-  FormControl,
-  TextField,
-} from "@mui/material";
-import Pound from "~icons/mdi/pound";
+import { Grid, Collapse } from "@mui/material";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { IVirtualLiveInfo } from "../../types.d";
@@ -29,7 +11,9 @@ import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import { useDebounce } from "use-debounce";
 import PaperContainer from "../../components/styled/PaperContainer";
-import TypographyCaption from "../../components/styled/TypographyCaption";
+import FilterRow from "../../components/filter/FilterRow";
+import FilterSearchField from "../../components/filter/FilterSearchField";
+import SortToggleBar from "../../components/filter/SortToggleBar";
 
 type ViewGridType = "agenda";
 type VirtualLiveSortType = "asc" | "desc";
@@ -148,99 +132,28 @@ const VirtualLiveList: React.FC<unknown> = observer(() => {
     [isReady, lastQueryFin, limit, page, sortedCache.length]
   );
 
-  const handleUpdateSortType = useCallback(
-    (_: React.MouseEvent<HTMLElement>, sort: VirtualLiveSortType | null) => {
-      setSortType(sort || "asc");
-    },
-    [setSortType]
-  );
-
-  const handleUpdateSortBy = useCallback(
-    (_: React.MouseEvent<HTMLElement>, sort: VirtualLiveSortBy | null) => {
-      setSortBy(sort || "id");
-    },
-    [setSortBy]
-  );
-
   return (
     <Fragment>
       <TypographyHeader>{t("common:virtualLive")}</TypographyHeader>
       <ContainerContent>
-        <Grid container justifyContent="space-between">
-          <Grid item>
-            <Grid container spacing={1}>
-              <Grid item>
-                <ToggleButtonGroup
-                  value={sortType}
-                  color="primary"
-                  exclusive
-                  onChange={handleUpdateSortType}
-                >
-                  <ToggleButton value="asc">
-                    {sortType === "asc" ? <Publish /> : <PublishOutlined />}
-                  </ToggleButton>
-                  <ToggleButton value="desc">
-                    {sortType === "desc" ? <GetApp /> : <GetAppOutlined />}
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </Grid>
-              <Grid item>
-                <ToggleButtonGroup
-                  size="medium"
-                  value={sortBy}
-                  color="primary"
-                  exclusive
-                  onChange={handleUpdateSortBy}
-                >
-                  <ToggleButton value="id">
-                    <Pound />
-                  </ToggleButton>
-                  <ToggleButton value="startAt">
-                    <Update />
-                  </ToggleButton>
-                </ToggleButtonGroup>
-              </Grid>
-            </Grid>
-          </Grid>
-          <Grid item>
-            <Badge color="secondary" variant="dot" invisible={!searchTitle}>
-              <ToggleButton
-                value=""
-                color="primary"
-                selected={filterOpened}
-                onClick={() => toggleFilterOpened()}
-              >
-                {filterOpened ? <Filter /> : <FilterOutlined />}
-              </ToggleButton>
-            </Badge>
-          </Grid>
-        </Grid>
+        <SortToggleBar
+          sortType={sortType}
+          onSortTypeChange={setSortType}
+          sortBy={sortBy}
+          onSortByChange={setSortBy}
+          filterOpened={filterOpened}
+          onFilterToggle={() => toggleFilterOpened()}
+          filterBadgeInvisible={!searchTitle}
+        />
         <Collapse in={filterOpened}>
           <PaperContainer>
             <Grid container direction="column" spacing={2}>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption>{t("common:title")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <FormControl size="small">
-                    <TextField
-                      size="small"
-                      fullWidth
-                      value={searchTitle}
-                      onChange={(e) => setSearchTitle(e.target.value)}
-                      sx={{ minWidth: "200px" }}
-                    />
-                  </FormControl>
-                </Grid>
-              </Grid>
+              <FilterRow label={t("common:title")}>
+                <FilterSearchField
+                  value={searchTitle}
+                  onChange={setSearchTitle}
+                />
+              </FilterRow>
             </Grid>
           </PaperContainer>
         </Collapse>

@@ -2,6 +2,7 @@ import { Card, CardContent, Grid, Typography } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import {
+  IBeginnerMission,
   INormalMission,
   IResourceBoxInfo,
   ResourceBoxDetail,
@@ -11,7 +12,13 @@ import CommonMaterialIcon from "../../../components/widgets/CommonMaterialIcon";
 import { useCachedData } from "../../../utils";
 import MaterialIcon from "../../../components/widgets/MaterialIcon";
 
-const GridView: React.FC<{ data?: INormalMission }> = ({ data }) => {
+/** Mission card shared by the normal and beginner mission lists. */
+export const MissionGridView: React.FC<{
+  data?: INormalMission | IBeginnerMission;
+  contentKeyPrefix: "normal_mission" | "beginner_mission";
+  wrap?: "nowrap";
+  materialItemContainer?: boolean;
+}> = ({ data, contentKeyPrefix, wrap, materialItemContainer }) => {
   const [resourceBoxes] = useCachedData<IResourceBoxInfo>("resourceBoxes");
 
   const [rewards, setRewards] = useState<ResourceBoxDetail[]>([]);
@@ -54,13 +61,13 @@ const GridView: React.FC<{ data?: INormalMission }> = ({ data }) => {
   return (
     <Fragment>
       <Card sx={{ cursor: "pointer" }}>
-        <Grid container alignItems="center">
+        <Grid container alignItems="center" wrap={wrap}>
           <Grid item xs={8} md={9}>
             <CardContent style={{ paddingBottom: "16px" }}>
               <Grid container direction="column" spacing={1}>
                 <Grid item>
                   <ContentTrans
-                    contentKey={`normal_mission:${data.id}`}
+                    contentKey={`${contentKeyPrefix}:${data.id}`}
                     original={data.sentence}
                     originalProps={{
                       variant: "subtitle1",
@@ -80,7 +87,11 @@ const GridView: React.FC<{ data?: INormalMission }> = ({ data }) => {
           >
             {rewards.map((reward) =>
               reward.resourceType === "material" ? (
-                <Grid item key={reward.resourceBoxId}>
+                <Grid
+                  item
+                  key={reward.resourceBoxId}
+                  container={materialItemContainer}
+                >
                   <MaterialIcon
                     materialId={reward.resourceId!}
                     quantity={reward.resourceQuantity}
@@ -103,5 +114,9 @@ const GridView: React.FC<{ data?: INormalMission }> = ({ data }) => {
     </Fragment>
   );
 };
+
+const GridView: React.FC<{ data?: INormalMission }> = ({ data }) => (
+  <MissionGridView data={data} contentKeyPrefix="normal_mission" />
+);
 
 export default GridView;

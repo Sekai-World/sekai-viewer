@@ -19,6 +19,35 @@ const CardStyled = styled(Card)(({ theme }) => ({
   padding: theme.spacing(1.5, 0),
 }));
 
+const SnippetLayout: React.FC<{
+  icon?: React.ReactNode;
+  contentXs: number;
+  label: React.ReactNode;
+  audioUrl?: string;
+  children?: React.ReactNode;
+}> = ({ icon, contentXs, label, audioUrl, children }) => (
+  <CardStyled>
+    <Grid container alignItems="center" spacing={1}>
+      <Grid item xs={3} md={2} lg={1}>
+        {icon}
+      </Grid>
+      <Grid item xs={contentXs} md={9} lg={10}>
+        <Grid container spacing={1}>
+          <Grid item xs={12}>
+            <Chip label={label} />
+          </Grid>
+          {children}
+        </Grid>
+      </Grid>
+      {audioUrl ? (
+        <Grid item xs={1}>
+          <AudioPlayButton url={audioUrl} />
+        </Grid>
+      ) : null}
+    </Grid>
+  </CardStyled>
+);
+
 export const Talk: React.FC<{
   characterId: number;
   characterName: string;
@@ -26,32 +55,20 @@ export const Talk: React.FC<{
   voiceUrl: string;
 }> = ({ characterId, characterName, text, voiceUrl }) => {
   return (
-    <CardStyled>
-      <Grid container alignItems="center" spacing={1}>
-        <Grid item xs={3} md={2} lg={1}>
-          <Grid container justifyContent="center">
-            <Avatar
-              src={charaIcons[`CharaIcon${characterId}` as "CharaIcon1"]}
-            />
-          </Grid>
+    <SnippetLayout
+      icon={
+        <Grid container justifyContent="center">
+          <Avatar src={charaIcons[`CharaIcon${characterId}` as "CharaIcon1"]} />
         </Grid>
-        <Grid item xs={7} md={9} lg={10}>
-          <Grid container spacing={1}>
-            <Grid item xs={12}>
-              <Chip label={characterName} />
-            </Grid>
-            <Grid item xs={12}>
-              <Typography>{text}</Typography>
-            </Grid>
-          </Grid>
-        </Grid>
-        {voiceUrl ? (
-          <Grid item xs={1}>
-            <AudioPlayButton url={voiceUrl} />
-          </Grid>
-        ) : null}
+      }
+      contentXs={7}
+      label={characterName}
+      audioUrl={voiceUrl}
+    >
+      <Grid item xs={12}>
+        <Typography>{text}</Typography>
       </Grid>
-    </CardStyled>
+    </SnippetLayout>
   );
 };
 
@@ -68,115 +85,71 @@ export const SpecialEffect: React.FC<{
   switch (seType) {
     case "FullScreenText":
       return (
-        <CardStyled>
-          <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={3} md={2} lg={1}></Grid>
-            <Grid item xs={7} md={9} lg={10}>
-              <Grid container spacing={1}>
-                <Grid item xs={12}>
-                  <Chip label={t("story_reader:snippet.FullScreenText")} />
-                </Grid>
-                <Grid item xs={12}>
-                  {/* Text-story SpecialEffectData.StringVal is string-typed; keep the legacy failure if malformed data violates that schema. */}
-                  <Typography>{text!.trimStart()}</Typography>
-                </Grid>
-              </Grid>
-            </Grid>
-            {resource ? (
-              <Grid item xs={1}>
-                <AudioPlayButton url={resource} />
-              </Grid>
-            ) : null}
+        <SnippetLayout
+          contentXs={7}
+          label={t("story_reader:snippet.FullScreenText")}
+          audioUrl={resource}
+        >
+          <Grid item xs={12}>
+            {/* Text-story SpecialEffectData.StringVal is string-typed; keep the legacy failure if malformed data violates that schema. */}
+            <Typography>{text!.trimStart()}</Typography>
           </Grid>
-        </CardStyled>
+        </SnippetLayout>
       );
     case "Telop":
       return (
-        <CardStyled>
-          <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={3} md={2} lg={1}></Grid>
-            <Grid item xs={8} md={9} lg={10}>
-              <Grid container spacing={1}>
-                <Grid item xs={12}>
-                  <Chip label={t("story_reader:snippet.Telop")} />
-                </Grid>
-                <Grid item xs={12}>
-                  {/* Text-story SpecialEffectData.StringVal is string-typed; keep the legacy failure if malformed data violates that schema. */}
-                  <Typography>{text!.trimStart()}</Typography>
-                </Grid>
-              </Grid>
-            </Grid>
+        <SnippetLayout contentXs={8} label={t("story_reader:snippet.Telop")}>
+          <Grid item xs={12}>
+            {/* Text-story SpecialEffectData.StringVal is string-typed; keep the legacy failure if malformed data violates that schema. */}
+            <Typography>{text!.trimStart()}</Typography>
           </Grid>
-        </CardStyled>
+        </SnippetLayout>
       );
     case "ChangeBackground":
       return (
-        <CardStyled>
-          <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={3} md={2} lg={1}></Grid>
-            <Grid item xs={8} md={9} lg={10}>
-              <Grid container spacing={1}>
-                <Grid item xs={12}>
-                  <Chip label={t("story_reader:snippet.ChangeBackground")} />
-                </Grid>
-                {isBGOpen ? (
-                  <Grid item xs={12}>
-                    <div onClick={() => window.open(resource, "_blank")}>
-                      <Image
-                        src={resource}
-                        style={{ cursor: "pointer" }}
-                        bgColor=""
-                        // aspectRatio={1.624}
-                      />
-                    </div>
-                  </Grid>
-                ) : (
-                  <Grid item xs={12}>
-                    <Button
-                      variant="contained"
-                      onClick={() => setIsBGOpen(true)}
-                    >
-                      {t("story_reader:snippet.ShowBackground")}
-                    </Button>
-                  </Grid>
-                )}
-              </Grid>
+        <SnippetLayout
+          contentXs={8}
+          label={t("story_reader:snippet.ChangeBackground")}
+        >
+          {isBGOpen ? (
+            <Grid item xs={12}>
+              <div onClick={() => window.open(resource, "_blank")}>
+                <Image
+                  src={resource}
+                  style={{ cursor: "pointer" }}
+                  bgColor=""
+                  // aspectRatio={1.624}
+                />
+              </div>
             </Grid>
-          </Grid>
-        </CardStyled>
+          ) : (
+            <Grid item xs={12}>
+              <Button variant="contained" onClick={() => setIsBGOpen(true)}>
+                {t("story_reader:snippet.ShowBackground")}
+              </Button>
+            </Grid>
+          )}
+        </SnippetLayout>
       );
     case "Movie":
       return (
-        <CardStyled>
-          <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={3} md={2} lg={1}></Grid>
-            <Grid item xs={8} md={9} lg={10}>
-              <Grid container spacing={1}>
-                <Grid item xs={12}>
-                  <Chip label={t("story_reader:snippet.Movie")} />
-                </Grid>
-                {isMovieOpen ? (
-                  <Grid item xs={12}>
-                    <MoviePlayer
-                      path={resource}
-                      style={{ maxWidth: "100%" }}
-                      controls
-                    />
-                  </Grid>
-                ) : (
-                  <Grid item xs={12}>
-                    <Button
-                      variant="contained"
-                      onClick={() => setIsMovieOpen(true)}
-                    >
-                      {t("story_reader:snippet.ShowMovie")}
-                    </Button>
-                  </Grid>
-                )}
-              </Grid>
+        <SnippetLayout contentXs={8} label={t("story_reader:snippet.Movie")}>
+          {isMovieOpen ? (
+            <Grid item xs={12}>
+              <MoviePlayer
+                path={resource}
+                style={{ maxWidth: "100%" }}
+                controls
+              />
             </Grid>
-          </Grid>
-        </CardStyled>
+          ) : (
+            <Grid item xs={12}>
+              <Button variant="contained" onClick={() => setIsMovieOpen(true)}>
+                {t("story_reader:snippet.ShowMovie")}
+              </Button>
+            </Grid>
+          )}
+        </SnippetLayout>
       );
     default:
       return null;
@@ -191,36 +164,23 @@ export const Sound: React.FC<{
   const { t } = useTranslation();
 
   return (
-    <CardStyled>
-      <Grid container alignItems="center" spacing={1}>
-        <Grid item xs={3} md={2} lg={1}></Grid>
-        <Grid item xs={7} md={9} lg={10}>
-          <Grid container spacing={1}>
-            <Grid item xs={12}>
-              <Chip
-                label={
-                  hasBgm
-                    ? t("story_reader:snippet.BGM")
-                    : hasSe
-                      ? t("story_reader:snippet.SE")
-                      : "UNKNOWN"
-                }
-              />
-            </Grid>
-            {voiceUrl.endsWith("bgm00000.mp3") ? (
-              <Grid item xs={12}>
-                <Typography>{t("story_reader:snippet.NoSound")}</Typography>
-              </Grid>
-            ) : null}
-          </Grid>
+    <SnippetLayout
+      contentXs={7}
+      label={
+        hasBgm
+          ? t("story_reader:snippet.BGM")
+          : hasSe
+            ? t("story_reader:snippet.SE")
+            : "UNKNOWN"
+      }
+      audioUrl={voiceUrl.endsWith("bgm00000.mp3") ? undefined : voiceUrl}
+    >
+      {voiceUrl.endsWith("bgm00000.mp3") ? (
+        <Grid item xs={12}>
+          <Typography>{t("story_reader:snippet.NoSound")}</Typography>
         </Grid>
-        {voiceUrl && !voiceUrl.endsWith("bgm00000.mp3") ? (
-          <Grid item xs={1}>
-            <AudioPlayButton url={voiceUrl} />
-          </Grid>
-        ) : null}
-      </Grid>
-    </CardStyled>
+      ) : null}
+    </SnippetLayout>
   );
 };
 
@@ -231,38 +191,28 @@ export const MysekaiTalk: React.FC<{
   voiceUrl?: string;
 }> = ({ characterId, characterName, text, voiceUrl }) => {
   return (
-    <CardStyled>
-      <Grid container alignItems="center" spacing={1}>
-        <Grid item xs={3} md={2} lg={1}>
-          <Grid container justifyContent="center">
-            <img
-              src={chibiIcons[`ChibiIcon${characterId}` as "ChibiIcon1"]}
-              alt={characterName}
-              style={{
-                width: 56,
-                height: 56,
-                objectFit: "cover",
-                display: "block",
-              }}
-            />
-          </Grid>
+    <SnippetLayout
+      icon={
+        <Grid container justifyContent="center">
+          <img
+            src={chibiIcons[`ChibiIcon${characterId}` as "ChibiIcon1"]}
+            alt={characterName}
+            style={{
+              width: 56,
+              height: 56,
+              objectFit: "cover",
+              display: "block",
+            }}
+          />
         </Grid>
-        <Grid item xs={7} md={9} lg={10}>
-          <Grid container spacing={1}>
-            <Grid item xs={12}>
-              <Chip label={characterName} />
-            </Grid>
-            <Grid item xs={12}>
-              <Typography>{text}</Typography>
-            </Grid>
-          </Grid>
-        </Grid>
-        {voiceUrl ? (
-          <Grid item xs={1}>
-            <AudioPlayButton url={voiceUrl} />
-          </Grid>
-        ) : null}
+      }
+      contentXs={7}
+      label={characterName}
+      audioUrl={voiceUrl}
+    >
+      <Grid item xs={12}>
+        <Typography>{text}</Typography>
       </Grid>
-    </CardStyled>
+    </SnippetLayout>
   );
 };

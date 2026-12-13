@@ -1,4 +1,4 @@
-import { Button, CircularProgress, Grid, InputAdornment } from "@mui/material";
+import { Grid, InputAdornment } from "@mui/material";
 import { Email } from "@mui/icons-material";
 import { Alert } from "@mui/material";
 import { Field, Form, Formik } from "formik";
@@ -9,6 +9,7 @@ import { useAlertSnackbar } from "../../utils";
 import { useStrapi } from "../../utils/apiClient";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
+import SubmitButtonRow from "./SubmitButtonRow";
 
 const ResetPassword: React.FC<unknown> = () => {
   const { t } = useTranslation();
@@ -71,26 +72,13 @@ const ResetPassword: React.FC<unknown> = () => {
                 ></Field>
                 <br />
                 <br />
-                <input type="submit" style={{ display: "none" }} />
-                <Grid container spacing={1}>
-                  <Grid item xs={12} container alignItems="center" spacing={1}>
-                    <Grid item>
-                      <Button
-                        variant="contained"
-                        color="primary"
-                        disabled={isSubmitting || !dirty || !isValid}
-                        onClick={submitForm}
-                      >
-                        {t("auth:common.sendResetPasswordEmailButton")}
-                      </Button>
-                    </Grid>
-                    {isSubmitting && (
-                      <Grid item>
-                        <CircularProgress size={24} />
-                      </Grid>
-                    )}
-                  </Grid>
-                </Grid>
+                <SubmitButtonRow
+                  label={t("auth:common.sendResetPasswordEmailButton")}
+                  disabled={isSubmitting || !dirty || !isValid}
+                  isSubmitting={isSubmitting}
+                  onClick={submitForm}
+                  spacing={1}
+                />
               </Form>
             </Grid>
           )}

@@ -75,6 +75,38 @@ const eventTypes = Object.freeze([
   },
 ]);
 
+const InclExclRadioGroup: React.FC<{
+  value: EventFilterInclExclType;
+  onChange: (value: EventFilterInclExclType) => void;
+}> = ({ value, onChange }) => {
+  const { t } = useTranslation();
+
+  const options: { value: EventFilterInclExclType; label: string }[] = [
+    { value: "both", label: t("filter:both") },
+    { value: "incl", label: t("filter:incl") },
+    { value: "excl", label: t("filter:excl") },
+  ];
+
+  return (
+    <FormControl size="small">
+      <RadioGroup row>
+        {options.map((option) => (
+          <FormControlLabel
+            key={option.value}
+            value={option.value}
+            control={<Radio />}
+            label={option.label}
+            checked={value === option.value}
+            onChange={(_, checked) => {
+              if (checked) onChange(option.value);
+            }}
+          />
+        ))}
+      </RadioGroup>
+    </FormControl>
+  );
+};
+
 const EventListFilter: React.FC<{
   filterOpened: boolean;
   toggleFilterOpened: () => void;
@@ -490,37 +522,10 @@ const EventListFilter: React.FC<{
               <TypographyCaption>{t("event:keyStory")}</TypographyCaption>
             </Grid>
             <Grid item xs={12} md={10}>
-              <FormControl size="small">
-                <RadioGroup row>
-                  <FormControlLabel
-                    value="both"
-                    control={<Radio />}
-                    label={t("filter:both")}
-                    checked={isKeyEventStory === "both"}
-                    onChange={(_, checked) => {
-                      if (checked) setIsKeyEventStory("both");
-                    }}
-                  />
-                  <FormControlLabel
-                    value="incl"
-                    control={<Radio />}
-                    label={t("filter:incl")}
-                    checked={isKeyEventStory === "incl"}
-                    onChange={(_, checked) => {
-                      if (checked) setIsKeyEventStory("incl");
-                    }}
-                  />
-                  <FormControlLabel
-                    value="excl"
-                    control={<Radio />}
-                    label={t("filter:excl")}
-                    checked={isKeyEventStory === "excl"}
-                    onChange={(_, checked) => {
-                      if (checked) setIsKeyEventStory("excl");
-                    }}
-                  />
-                </RadioGroup>
-              </FormControl>
+              <InclExclRadioGroup
+                value={isKeyEventStory}
+                onChange={setIsKeyEventStory}
+              />
             </Grid>
           </Grid>
           <Grid
@@ -537,37 +542,10 @@ const EventListFilter: React.FC<{
               </TypographyCaption>
             </Grid>
             <Grid item xs={12} md={10}>
-              <FormControl size="small">
-                <RadioGroup row>
-                  <FormControlLabel
-                    value="both"
-                    control={<Radio />}
-                    label={t("filter:both")}
-                    checked={hasEventMusic === "both"}
-                    onChange={(_, checked) => {
-                      if (checked) setHasEventMusic("both");
-                    }}
-                  />
-                  <FormControlLabel
-                    value="incl"
-                    control={<Radio />}
-                    label={t("filter:incl")}
-                    checked={hasEventMusic === "incl"}
-                    onChange={(_, checked) => {
-                      if (checked) setHasEventMusic("incl");
-                    }}
-                  />
-                  <FormControlLabel
-                    value="excl"
-                    control={<Radio />}
-                    label={t("filter:excl")}
-                    checked={hasEventMusic === "excl"}
-                    onChange={(_, checked) => {
-                      if (checked) setHasEventMusic("excl");
-                    }}
-                  />
-                </RadioGroup>
-              </FormControl>
+              <InclExclRadioGroup
+                value={hasEventMusic}
+                onChange={setHasEventMusic}
+              />
             </Grid>
           </Grid>
           <Grid

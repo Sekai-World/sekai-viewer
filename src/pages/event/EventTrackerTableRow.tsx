@@ -19,6 +19,178 @@ import DegreeImage from "../../components/widgets/DegreeImage";
 import EventTrackerGraph from "./EventTrackerGraph";
 import BondsDegreeImage from "../../components/widgets/BondsDegreeImage";
 
+const RankingCells: React.FC<{
+  rankingReward?:
+    EventRankingRewardRange | IWorldBloomChapterRankingRewardRange;
+  rankingData: EventRankingResponse;
+  eventDuration: number;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  carnivalIconUsesRankingEventId?: boolean;
+}> = ({
+  rankingReward,
+  rankingData,
+  eventDuration,
+  open,
+  setOpen,
+  carnivalIconUsesRankingEventId = false,
+}) => (
+  <Fragment>
+    <TableCell>
+      {!!rankingData.score && (
+        <IconButton
+          aria-label="expand row"
+          size="small"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
+        </IconButton>
+      )}
+    </TableCell>
+    <TableCell>
+      {rankingReward ? (
+        (() => {
+          if (
+            "eventRankingRewards" in rankingReward &&
+            Array.isArray(rankingReward.eventRankingRewards)
+          ) {
+            return (
+              <DegreeImage
+                style={{
+                  maxHeight: "40px",
+                  minWidth: "160px",
+                  maxWidth: "220px",
+                }}
+                resourceBoxId={
+                  rankingReward.eventRankingRewards[0].resourceBoxId
+                }
+                type="event_ranking_reward"
+              />
+            );
+          } else if ("resourceBoxId" in rankingReward) {
+            return (
+              <DegreeImage
+                style={{
+                  maxHeight: "40px",
+                  minWidth: "160px",
+                  maxWidth: "220px",
+                }}
+                resourceBoxId={rankingReward.resourceBoxId}
+                type="world_bloom_chapter_ranking_reward"
+              />
+            );
+          } else {
+            return <Typography>{`# ${rankingData.rank}`}</Typography>;
+          }
+        })()
+      ) : (
+        <Typography>{`# ${rankingData.rank}`}</Typography>
+      )}
+    </TableCell>
+    <TableCell>
+      <Grid container alignItems="center" spacing={1}>
+        {rankingData.userCheerfulCarnival &&
+          rankingData.userCheerfulCarnival.eventId && (
+            <Grid item md={3} lg={2} xl={1}>
+              <CheerfulCarnivalTeamIcon
+                eventId={
+                  carnivalIconUsesRankingEventId
+                    ? rankingData.eventId
+                    : rankingData.userCheerfulCarnival.eventId
+                }
+                teamId={rankingData.userCheerfulCarnival.cheerfulCarnivalTeamId}
+              />
+            </Grid>
+          )}
+        <Grid item md={8} lg={9} xl={10}>
+          <Typography style={{ minWidth: "100px" }}>
+            {rankingData.userName}
+          </Typography>
+        </Grid>
+      </Grid>
+    </TableCell>
+    <TableCell>
+      <Typography align="right" style={{ minWidth: "80px" }}>
+        {rankingData.score}
+      </Typography>
+    </TableCell>
+    <TableCell>
+      <Typography align="right" style={{ minWidth: "80px" }}>
+        {Math.round(rankingData.score / (eventDuration / 1000 / 3600))}
+      </Typography>
+    </TableCell>
+  </Fragment>
+);
+
+const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
+  rankingData,
+}) => (
+  <Grid item xs={9} sm={10} md={11}>
+    <Grid container>
+      <Grid item xs={12}>
+        <Typography variant="subtitle1" fontWeight="bold">
+          {rankingData.userName}
+        </Typography>
+        {rankingData.userProfile && (
+          <Typography variant="subtitle2">
+            {rankingData.userProfile.word}
+          </Typography>
+        )}
+      </Grid>
+      {rankingData.userProfile && !rankingData.userProfileHonors && (
+        <Grid item xs={12} container spacing={1}>
+          {rankingData.userProfile.honorId1 && (
+            <Grid item xs={4} md={3} lg={2}>
+              <DegreeImage
+                honorId={rankingData.userProfile.honorId1}
+                honorLevel={rankingData.userProfile.honorLevel1}
+              />
+            </Grid>
+          )}
+          {rankingData.userProfile.honorId2 && (
+            <Grid item xs={4} md={3} lg={2}>
+              <DegreeImage
+                honorId={rankingData.userProfile.honorId2}
+                honorLevel={rankingData.userProfile.honorLevel2}
+              />
+            </Grid>
+          )}
+          {rankingData.userProfile.honorId3 && (
+            <Grid item xs={4} md={3} lg={2}>
+              <DegreeImage
+                honorId={rankingData.userProfile.honorId3}
+                honorLevel={rankingData.userProfile.honorLevel3}
+              />
+            </Grid>
+          )}
+        </Grid>
+      )}
+      {rankingData.userProfile && rankingData.userProfileHonors && (
+        <Grid item xs={12} container spacing={1}>
+          {rankingData.userProfileHonors.map((honor) => (
+            <Grid item xs={12} md={4} key={honor.honorId}>
+              {honor.profileHonorType === "normal" ? (
+                <DegreeImage
+                  honorId={honor.honorId}
+                  honorLevel={honor.honorLevel}
+                />
+              ) : honor.profileHonorType === "bonds" ? (
+                <BondsDegreeImage
+                  honorId={honor.honorId}
+                  bondsHonorWordId={honor.bondsHonorWordId!}
+                  type={honor.profileHonorType}
+                  viewType={honor.bondsHonorViewType}
+                  honorLevel={honor.honorLevel}
+                />
+              ) : null}
+            </Grid>
+          ))}
+        </Grid>
+      )}
+    </Grid>
+  </Grid>
+);
+
 export const HistoryRow: React.FC<{
   rankingReward?:
     EventRankingRewardRange | IWorldBloomChapterRankingRewardRange;
@@ -40,87 +212,13 @@ export const HistoryRow: React.FC<{
         key={rankingData.userId}
         onClick={() => !!rankingData.score && setOpen(!open)}
       >
-        <TableCell>
-          {!!rankingData.score && (
-            <IconButton
-              aria-label="expand row"
-              size="small"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
-            </IconButton>
-          )}
-        </TableCell>
-        <TableCell>
-          {rankingReward ? (
-            (() => {
-              if (
-                "eventRankingRewards" in rankingReward &&
-                Array.isArray(rankingReward.eventRankingRewards)
-              ) {
-                return (
-                  <DegreeImage
-                    style={{
-                      maxHeight: "40px",
-                      minWidth: "160px",
-                      maxWidth: "220px",
-                    }}
-                    resourceBoxId={
-                      rankingReward.eventRankingRewards[0].resourceBoxId
-                    }
-                    type="event_ranking_reward"
-                  />
-                );
-              } else if ("resourceBoxId" in rankingReward) {
-                return (
-                  <DegreeImage
-                    style={{
-                      maxHeight: "40px",
-                      minWidth: "160px",
-                      maxWidth: "220px",
-                    }}
-                    resourceBoxId={rankingReward.resourceBoxId}
-                    type="world_bloom_chapter_ranking_reward"
-                  />
-                );
-              } else {
-                return <Typography>{`# ${rankingData.rank}`}</Typography>;
-              }
-            })()
-          ) : (
-            <Typography>{`# ${rankingData.rank}`}</Typography>
-          )}
-        </TableCell>
-        <TableCell>
-          <Grid container alignItems="center" spacing={1}>
-            {rankingData.userCheerfulCarnival &&
-              rankingData.userCheerfulCarnival.eventId && (
-                <Grid item md={3} lg={2} xl={1}>
-                  <CheerfulCarnivalTeamIcon
-                    eventId={rankingData.userCheerfulCarnival.eventId}
-                    teamId={
-                      rankingData.userCheerfulCarnival.cheerfulCarnivalTeamId
-                    }
-                  />
-                </Grid>
-              )}
-            <Grid item md={8} lg={9} xl={10}>
-              <Typography style={{ minWidth: "100px" }}>
-                {rankingData.userName}
-              </Typography>
-            </Grid>
-          </Grid>
-        </TableCell>
-        <TableCell>
-          <Typography align="right" style={{ minWidth: "80px" }}>
-            {rankingData.score}
-          </Typography>
-        </TableCell>
-        <TableCell>
-          <Typography align="right" style={{ minWidth: "80px" }}>
-            {Math.round(rankingData.score / (eventDuration / 1000 / 3600))}
-          </Typography>
-        </TableCell>
+        <RankingCells
+          rankingReward={rankingReward}
+          rankingData={rankingData}
+          eventDuration={eventDuration}
+          open={open}
+          setOpen={setOpen}
+        />
       </TableRow>
       <TableRow>
         <TableCell colSpan={5} style={{ paddingTop: 0, paddingBottom: 0 }}>
@@ -136,71 +234,7 @@ export const HistoryRow: React.FC<{
                   />
                 )}
               </Grid>
-              <Grid item xs={9} sm={10} md={11}>
-                <Grid container>
-                  <Grid item xs={12}>
-                    <Typography variant="subtitle1" fontWeight="bold">
-                      {rankingData.userName}
-                    </Typography>
-                    {rankingData.userProfile && (
-                      <Typography variant="subtitle2">
-                        {rankingData.userProfile.word}
-                      </Typography>
-                    )}
-                  </Grid>
-                  {rankingData.userProfile &&
-                    !rankingData.userProfileHonors && (
-                      <Grid item xs={12} container spacing={1}>
-                        {rankingData.userProfile.honorId1 && (
-                          <Grid item xs={4} md={3} lg={2}>
-                            <DegreeImage
-                              honorId={rankingData.userProfile.honorId1}
-                              honorLevel={rankingData.userProfile.honorLevel1}
-                            />
-                          </Grid>
-                        )}
-                        {rankingData.userProfile.honorId2 && (
-                          <Grid item xs={4} md={3} lg={2}>
-                            <DegreeImage
-                              honorId={rankingData.userProfile.honorId2}
-                              honorLevel={rankingData.userProfile.honorLevel2}
-                            />
-                          </Grid>
-                        )}
-                        {rankingData.userProfile.honorId3 && (
-                          <Grid item xs={4} md={3} lg={2}>
-                            <DegreeImage
-                              honorId={rankingData.userProfile.honorId3}
-                              honorLevel={rankingData.userProfile.honorLevel3}
-                            />
-                          </Grid>
-                        )}
-                      </Grid>
-                    )}
-                  {rankingData.userProfile && rankingData.userProfileHonors && (
-                    <Grid item xs={12} container spacing={1}>
-                      {rankingData.userProfileHonors.map((honor) => (
-                        <Grid item xs={12} md={4} key={honor.honorId}>
-                          {honor.profileHonorType === "normal" ? (
-                            <DegreeImage
-                              honorId={honor.honorId}
-                              honorLevel={honor.honorLevel}
-                            />
-                          ) : honor.profileHonorType === "bonds" ? (
-                            <BondsDegreeImage
-                              honorId={honor.honorId}
-                              bondsHonorWordId={honor.bondsHonorWordId!}
-                              type={honor.profileHonorType}
-                              viewType={honor.bondsHonorViewType}
-                              honorLevel={honor.honorLevel}
-                            />
-                          ) : null}
-                        </Grid>
-                      ))}
-                    </Grid>
-                  )}
-                </Grid>
-              </Grid>
+              <ProfileDetail rankingData={rankingData} />
             </Grid>
             <Grid container>
               <Grid item xs={12}>
@@ -266,87 +300,14 @@ export const LiveRow: React.FC<{
           scoreUpdated && { backgroundColor: "warning.main" },
         ]}
       >
-        <TableCell>
-          {!!rankingData.score && (
-            <IconButton
-              aria-label="expand row"
-              size="small"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <KeyboardArrowUp /> : <KeyboardArrowDown />}
-            </IconButton>
-          )}
-        </TableCell>
-        <TableCell>
-          {rankingReward ? (
-            (() => {
-              if (
-                "eventRankingRewards" in rankingReward &&
-                Array.isArray(rankingReward.eventRankingRewards)
-              ) {
-                return (
-                  <DegreeImage
-                    style={{
-                      maxHeight: "40px",
-                      minWidth: "160px",
-                      maxWidth: "220px",
-                    }}
-                    resourceBoxId={
-                      rankingReward.eventRankingRewards[0].resourceBoxId
-                    }
-                    type="event_ranking_reward"
-                  />
-                );
-              } else if ("resourceBoxId" in rankingReward) {
-                return (
-                  <DegreeImage
-                    style={{
-                      maxHeight: "40px",
-                      minWidth: "160px",
-                      maxWidth: "220px",
-                    }}
-                    resourceBoxId={rankingReward.resourceBoxId}
-                    type="world_bloom_chapter_ranking_reward"
-                  />
-                );
-              } else {
-                return <Typography>{`# ${rankingData.rank}`}</Typography>;
-              }
-            })()
-          ) : (
-            <Typography>{`# ${rankingData.rank}`}</Typography>
-          )}
-        </TableCell>
-        <TableCell>
-          <Grid container alignItems="center" spacing={1}>
-            {rankingData.userCheerfulCarnival &&
-              rankingData.userCheerfulCarnival.eventId && (
-                <Grid item md={3} lg={2} xl={1}>
-                  <CheerfulCarnivalTeamIcon
-                    eventId={rankingData.eventId}
-                    teamId={
-                      rankingData.userCheerfulCarnival.cheerfulCarnivalTeamId
-                    }
-                  />
-                </Grid>
-              )}
-            <Grid item md={8} lg={9} xl={10}>
-              <Typography style={{ minWidth: "100px" }}>
-                {rankingData.userName}
-              </Typography>
-            </Grid>
-          </Grid>
-        </TableCell>
-        <TableCell>
-          <Typography align="right" style={{ minWidth: "80px" }}>
-            {rankingData.score}
-          </Typography>
-        </TableCell>
-        <TableCell>
-          <Typography align="right" style={{ minWidth: "80px" }}>
-            {Math.round(rankingData.score / (eventDuration / 1000 / 3600))}
-          </Typography>
-        </TableCell>
+        <RankingCells
+          rankingReward={rankingReward}
+          rankingData={rankingData}
+          eventDuration={eventDuration}
+          open={open}
+          setOpen={setOpen}
+          carnivalIconUsesRankingEventId
+        />
         {!noPred && (
           <TableCell>
             <Typography align="right">{rankingPred || "N/A"}</Typography>
@@ -369,71 +330,7 @@ export const LiveRow: React.FC<{
                   />
                 </Grid>
               )}
-              <Grid item xs={9} sm={10} md={11}>
-                <Grid container>
-                  <Grid item xs={12}>
-                    <Typography variant="subtitle1" fontWeight="bold">
-                      {rankingData.userName}
-                    </Typography>
-                    {rankingData.userProfile && (
-                      <Typography variant="subtitle2">
-                        {rankingData.userProfile.word}
-                      </Typography>
-                    )}
-                  </Grid>
-                  {rankingData.userProfile &&
-                    !rankingData.userProfileHonors && (
-                      <Grid item xs={12} container spacing={1}>
-                        {rankingData.userProfile.honorId1 && (
-                          <Grid item xs={4} md={3} lg={2}>
-                            <DegreeImage
-                              honorId={rankingData.userProfile.honorId1}
-                              honorLevel={rankingData.userProfile.honorLevel1}
-                            />
-                          </Grid>
-                        )}
-                        {rankingData.userProfile.honorId2 && (
-                          <Grid item xs={4} md={3} lg={2}>
-                            <DegreeImage
-                              honorId={rankingData.userProfile.honorId2}
-                              honorLevel={rankingData.userProfile.honorLevel2}
-                            />
-                          </Grid>
-                        )}
-                        {rankingData.userProfile.honorId3 && (
-                          <Grid item xs={4} md={3} lg={2}>
-                            <DegreeImage
-                              honorId={rankingData.userProfile.honorId3}
-                              honorLevel={rankingData.userProfile.honorLevel3}
-                            />
-                          </Grid>
-                        )}
-                      </Grid>
-                    )}
-                  {rankingData.userProfile && rankingData.userProfileHonors && (
-                    <Grid item xs={12} container spacing={1}>
-                      {rankingData.userProfileHonors.map((honor) => (
-                        <Grid item xs={12} md={4} key={honor.honorId}>
-                          {honor.profileHonorType === "normal" ? (
-                            <DegreeImage
-                              honorId={honor.honorId}
-                              honorLevel={honor.honorLevel}
-                            />
-                          ) : honor.profileHonorType === "bonds" ? (
-                            <BondsDegreeImage
-                              honorId={honor.honorId}
-                              bondsHonorWordId={honor.bondsHonorWordId!}
-                              type={honor.profileHonorType}
-                              viewType={honor.bondsHonorViewType}
-                              honorLevel={honor.honorLevel}
-                            />
-                          ) : null}
-                        </Grid>
-                      ))}
-                    </Grid>
-                  )}
-                </Grid>
-              </Grid>
+              <ProfileDetail rankingData={rankingData} />
             </Grid>
             <Grid container>
               <Grid item xs={12}>

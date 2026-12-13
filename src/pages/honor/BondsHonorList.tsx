@@ -1,23 +1,4 @@
-import {
-  Avatar,
-  Badge,
-  Collapse,
-  FormControl,
-  Grid,
-  IconButton,
-  MenuItem,
-  Select,
-  Switch,
-  TextField,
-  ToggleButton,
-  Tooltip,
-} from "@mui/material";
-import {
-  Sort,
-  SortOutlined,
-  FilterAlt as Filter,
-  FilterAltOutlined as FilterOutline,
-} from "@mui/icons-material";
+import { Collapse, Grid } from "@mui/material";
 import React, {
   Fragment,
   useCallback,
@@ -38,12 +19,12 @@ import InfiniteScroll from "../../components/helpers/InfiniteScroll";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
-import TypographyCaption from "../../components/styled/TypographyCaption";
+import FilterRow from "../../components/filter/FilterRow";
+import FilterToggleButton from "../../components/filter/FilterToggleButton";
+import HonorCommonFilterRows from "../../components/filter/HonorCommonFilterRows";
+import CharaIconFilterGroup from "../../components/filter/CharaIconFilterGroup";
 import { useDebounce } from "use-debounce";
-import { useCharaName } from "../../utils/i18n";
 import { characterSelectReducer } from "../../stores/reducers";
-import clsx from "clsx";
-import { charaIcons } from "../../utils/resources";
 import BondsHonorGridView, { type BondsHonorData } from "./BondsHonorGridView";
 import BondsHonorDetailDialog from "./BondsHonorDetailDialog";
 
@@ -65,7 +46,6 @@ const limit = 12;
 
 const BondsHonorList = () => {
   const { t } = useTranslation();
-  const getCharaName = useCharaName();
 
   const [bonds] = useCachedData<IBond>("bonds");
   const [bondsHonors] = useCachedData<IBondsHonor>("bondsHonors");
@@ -256,218 +236,54 @@ const BondsHonorList = () => {
           justifyContent="flex-end"
           style={{ marginBottom: "0.5rem" }}
         >
-          <Badge
-            color="secondary"
-            variant="dot"
-            invisible={
+          <FilterToggleButton
+            showSortIcon
+            badgeInvisible={
               !character1Selected.length &&
               !character2Selected.length &&
               !searchTitle
             }
-          >
-            <ToggleButton
-              value=""
-              color="primary"
-              selected={filterOpen}
-              onClick={() => toggleFilterOpen()}
-            >
-              {filterOpen ? <Filter /> : <FilterOutline />}
-              {filterOpen ? <Sort /> : <SortOutlined />}
-            </ToggleButton>
-          </Badge>
+            selected={filterOpen}
+            onClick={() => toggleFilterOpen()}
+          />
         </Grid>
         <Collapse in={filterOpen}>
           <PaperContainer>
             <Grid container direction="column" spacing={1}>
-              <Grid
-                item
-                container
-                xs={12}
-                justifyContent="space-between"
-                spacing={1}
+              <FilterRow
+                label={<>{t("filter:character.caption")} 1</>}
+                alignCenter={false}
+                labelSx={{ paddingTop: "0.375em" }}
               >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption sx={{ paddingTop: "0.375em" }}>
-                    {t("filter:character.caption")} 1
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {(charas || []).map((chara) => (
-                      <Grid key={"chara-filter-" + chara.id} item>
-                        <Tooltip title={getCharaName(chara.id)} placement="top">
-                          <IconButton
-                            size="small"
-                            onClick={() => handleCharaIconClick(chara, 1)}
-                            className={clsx({
-                              "icon-not-selected": !character1Selected.includes(
-                                chara.id
-                              ),
-                              "icon-selected": character1Selected.includes(
-                                chara.id
-                              ),
-                            })}
-                          >
-                            <Avatar
-                              alt={getCharaName(chara.id)}
-                              src={
-                                charaIcons[
-                                  `CharaIcon${chara.id}` as "CharaIcon1"
-                                ]
-                              }
-                              sx={{ width: 32, height: 32 }}
-                            />
-                          </IconButton>
-                        </Tooltip>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                justifyContent="space-between"
-                spacing={1}
+                <CharaIconFilterGroup
+                  charas={charas}
+                  selected={character1Selected}
+                  onClick={(chara) => handleCharaIconClick(chara, 1)}
+                />
+              </FilterRow>
+              <FilterRow
+                label={<>{t("filter:character.caption")} 2</>}
+                alignCenter={false}
+                labelSx={{ paddingTop: "0.375em" }}
               >
-                <Grid item xs={12} md={1}>
-                  <TypographyCaption sx={{ paddingTop: "0.375em" }}>
-                    {t("filter:character.caption")} 2
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={11}>
-                  <Grid container spacing={1}>
-                    {(charas || []).map((chara) => (
-                      <Grid key={"chara-filter-" + chara.id} item>
-                        <Tooltip title={getCharaName(chara.id)} placement="top">
-                          <IconButton
-                            size="small"
-                            onClick={() => handleCharaIconClick(chara, 2)}
-                            className={clsx({
-                              "icon-not-selected": !character2Selected.includes(
-                                chara.id
-                              ),
-                              "icon-selected": character2Selected.includes(
-                                chara.id
-                              ),
-                            })}
-                          >
-                            <Avatar
-                              alt={getCharaName(chara.id)}
-                              src={
-                                charaIcons[
-                                  `CharaIcon${chara.id}` as "CharaIcon1"
-                                ]
-                              }
-                              sx={{ width: 32, height: 32 }}
-                            />
-                          </IconButton>
-                        </Tooltip>
-                      </Grid>
-                    ))}
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>
-                    {t("filter:sort.caption")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortType}
-                          onChange={(e) => {
-                            setSortType(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="asc">
-                            {t("filter:sort.ascending")}
-                          </MenuItem>
-                          <MenuItem value="desc">
-                            {t("filter:sort.descending")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                    <Grid item>
-                      <FormControl size="small">
-                        <Select
-                          value={sortBy}
-                          onChange={(e) => {
-                            setSortBy(e.target.value as string);
-                          }}
-                          style={{ minWidth: "100px" }}
-                        >
-                          <MenuItem value="id">{t("common:id")}</MenuItem>
-                          <MenuItem value="seq">
-                            {t("common:sequence")}
-                          </MenuItem>
-                        </Select>
-                      </FormControl>
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>{t("common:title")}</TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <FormControl size="small">
-                    <TextField
-                      size="small"
-                      fullWidth
-                      value={searchTitle}
-                      onChange={(e) => setSearchTitle(e.target.value)}
-                      sx={{ minWidth: "200px" }}
-                    />
-                  </FormControl>
-                </Grid>
-              </Grid>
-              <Grid
-                item
-                container
-                xs={12}
-                alignItems="center"
-                justifyContent="space-between"
-                spacing={1}
-              >
-                <Grid item xs={12} md={2}>
-                  <TypographyCaption>
-                    {t("filter:honorType.group_only_once")}
-                  </TypographyCaption>
-                </Grid>
-                <Grid item xs={12} md={10}>
-                  <Grid container spacing={1}>
-                    <Grid item>
-                      <Switch
-                        checked={isHonorGroupOnce}
-                        onChange={() => setIsHonorGroupOnce((state) => !state)}
-                      />
-                    </Grid>
-                  </Grid>
-                </Grid>
-              </Grid>
+                <CharaIconFilterGroup
+                  charas={charas}
+                  selected={character2Selected}
+                  onClick={(chara) => handleCharaIconClick(chara, 2)}
+                />
+              </FilterRow>
+              <HonorCommonFilterRows
+                sortType={sortType}
+                onSortTypeChange={setSortType}
+                sortBy={sortBy}
+                onSortByChange={setSortBy}
+                searchTitle={searchTitle}
+                onSearchTitleChange={setSearchTitle}
+                isHonorGroupOnce={isHonorGroupOnce}
+                onHonorGroupOnceToggle={() =>
+                  setIsHonorGroupOnce((state) => !state)
+                }
+              />
             </Grid>
           </PaperContainer>
         </Collapse>
