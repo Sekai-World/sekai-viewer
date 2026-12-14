@@ -142,7 +142,8 @@ const Translation: React.FC<unknown> = observer(() => {
         <TableAnnouncements
           languages={languages}
           onSelected={(params) => {
-            setSelectedContent(`announcement:${[...params.ids][0]}`);
+            const id = [...params.ids][0];
+            setSelectedContent(id === undefined ? "" : `announcement:${id}`);
           }}
         />
         <br />

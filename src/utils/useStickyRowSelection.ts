@@ -12,7 +12,8 @@ type SelectionChangeHandler = NonNullable<
  * v8 that click deselects the row. Ctrl/Cmd-click and the keyboard still
  * toggle the row, as they did in v7.
  *
- * Spread the returned props onto the DataGrid.
+ * Spread the returned props onto the DataGrid. They include `slotProps.root`,
+ * so the grid must not set its own `slotProps`.
  */
 export function useStickyRowSelection(onChange?: SelectionChangeHandler) {
   const [rowSelectionModel, setRowSelectionModel] =

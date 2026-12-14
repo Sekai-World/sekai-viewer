@@ -30,6 +30,7 @@ import {
 import { Skeleton } from "@mui/material";
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { listItemIconCompat } from "../utils/listItemIconCompat";
 
 const drawerWidth = 240;
 
@@ -202,8 +203,7 @@ const AppSkeleton = () => {
     () =>
       createTheme({
         components: {
-          // MUI v9 narrowed the default from 56px to 36px.
-          MuiListItemIcon: { styleOverrides: { root: { minWidth: 56 } } },
+          MuiListItemIcon: listItemIconCompat,
         },
         palette: {
           mode: preferDarkMode ? "dark" : "light",

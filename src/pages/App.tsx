@@ -96,6 +96,7 @@ import { observer } from "mobx-react-lite";
 import { IUserMetadata } from "../stores/user";
 import { fontFaceOverride, fontList } from "../utils/fonts";
 import { legacyGridCompat } from "../utils/legacyGridCompat";
+import { listItemIconCompat } from "../utils/listItemIconCompat";
 import BondsHonorList from "./honor/BondsHonorList";
 
 import ColumnGrid from "../components/styled/ColumnGrid";
@@ -1299,8 +1300,7 @@ const App = observer(() => {
           styleOverrides: fontFaceOverride,
         },
         MuiGrid: legacyGridCompat,
-        // MUI v9 narrowed the default from 56px to 36px.
-        MuiListItemIcon: { styleOverrides: { root: { minWidth: 56 } } },
+        MuiListItemIcon: listItemIconCompat,
         MuiDataGrid: {
           defaultProps: {
             localeText: {

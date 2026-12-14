@@ -47,11 +47,15 @@ const TableMe: React.FC<Props> = observer(() => {
   });
   const [loading, setLoading] = useState(false);
   const [selectedWork, setSelectedWork] = useState<TranslationModel>();
-  const rowSelection = useStickyRowSelection((param, { api }) =>
+  const rowSelection = useStickyRowSelection((param, { api }) => {
+    // The selection empties when the page's rows are replaced.
+    const id = [...param.ids][0];
     setSelectedWork(
-      api!.getCellValue([...param.ids][0], "data") as TranslationModel
-    )
-  );
+      id === undefined
+        ? undefined
+        : (api!.getCellValue(id, "data") as TranslationModel)
+    );
+  });
   const [selectedSourceLanguage, setSelectedSourceLanguage] = useState(0);
   const [selectedTargetLanguage, setSelectedTargetLanguage] = useState(0);
 
