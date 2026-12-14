@@ -51,7 +51,7 @@ const SpecialStory: React.FC<{
               .slice()
               .reverse()
               .map((sp) => (
-                <Grid item xs={12} sm={6} md={3} key={sp.id}>
+                <Grid key={sp.id} size={{ xs: 12, sm: 6, md: 3 }}>
                   <LinkNoDecorationAlsoNoHover to={`${path}/${sp.id}`}>
                     <CardSelect>
                       <CardContent>
@@ -82,7 +82,7 @@ const SpecialStory: React.FC<{
               return (
                 <Grid container spacing={1}>
                   {chapter.episodes.map((episode) => (
-                    <Grid item xs={12} sm={6} md={3} key={episode.id}>
+                    <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
                       <LinkNoDecorationAlsoNoHover
                         to={`${match?.url}/${episode.episodeNo}`}
                       >

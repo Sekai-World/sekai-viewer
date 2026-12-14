@@ -383,7 +383,6 @@ const EventTracker: React.FC<unknown> = observer(() => {
       <ContainerContent>
         <Grid container spacing={1} alignItems="center">
           <Grid
-            item
             sx={{
               width: "100%",
               maxWidth: 300,
@@ -422,7 +421,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
               size="small"
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <Button
               variant="contained"
               onClick={() => {
@@ -445,7 +444,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
             </Button>
           </Grid>
           {currEvent && (
-            <Grid item>
+            <Grid>
               <Countdown endDate={new Date(currEvent.eventJson.aggregateAt)}>
                 <Typography variant="h4">{t("event:alreadyEnded")}</Typography>
               </Countdown>
@@ -529,7 +528,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
               <Grid container spacing={1}>
                 {events &&
                   (isFullRank ? fullRank : critialRank).map((rank) => (
-                    <Grid key={rank} item xs={12}>
+                    <Grid key={rank} size={12}>
                       <LiveMobileRow
                         rankingData={
                           rtRanking.find((elem) => elem.rank === rank) || {
@@ -604,7 +603,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
               <Grid container spacing={1}>
                 {events &&
                   (isFullRank ? fullRank : critialRank).map((rank) => (
-                    <Grid key={rank} item xs={12}>
+                    <Grid key={rank} size={12}>
                       <HistoryMobileRow
                         rankingData={
                           historyRanking.find((elem) => elem.rank === rank) || {
@@ -677,7 +676,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
               <Grid container spacing={1}>
                 {events &&
                   (isFullRank ? fullRank : critialRank).map((rank) => (
-                    <Grid key={rank} item xs={12}>
+                    <Grid key={rank} size={12}>
                       <LiveMobileRow
                         rankingData={
                           sliderTimeRanking.find(

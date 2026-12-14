@@ -366,7 +366,7 @@ const Live2DView: React.FC<unknown> = () => {
         </Alert>
       )}
       <Grid container spacing={1} alignItems="center">
-        <Grid item xs={10} md={7} lg={5}>
+        <Grid size={{ xs: 10, md: 7, lg: 5 }}>
           <Autocomplete
             value={selectedModelItem}
             onChange={(e, v) => {
@@ -387,7 +387,7 @@ const Live2DView: React.FC<unknown> = () => {
             size="small"
           />
         </Grid>
-        <Grid item xs={2}>
+        <Grid size={2}>
           <Button
             disabled={!selectedModelItem || showProgress}
             variant="contained"

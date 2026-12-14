@@ -71,10 +71,10 @@ const Comment: React.FC<{
   return (
     <Grid container spacing={1}>
       {metadata && (
-        <Grid item xs={12}>
+        <Grid size={12}>
           {isCompose ? (
             <Grid container direction="column" spacing={1}>
-              <Grid item>
+              <Grid>
                 <MdEditor
                   value={content}
                   config={{
@@ -85,7 +85,7 @@ const Comment: React.FC<{
                   onChange={({ text }) => setContent(text)}
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <Button
                   variant="outlined"
                   onClick={async () => {
@@ -112,13 +112,13 @@ const Comment: React.FC<{
           )}
         </Grid>
       )}
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Box margin="2% 0" />
       </Grid>
       {comments.length ? (
         comments.map((comm) => (
           <Fragment key={comm.id}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <CommentBlock
                 comment={comm}
                 // onThumbsUp={async (id) => {
@@ -130,7 +130,7 @@ const Comment: React.FC<{
                 }}
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Divider />
             </Grid>
           </Fragment>

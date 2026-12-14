@@ -66,7 +66,7 @@ const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
       />
       <CardContent style={{ paddingBottom: "16px" }}>
         <Grid container direction="column" spacing={1}>
-          <Grid item>
+          <Grid>
             <ContentTrans
               contentKey={`event_name:${data.id}`}
               original={data.name}
@@ -75,7 +75,7 @@ const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
               }}
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <Typography variant="body2" color="textSecondary">
               {t(`event:type.${data.eventType}`)}
             </Typography>

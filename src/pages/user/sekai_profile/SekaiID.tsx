@@ -25,7 +25,6 @@ import StepCarousel from "../../../components/helpers/StepCarousel";
 import { useStrapi } from "../../../utils/apiClient";
 import DegreeImage from "../../../components/widgets/DegreeImage";
 import { useAlertSnackbar, useToggle } from "../../../utils";
-import { LoadingButton } from "@mui/lab";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../../stores/root";
 import { ISekaiProfile, ISekaiUserData } from "../../../stores/sekai";
@@ -203,14 +202,14 @@ const TransferConfirmDialog: React.FC<
         <Button color="secondary" onClick={onDismiss}>
           {t("common:dismiss")}
         </Button>
-        <LoadingButton
+        <Button
           loading={isTransfering}
           variant="contained"
           onClick={onConfirmClick}
           disabled={!username}
         >
           {t("common:confirm")}
-        </LoadingButton>
+        </Button>
       </DialogActions>
     </Dialog>
   );
@@ -359,12 +358,12 @@ const SekaiID: React.FC<unknown> = observer(() => {
           </Select>
         </FormControl>
       </Grid> */}
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Grid container spacing={1} alignItems="center">
           {!!sekaiProfile ? (
             <Fragment>
               {sekaiProfile.sekaiUserToken && (
-                <Grid item>
+                <Grid>
                   <Chip
                     size="small"
                     color="secondary"
@@ -374,15 +373,15 @@ const SekaiID: React.FC<unknown> = observer(() => {
               )}
               {!isEditingSekaiID && (
                 <Fragment>
-                  <Grid item>
+                  <Grid>
                     <Chip
                       size="small"
                       label={t("user:profile.label.sekai_user_id")}
                     />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Grid container alignItems="center" spacing={1}>
-                      <Grid item>
+                      <Grid>
                         <Typography>{sekaiProfile.sekaiUserId}</Typography>
                       </Grid>
                       {/* <IconButton
@@ -396,8 +395,8 @@ const SekaiID: React.FC<unknown> = observer(() => {
                         <Create />
                       </IconButton> */}
                       {
-                        <Grid item>
-                          <LoadingButton
+                        <Grid>
+                          <Button
                             variant="contained"
                             color="secondary"
                             startIcon={<Delete />}
@@ -406,14 +405,14 @@ const SekaiID: React.FC<unknown> = observer(() => {
                             size="small"
                           >
                             {t("user:profile.label.unlink_sekai_id")}
-                          </LoadingButton>
+                          </Button>
                         </Grid>
                       }
                     </Grid>
                   </Grid>
                   {!sekaiProfile.sekaiUserToken &&
                     !!sekaiProfile.sekaiUserProfile && (
-                      <Grid item>
+                      <Grid>
                         <Tooltip
                           title={
                             t("user:profile.label.update_left", {
@@ -425,7 +424,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
                           arrow
                         >
                           <span>
-                            <LoadingButton
+                            <Button
                               size="small"
                               loading={isUpdatingProfile}
                               onClick={async () => {
@@ -462,7 +461,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
                               startIcon={<Update />}
                             >
                               {t("user:profile.button.update_sekai_profile")}
-                            </LoadingButton>
+                            </Button>
                           </span>
                         </Tooltip>
                       </Grid>
@@ -472,7 +471,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
             </Fragment>
           ) : (
             !isEditingSekaiID && (
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="primary"
@@ -484,7 +483,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
             )
           )}
           {isEditingSekaiID && (
-            <Grid item>
+            <Grid>
               <Formik
                 initialValues={{
                   userid: (!!sekaiProfile && sekaiProfile.sekaiUserId) || "",
@@ -553,26 +552,26 @@ const SekaiID: React.FC<unknown> = observer(() => {
         </Grid>
       </Grid>
       {!!sekaiProfile && !!sekaiProfile.sekaiUserToken && (
-        <Grid item xs={12}>
+        <Grid size={12}>
           <br />
           <Grid container alignItems="center" spacing={1}>
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("user:profile.label.sekai_id_verify_token")}:{" "}
                 {sekaiProfile.sekaiUserToken}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center" spacing={1}>
-                <Grid item>
-                  <LoadingButton
+                <Grid>
+                  <Button
                     variant="contained"
                     color="primary"
                     onClick={() => toggleIsVerifyCarouselOpen()}
                     loading={isVerifying}
                   >
                     {t("user:profile.button.verify_sekai_id")}
-                  </LoadingButton>
+                  </Button>
                 </Grid>
               </Grid>
             </Grid>
@@ -582,17 +581,17 @@ const SekaiID: React.FC<unknown> = observer(() => {
       {!!sekaiProfile &&
         !sekaiProfile.sekaiUserToken &&
         !!sekaiProfile.sekaiUserProfile && (
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Grid container alignItems="center" spacing={1}>
-              <Grid item xs={12} sm={6} lg={4} xl={3}>
+              <Grid size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
                 <Grid container alignItems="center" spacing={1}>
-                  <Grid item>
+                  <Grid>
                     <Chip
                       size="small"
                       label={t("user:profile.label.sekai_user_name")}
                     />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography>
                       {
                         (
@@ -604,15 +603,15 @@ const SekaiID: React.FC<unknown> = observer(() => {
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item xs={12} sm={6} lg={4} xl={3}>
+              <Grid size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
                 <Grid container alignItems="center" spacing={1}>
-                  <Grid item>
+                  <Grid>
                     <Chip
                       size="small"
                       label={t("user:profile.label.sekai_user_rank")}
                     />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography>
                       {
                         (
@@ -624,31 +623,29 @@ const SekaiID: React.FC<unknown> = observer(() => {
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid container alignItems="center" spacing={1}>
-                  <Grid item>
+                  <Grid>
                     <Chip
                       size="small"
                       label={t("user:profile.label.sekai_user_word")}
                     />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography>
                       {sekaiProfile.sekaiUserProfile.userProfile.word}
                     </Typography>
                   </Grid>
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid container spacing={1}>
                   {sekaiProfile.sekaiUserProfile.userProfileHonors ? (
                     sekaiProfile.sekaiUserProfile.userProfileHonors.map(
                       (honor) => (
                         <Grid
-                          item
-                          xs={12}
-                          md={4}
                           key={"user-honor-" + honor.honorId}
+                          size={{ xs: 12, md: 4 }}
                         >
                           {honor.profileHonorType === "normal" ? (
                             <DegreeImage
@@ -669,7 +666,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
                     )
                   ) : (
                     <Fragment>
-                      <Grid item xs={12} md={4}>
+                      <Grid size={{ xs: 12, md: 4 }}>
                         <DegreeImage
                           honorId={
                             sekaiProfile.sekaiUserProfile.userProfile.honorId1
@@ -680,7 +677,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
                           }
                         />
                       </Grid>
-                      <Grid item xs={12} md={4}>
+                      <Grid size={{ xs: 12, md: 4 }}>
                         <DegreeImage
                           honorId={
                             sekaiProfile.sekaiUserProfile.userProfile.honorId2
@@ -691,7 +688,7 @@ const SekaiID: React.FC<unknown> = observer(() => {
                           }
                         />
                       </Grid>
-                      <Grid item xs={12} md={4}>
+                      <Grid size={{ xs: 12, md: 4 }}>
                         <DegreeImage
                           honorId={
                             sekaiProfile.sekaiUserProfile.userProfile.honorId3

@@ -82,14 +82,14 @@ const AgendaView: React.FC<{
       <AgendaBox>
         <AgendaPaper>
           <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={3} sm={2} md={1}>
+            <Grid size={{ xs: 3, sm: 2, md: 1 }}>
               <Skeleton
                 variant="rectangular"
                 width="96px"
                 height="96px"
               ></Skeleton>
             </Grid>
-            <Grid item xs={9} sm={3} md={4}>
+            <Grid size={{ xs: 9, sm: 3, md: 4 }}>
               <Typography variant="body1">
                 <Skeleton variant="text" width="80%"></Skeleton>
               </Typography>
@@ -103,7 +103,7 @@ const AgendaView: React.FC<{
                 <Skeleton variant="text" width="70%"></Skeleton>
               </Typography>
             </Grid>
-            <Grid item xs={12} sm={7} md={7}>
+            <Grid size={{ xs: 12, sm: 7, md: 7 }}>
               <Skeleton variant="text" width="90%"></Skeleton>
               <Skeleton variant="text" width="90%"></Skeleton>
             </Grid>
@@ -137,12 +137,12 @@ const AgendaView: React.FC<{
             spacing={1}
             justifyContent="space-between"
           >
-            <Grid item xs={3} sm={2} md={1}>
+            <Grid size={{ xs: 3, sm: 2, md: 1 }}>
               <Image src={thumbnailUrl} alt={data.name} bgColor=""></Image>
             </Grid>
-            <Grid item xs={10} sm={4} md={4}>
+            <Grid size={{ xs: 10, sm: 4, md: 4 }}>
               <Grid container direction="column">
-                <Grid item>
+                <Grid>
                   <Typography
                     variant="subtitle1"
                     sx={{
@@ -156,13 +156,13 @@ const AgendaView: React.FC<{
                     {data.name}
                   </Typography>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <Typography variant="body2" color="textSecondary">
                     {genreName}
                   </Typography>
                 </Grid>
                 {subGenreName && (
-                  <Grid item>
+                  <Grid>
                     <Typography variant="body2" color="textSecondary">
                       {subGenreName}
                     </Typography>
@@ -170,7 +170,7 @@ const AgendaView: React.FC<{
                 )}
               </Grid>
             </Grid>
-            <Grid item xs={10} sm={4} md={4}>
+            <Grid size={{ xs: 10, sm: 4, md: 4 }}>
               {tagNames &&
                 tagNames.length > 0 &&
                 tagNames.map((tagName, index) => (
@@ -194,9 +194,9 @@ const AgendaView: React.FC<{
                   />
                 ))}
             </Grid>
-            <Grid item xs={6} sm={3} md={3}>
+            <Grid size={{ xs: 6, sm: 3, md: 3 }}>
               {fixtureMaterialCosts && fixtureMaterialCosts.length > 0 && (
-                <Grid item>
+                <Grid>
                   <Grid container spacing={0.5} alignItems="center">
                     {fixtureMaterialCosts.map(
                       (cost: IMysekaiBlueprintMaterialCost, index: number) => {
@@ -214,7 +214,7 @@ const AgendaView: React.FC<{
                         const materialIconUrl = `${assetUrl.minio["jp"]}/mysekai/thumbnail/material/${assetBundleName}.webp`;
 
                         return (
-                          <Grid item key={index} sx={{ marginRight: 0.5 }}>
+                          <Grid key={index} sx={{ marginRight: 0.5 }}>
                             <Box sx={{ textAlign: "center" }}>
                               <Image
                                 src={materialIconUrl}

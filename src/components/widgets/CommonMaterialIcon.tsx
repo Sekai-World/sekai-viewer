@@ -4,6 +4,7 @@ import Image from "../helpers/Image";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 
 import { IBoostItem, IGachaTicket, ISkillPracticeTicket } from "../../types";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 const BoostItemIcon: React.FC<{
   id: number;
@@ -215,15 +216,16 @@ const CommonMaterialIcon: React.FC<{
 
   return (
     <Grid
+      className={LEGACY_GRID_NON_ITEM}
       container
       direction="row"
       alignItems="center"
       spacing={spacing}
       sx={{ maxWidth }}
     >
-      <Grid item xs={mini ? 4 : 12}>
+      <Grid size={mini ? 4 : 12}>
         <Grid container justifyContent={justify}>
-          <Grid item>
+          <Grid>
             {!!materialImage && (
               <Image
                 src={materialImage}
@@ -259,13 +261,13 @@ const CommonMaterialIcon: React.FC<{
         </Grid>
       </Grid>
       {(typeof quantity === "string" || !Number.isNaN(Number(quantity))) && (
-        <Grid item xs={mini ? 8 : 12}>
+        <Grid size={mini ? 8 : 12}>
           <Grid container direction="column" alignItems={justify}>
-            <Grid item>
+            <Grid>
               <Typography variant="body2">{quantity}</Typography>
             </Grid>
             {materialName === "paid_jewel" && (
-              <Grid item>
+              <Grid>
                 <Typography variant="body2">(paid)</Typography>
               </Grid>
             )}

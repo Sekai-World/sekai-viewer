@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 // only divisor of 12
 type GridSize = 1 | 2 | 3 | 4 | 6 | 12 | undefined;
@@ -152,19 +153,25 @@ function InfiniteScroll<T>({
 
   return (
     <Fragment>
-      <Grid container direction="row" spacing={1}>
+      <Grid
+        className={LEGACY_GRID_NON_ITEM}
+        container
+        direction="row"
+        spacing={1}
+      >
         {data.length
           ? data.map((data, i) => (
               <Grid
                 key={data.id}
-                item
-                xs={gridSize.xs}
-                sm={gridSize.sm}
-                md={gridSize.md}
-                lg={gridSize.lg}
-                xl={gridSize.xl}
                 onClick={() => {
                   if (onComponentClick) onComponentClick(data);
+                }}
+                size={{
+                  xs: gridSize.xs,
+                  sm: gridSize.sm,
+                  md: gridSize.md,
+                  lg: gridSize.lg,
+                  xl: gridSize.xl,
                 }}
               >
                 <ViewComponent data={data} index={i} {...viewProps} />
@@ -173,6 +180,7 @@ function InfiniteScroll<T>({
           : null}
       </Grid>
       <Grid
+        className={LEGACY_GRID_NON_ITEM}
         container
         direction="row"
         ref={listElementRef}
@@ -184,12 +192,13 @@ function InfiniteScroll<T>({
         }).map((_, i) => (
           <Grid
             key={`empty-${i}`}
-            item
-            xs={gridSize.xs}
-            sm={gridSize.sm}
-            md={gridSize.md}
-            lg={gridSize.lg}
-            xl={gridSize.xl}
+            size={{
+              xs: gridSize.xs,
+              sm: gridSize.sm,
+              md: gridSize.md,
+              lg: gridSize.lg,
+              xl: gridSize.xl,
+            }}
           >
             <ViewComponent />
           </Grid>

@@ -107,7 +107,7 @@ const Login: React.FC<unknown> = observer(() => {
         >
           {({ submitForm, isSubmitting, dirty, isValid }) => (
             <Grid container justifyContent="center">
-              <Grid item xs={12} md={6} container justifyContent="center">
+              <Grid container justifyContent="center" size={{ xs: 12, md: 6 }}>
                 <Form>
                   <Field
                     component={TextField}
@@ -140,7 +140,7 @@ const Login: React.FC<unknown> = observer(() => {
                   <br />
                   <br />
                   <Grid container direction="column" spacing={1}>
-                    <Grid item>
+                    <Grid>
                       <LinkNoDecoration to="/user/forgot">
                         <Typography variant="caption" color="textPrimary">
                           {t("auth:forgot-password")}
@@ -158,23 +158,23 @@ const Login: React.FC<unknown> = observer(() => {
                   />
                 </Form>
               </Grid>
-              <Grid item xs={12} md={1}>
+              <Grid size={{ xs: 12, md: 1 }}>
                 <Divider
                   orientation={matchMdUp ? "vertical" : "horizontal"}
                   style={{ margin: matchMdUp ? "0 1rem" : "1rem 0" }}
                 />
               </Grid>
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <Grid
                   container
                   direction="column"
                   // alignItems="center"
                   spacing={1}
                 >
-                  <Grid item>
+                  <Grid>
                     <Typography>{t("auth:login.connect.desc")}</Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Button
                       component={Link}
                       href={getRedirectConnectLoginUrl("discord")}
@@ -184,7 +184,7 @@ const Login: React.FC<unknown> = observer(() => {
                       {t("auth:login.connect.discord")}
                     </Button>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Button
                       component={Link}
                       href={getRedirectConnectLoginUrl("twitter")}

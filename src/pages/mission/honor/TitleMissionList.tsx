@@ -88,7 +88,7 @@ const DetailDialog: React.FC<{
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogContent>
         <Grid container spacing={2}>
-          <Grid item container justifyContent="center">
+          <Grid container justifyContent="center">
             <DegreeImage resourceBoxId={resourceBoxId} type="mission_reward" />
           </Grid>
         </Grid>
@@ -128,12 +128,12 @@ const DetailDialog: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={3}>
+          <Grid size={3}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("mission:requirement")}
             </Typography>
           </Grid>
-          <Grid item xs={8}>
+          <Grid size={8}>
             <Typography align="right">{missionData.requirement}</Typography>
           </Grid>
         </Grid>

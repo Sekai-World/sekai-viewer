@@ -76,7 +76,7 @@ const CardStory: React.FC<{
               return (
                 <Grid container spacing={1}>
                   {filteredCards.map((card) => (
-                    <Grid item xs={12} sm={6} md={3} key={card.id}>
+                    <Grid key={card.id} size={{ xs: 12, sm: 6, md: 3 }}>
                       <LinkNoDecorationAlsoNoHover
                         to={`${match?.url}/${card.id}`}
                       >
@@ -122,7 +122,7 @@ const CardStory: React.FC<{
               return (
                 <Grid container spacing={1}>
                   {episodes.map((episode) => (
-                    <Grid item xs={12} sm={6} md={3} key={episode.id}>
+                    <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
                       <LinkNoDecorationAlsoNoHover
                         to={`${match?.url}/${episode.id}`}
                       >

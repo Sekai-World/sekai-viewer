@@ -31,7 +31,7 @@ const SortSelects: React.FC<SortSelectsProps> = ({
 
   return (
     <Grid container spacing={1}>
-      <Grid item>
+      <Grid>
         <FormControl size={size}>
           <Select
             value={sortType}
@@ -45,7 +45,7 @@ const SortSelects: React.FC<SortSelectsProps> = ({
           </Select>
         </FormControl>
       </Grid>
-      <Grid item>
+      <Grid>
         <FormControl size={size}>
           <Select
             value={sortBy}

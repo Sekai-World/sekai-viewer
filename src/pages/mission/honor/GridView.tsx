@@ -48,7 +48,7 @@ const GridView: React.FC<{ data?: IHonorMission }> = ({ data }) => {
         </CardMedia>
         <CardContent style={{ paddingBottom: "16px" }}>
           <Grid container direction="column" spacing={1}>
-            <Grid item>
+            <Grid>
               <ContentTrans
                 contentKey={`honor_mission:${data.id}`}
                 original={data.sentence}

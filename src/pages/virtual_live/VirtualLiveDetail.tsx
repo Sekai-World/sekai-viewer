@@ -99,7 +99,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
       </TypographyHeader>
       <ContainerContent maxWidth="md">
         <Grid container direction="row" spacing={1} alignItems="center">
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Image
               src={vrLiveLogo}
               alt="logo"
@@ -107,7 +107,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
               bgColor=""
             ></Image>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Image
               src={vrLiveBanner}
               alt="banner"
@@ -118,7 +118,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
         </Grid>
         <GridOut container direction="column">
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -132,19 +131,18 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:title")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container direction="column" spacing={1}>
                 <ContentTrans
                   contentKey={`virtualLive_name:${virtualLiveId}`}
@@ -157,7 +155,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -173,7 +170,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -189,7 +185,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -205,22 +200,21 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={2}>
+            <Grid size={2}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("virtual_live:live_characters")}
               </Typography>
             </Grid>
-            <Grid item xs={6} md={4}>
+            <Grid size={{ xs: 6, md: 4 }}>
               <Grid container spacing={1} justifyContent="flex-end">
                 {virtualLive.virtualLiveCharacters.map((chara) => (
-                  <Grid item xs={4} md={3} lg={2} key={chara.id}>
+                  <Grid key={chara.id} size={{ xs: 4, md: 3, lg: 2 }}>
                     <Avatar
                       src={
                         charaIcons[
@@ -239,21 +233,20 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={2}>
+            <Grid size={2}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("virtual_live:rewards")}
               </Typography>
             </Grid>
 
             {virtualLive.virtualLiveReward ? (
-              <Grid item>
+              <Grid>
                 <ResourceBox
                   resourceBoxId={virtualLive.virtualLiveReward.resourceBoxId}
                   resourceBoxPurpose="virtual_live_reward"
@@ -261,8 +254,8 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
                 />
               </Grid>
             ) : (
-              <Grid item container spacing={1} justifyContent="flex-end">
-                <Grid item>
+              <Grid container spacing={1} justifyContent="flex-end">
+                <Grid>
                   <ResourceBox
                     resourceBoxId={
                       virtualLive.virtualLiveRewards[0].resourceBoxId
@@ -281,10 +274,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
       <ContainerContent maxWidth="md">
         <GridOut container spacing={1}>
           {virtualLive.virtualLiveSchedules.map((schedule) => (
-            <Grid key={schedule.id} item xs={12} md={4} lg={3}>
+            <Grid key={schedule.id} size={{ xs: 12, md: 4, lg: 3 }}>
               <Paper style={{ padding: "2%" }}>
                 <Grid container direction="column" spacing={1}>
-                  <Grid item>
+                  <Grid>
                     <Typography variant="body2" color="textSecondary">
                       {t("virtual_live:schedule.start")}
                     </Typography>
@@ -292,7 +285,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
                       {new Date(schedule.startAt).toLocaleString()}
                     </Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography variant="body2" color="textSecondary">
                       {t("virtual_live:schedule.end")}
                     </Typography>

@@ -167,7 +167,7 @@ const VirtualLiveStepMCTimeline: React.FC<{
   return (
     <Grid container spacing={2}>
       {mcSerialData.map((mc) => (
-        <Grid item xs={12} key={mc.data.Id}>
+        <Grid key={mc.data.Id} size={12}>
           <Paper variant="outlined">
             <ContainerContent>
               <Grid container alignItems="center" spacing={1}>

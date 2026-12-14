@@ -85,7 +85,7 @@ export const ChibiListItem: React.FC<{
         </Box>
       )}
       <Grid container alignItems="center">
-        <Grid item xs="auto">
+        <Grid size="auto">
           <Tooltip title={t("common:show")}>
             <span>
               <Switch
@@ -98,17 +98,19 @@ export const ChibiListItem: React.FC<{
             </span>
           </Tooltip>
         </Grid>
-        <Grid item xs="auto" alignSelf="stretch">
+        <Grid alignSelf="stretch" size="auto">
           <Divider orientation="vertical" />
         </Grid>
-        <Grid item xs margin={1}>
+        <Grid margin={1} size="grow">
           <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={12} sm={12} md={12} lg="auto" xl="auto">
+            <Grid size={{ xs: 12, sm: 12, md: 12, lg: "auto", xl: "auto" }}>
               <Typography>
                 {state.id}. {state.spine}
               </Typography>
             </Grid>
-            <Grid item xs={12} sm md lg xl>
+            <Grid
+              size={{ xs: 12, sm: "grow", md: "grow", lg: "grow", xl: "grow" }}
+            >
               <Autocomplete
                 value={state.selectedAnimation}
                 onChange={(_, v) => {
@@ -121,7 +123,7 @@ export const ChibiListItem: React.FC<{
                 size="small"
               />
             </Grid>
-            <Grid item xs sm="auto">
+            <Grid size={{ xs: "grow", sm: "auto" }}>
               <Box display="flex">
                 <Button
                   disabled={!state.selectedAnimation}
@@ -136,10 +138,10 @@ export const ChibiListItem: React.FC<{
                 </Button>
               </Box>
             </Grid>
-            <Grid item xs="auto" alignSelf="stretch">
+            <Grid alignSelf="stretch" size="auto">
               <Divider orientation="vertical" />
             </Grid>
-            <Grid item xs="auto">
+            <Grid size="auto">
               <Tooltip title={t("chibi:tooltip.moveup")}>
                 <IconButton onClick={() => onMove(state.id, -1)}>
                   <ArrowUpwardRounded />
@@ -167,7 +169,7 @@ export const ChibiListItem: React.FC<{
       <Collapse in={expand} timeout="auto">
         <Divider orientation="horizontal" />
         <Grid container alignItems="center" spacing={1} padding={1}>
-          <Grid item xs="auto">
+          <Grid size="auto">
             <Tooltip title={t("chibi:tooltip.flip")}>
               <ToggleButton
                 value="mirror"
@@ -179,7 +181,7 @@ export const ChibiListItem: React.FC<{
               </ToggleButton>
             </Tooltip>
           </Grid>
-          <Grid item xs="auto">
+          <Grid size="auto">
             <Tooltip title={t("chibi:tooltip.shadow")}>
               <ToggleButton
                 value="shadow"
@@ -193,10 +195,10 @@ export const ChibiListItem: React.FC<{
               </ToggleButton>
             </Tooltip>
           </Grid>
-          <Grid item xs="auto" alignSelf="stretch">
+          <Grid alignSelf="stretch" size="auto">
             <Divider orientation="vertical" />
           </Grid>
-          <Grid item xs>
+          <Grid size="grow">
             <Stack
               spacing={2}
               paddingRight={2}
@@ -220,10 +222,10 @@ export const ChibiListItem: React.FC<{
               />
             </Stack>
           </Grid>
-          <Grid item xs="auto" alignSelf="stretch">
+          <Grid alignSelf="stretch" size="auto">
             <Divider orientation="vertical" />
           </Grid>
-          <Grid item xs>
+          <Grid size="grow">
             <Stack
               spacing={2}
               paddingRight={2}

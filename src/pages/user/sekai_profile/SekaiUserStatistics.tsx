@@ -171,14 +171,14 @@ const MusicSingleData: React.FC<{ umusic?: UserMusic; music: IMusicInfo }> =
 
     return umusic ? (
       <Fragment>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid
             container
             justifyContent="center"
             alignItems="center"
             spacing={1}
           >
-            <Grid item xs={8} md={3}>
+            <Grid size={{ xs: 8, md: 3 }}>
               <ProfileMusicImage
                 assetbundleName={music.assetbundleName}
                 title={getTranslated(
@@ -187,7 +187,7 @@ const MusicSingleData: React.FC<{ umusic?: UserMusic; music: IMusicInfo }> =
                 )}
               />
             </Grid>
-            <Grid item xs={12} md={9}>
+            <Grid size={{ xs: 12, md: 9 }}>
               <TableContainer>
                 <Table>
                   <TableHead>
@@ -303,7 +303,7 @@ const MusicSingleData: React.FC<{ umusic?: UserMusic; music: IMusicInfo }> =
       </Fragment>
     ) : (
       <Fragment>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography>
             {t("user:profile.label.sekai_user_music_not_found")}
           </Typography>
@@ -366,7 +366,7 @@ const SekaiUserStatistics = observer(() => {
 
   return !!sekaiProfile && !!sekaiProfile.sekaiUserProfile ? (
     <Grid container spacing={1}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Accordion
           expanded={characterRankOpen}
           onChange={() => toggleCharacterRankOpen()}
@@ -380,7 +380,7 @@ const SekaiUserStatistics = observer(() => {
           <AccordionDetails>
             <Grid container spacing={1}>
               {sekaiProfile.sekaiUserProfile?.userCharacters.map((chara) => (
-                <Grid key={chara.characterId} item>
+                <Grid key={chara.characterId}>
                   <Chip
                     avatar={
                       <Avatar
@@ -405,7 +405,7 @@ const SekaiUserStatistics = observer(() => {
           <AccordionDetails>
             <Grid container spacing={1}>
               {sekaiProfile.sekaiUserProfile?.userCharacters.map((chara) => (
-                <Grid key={chara.characterId} item>
+                <Grid key={chara.characterId}>
                   <Chip
                     avatar={
                       <Avatar
@@ -423,12 +423,12 @@ const SekaiUserStatistics = observer(() => {
             </Grid>
             <br />
             <Grid container spacing={1} alignItems="center">
-              <Grid item>
+              <Grid>
                 <Typography>{t("music:hi_score")}</Typography>
               </Grid>
               {!!userChallengeLiveSoloResult ? (
                 <Fragment>
-                  <Grid item>
+                  <Grid>
                     <Avatar
                       src={
                         charaIcons[
@@ -437,10 +437,10 @@ const SekaiUserStatistics = observer(() => {
                       }
                     />
                   </Grid>
-                  <Grid item>{userChallengeLiveSoloResult.highScore}</Grid>
+                  <Grid>{userChallengeLiveSoloResult.highScore}</Grid>
                 </Fragment>
               ) : (
-                <Grid item>
+                <Grid>
                   <Typography>N/A</Typography>
                 </Grid>
               )}
@@ -458,7 +458,7 @@ const SekaiUserStatistics = observer(() => {
           <AccordionDetails>
             <Grid container spacing={1}>
               {sekaiProfile.sekaiUserProfile.userHonors.map((honor) => (
-                <Grid key={honor.honorId} item xs={12} sm={6} md={3}>
+                <Grid key={honor.honorId} size={{ xs: 12, sm: 6, md: 3 }}>
                   <Tooltip
                     title={
                       honor.obtainedAt
@@ -515,9 +515,9 @@ const SekaiUserStatistics = observer(() => {
                         },
                       ])
                       .map((area) => (
-                        <Grid key={area.id} item xs={12}>
+                        <Grid key={area.id} size={12}>
                           <Grid container spacing={1} alignItems="center">
-                            <Grid item xs={4} md={2}>
+                            <Grid size={{ xs: 4, md: 2 }}>
                               <Tooltip title={area.name}>
                                 <Image
                                   src={`${
@@ -538,7 +538,7 @@ const SekaiUserStatistics = observer(() => {
                                 />
                               </Tooltip>
                             </Grid>
-                            <Grid item xs={8} md={10}>
+                            <Grid size={{ xs: 8, md: 10 }}>
                               <Grid container>
                                 {areaItems
                                   .filter((ai) =>
@@ -550,15 +550,12 @@ const SekaiUserStatistics = observer(() => {
                                   )
                                   .map((areaItem) => (
                                     <Grid
-                                      item
                                       key={areaItem.id}
-                                      xs={4}
-                                      md={2}
-                                      lg={1}
+                                      size={{ xs: 4, md: 2, lg: 1 }}
                                     >
                                       <Tooltip title={areaItem.name}>
                                         <Grid container>
-                                          <Grid item xs={12}>
+                                          <Grid size={12}>
                                             <Image
                                               src={`${assetUrl.minio.jp}/thumbnail/areaitem/${areaItem.assetbundleName}.png`}
                                               alt={`area item ${areaItem.id}`}
@@ -570,7 +567,7 @@ const SekaiUserStatistics = observer(() => {
                                               showLoading
                                             />
                                           </Grid>
-                                          <Grid item xs={12}>
+                                          <Grid size={12}>
                                             <Typography align="center">
                                               {
                                                 sekaiProfile.sekaiUserProfile?.userAreaItems!.find(
@@ -588,7 +585,7 @@ const SekaiUserStatistics = observer(() => {
                               </Grid>
                             </Grid>
                           </Grid>
-                          <Grid item xs={12}>
+                          <Grid size={12}>
                             <Divider style={{ marginTop: "1em" }} />
                           </Grid>
                         </Grid>
@@ -609,16 +606,16 @@ const SekaiUserStatistics = observer(() => {
           <AccordionDetails>
             {musics && (
               <Grid container spacing={2}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Grid container spacing={1}>
-                    <Grid item>
+                    <Grid>
                       <Chip label={t("music:mvp_count")}></Chip>
                       {sekaiProfile.sekaiUserProfile.userMusics
                         ? getMVPCount(sekaiProfile.sekaiUserProfile.userMusics)
                         : sekaiProfile.sekaiUserProfile
                             .userMultiLiveTopScoreCount?.mvp}
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <Chip label={t("music:super_star_count")}></Chip>
                       {sekaiProfile.sekaiUserProfile.userMusics
                         ? getSuperStarCount(
@@ -629,7 +626,7 @@ const SekaiUserStatistics = observer(() => {
                     </Grid>
                   </Grid>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <TableContainer>
                     <Table>
                       <TableHead>
@@ -727,7 +724,7 @@ const SekaiUserStatistics = observer(() => {
                     </Table>
                   </TableContainer>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <FormControl>
                     <Select
                       labelId="sekai-profile-music-select-label"

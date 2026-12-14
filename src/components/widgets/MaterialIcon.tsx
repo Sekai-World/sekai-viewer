@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Image from "../helpers/Image";
 import { Grid, Typography } from "@mui/material";
 import { getRemoteAssetURL } from "../../utils";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 const MaterialIcon: React.FC<{
   materialId: number;
@@ -26,10 +27,16 @@ const MaterialIcon: React.FC<{
   }, [materialId]);
 
   return (
-    <Grid container direction="row" alignItems="center" spacing={1}>
-      <Grid item xs={mini ? 4 : 12}>
+    <Grid
+      className={LEGACY_GRID_NON_ITEM}
+      container
+      direction="row"
+      alignItems="center"
+      spacing={1}
+    >
+      <Grid size={mini ? 4 : 12}>
         <Grid container justifyContent={justify}>
-          <Grid item>
+          <Grid>
             <Image
               src={materialImage}
               alt={`material ${materialId}`}
@@ -41,9 +48,9 @@ const MaterialIcon: React.FC<{
           </Grid>
         </Grid>
       </Grid>
-      <Grid item xs={mini ? 8 : 12}>
+      <Grid size={mini ? 8 : 12}>
         <Grid container justifyContent={justify}>
-          <Grid item>
+          <Grid>
             {!Number.isNaN(Number(quantity)) ? (
               <Typography variant="body2">{quantity}</Typography>
             ) : null}

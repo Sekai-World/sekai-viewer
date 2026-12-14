@@ -163,7 +163,7 @@ const Settings = observer(() => {
       <TypographyHeader>{t("common:settings.title")}</TypographyHeader>
       <br />
       <Grid container direction="column">
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">
               {t("common:serverRegionSelect")}
@@ -202,7 +202,7 @@ const Settings = observer(() => {
             </RadioGroup>
           </FormControl>
         </Grid>
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">{t("common:language")}</FormLabel>
             <RadioGroup
@@ -230,7 +230,7 @@ const Settings = observer(() => {
             </RadioGroup>
           </FormControl>
         </Grid>
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">{t("common:darkmode")}</FormLabel>
             <RadioGroup
@@ -257,7 +257,7 @@ const Settings = observer(() => {
             </RadioGroup>
           </FormControl>
         </Grid>
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">
               {t("common:contentTranslationMode.title")}
@@ -292,7 +292,7 @@ const Settings = observer(() => {
       <br />
       <TypographyHeader>{t("common:miscs")}</TypographyHeader>
       <Grid container direction="column">
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">
               {t("common:spoilerContent")}
@@ -309,7 +309,7 @@ const Settings = observer(() => {
             />
           </FormControl>
         </Grid>
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">
               {t("common:spoilerContentMosaicked")}
@@ -330,7 +330,7 @@ const Settings = observer(() => {
       <br />
       <TypographyHeader>{t("common:settings.llm.title")}</TypographyHeader>
       <Grid container direction="column" spacing={2}>
-        <Grid item>
+        <Grid>
           <FormControl component="fieldset">
             <FormLabel component="legend">
               {t("common:settings.llm.enable")}
@@ -349,7 +349,7 @@ const Settings = observer(() => {
 
         {enableLlmTranslation && (
           <>
-            <Grid item>
+            <Grid>
               <Accordion
                 expanded={llmSettingsExpanded}
                 onChange={(_, expanded) => setLlmSettingsExpanded(expanded)}
@@ -376,7 +376,7 @@ const Settings = observer(() => {
                 </AccordionSummary>
                 <AccordionDetails>
                   <Grid container direction="column" spacing={2}>
-                    <Grid item>
+                    <Grid>
                       <FormControl component="fieldset" fullWidth>
                         <FormLabel component="legend">
                           {t("common:settings.llm.provider")}
@@ -408,7 +408,7 @@ const Settings = observer(() => {
                         </RadioGroup>
                       </FormControl>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <TextField
                         fullWidth
                         label={t("common:settings.llm.model")}
@@ -426,7 +426,7 @@ const Settings = observer(() => {
                         })}
                       />
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <TextField
                         fullWidth
                         label={t("common:settings.llm.apiKey")}
@@ -438,7 +438,7 @@ const Settings = observer(() => {
                         helperText={t("common:settings.llm.apiKeyDescription")}
                       />
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <TextField
                         fullWidth
                         label={t("common:settings.llm.apiEndpoint")}
@@ -463,7 +463,7 @@ const Settings = observer(() => {
               </Accordion>
             </Grid>
 
-            <Grid item>
+            <Grid>
               <TextField
                 fullWidth
                 label={t("common:settings.llm.targetLanguage")}
@@ -473,7 +473,7 @@ const Settings = observer(() => {
               />
             </Grid>
 
-            <Grid item>
+            <Grid>
               <TextField
                 fullWidth
                 multiline
@@ -488,7 +488,7 @@ const Settings = observer(() => {
               />
             </Grid>
 
-            <Grid item>
+            <Grid>
               <FormControl component="fieldset">
                 <FormLabel component="legend">
                   {t("common:settings.llm.displayOptions")}
@@ -506,7 +506,7 @@ const Settings = observer(() => {
             </Grid>
 
             {region === "jp" && (
-              <Grid item>
+              <Grid>
                 <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
                   <Stack
                     direction={{ xs: "column", sm: "row" }}

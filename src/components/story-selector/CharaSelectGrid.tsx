@@ -24,12 +24,12 @@ const CharaSelectGrid: React.FC<{
   <Grid container spacing={1}>
     {!!characterProfiles &&
       characterProfiles.map((character) => (
-        <Grid item xs={12} sm={6} md={3} key={character.characterId}>
+        <Grid key={character.characterId} size={{ xs: 12, sm: 6, md: 3 }}>
           <LinkNoDecorationAlsoNoHover to={`${path}/${character.characterId}`}>
             <CardSelect>
               <CardContent>
                 <Grid container justifyContent="center">
-                  <Grid item xs={4}>
+                  <Grid size={4}>
                     <ImageWrapper
                       src={
                         charaIcons[

@@ -170,7 +170,7 @@ const HonorList = () => {
                 contentMd={10}
               >
                 <Grid container spacing={1}>
-                  <Grid item>
+                  <Grid>
                     <Chip
                       clickable
                       color={honorType === "" ? "primary" : "default"}
@@ -183,7 +183,7 @@ const HonorList = () => {
                   {Array.from(
                     new Set(honorGroups.map((hg) => hg.honorType))
                   ).map((hg) => (
-                    <Grid key={hg} item>
+                    <Grid key={hg}>
                       <Chip
                         clickable
                         color={honorType === hg ? "primary" : "default"}

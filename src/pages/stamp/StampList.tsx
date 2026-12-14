@@ -232,9 +232,9 @@ const StampList: React.FC<unknown> = () => {
           justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
         >
-          <Grid item>
+          <Grid>
             <Grid container spacing={1}>
-              <Grid item>
+              <Grid>
                 <SortTypeToggleGroup
                   value={sortType}
                   onChange={handleUpdateSortType}
@@ -255,7 +255,7 @@ const StampList: React.FC<unknown> = () => {
               </Grid> */}
             </Grid>
           </Grid>
-          <Grid item>
+          <Grid>
             <FilterToggleButton
               withBadge={false}
               showSortIcon
@@ -284,7 +284,7 @@ const StampList: React.FC<unknown> = () => {
               <FilterRow label={t("filter:stampType.caption")}>
                 <Grid container spacing={1}>
                   {["text", "illustration"].map((type) => (
-                    <Grid key={"stamp-type-filter-" + type} item>
+                    <Grid key={"stamp-type-filter-" + type}>
                       <Chip
                         clickable
                         color={stampType === type ? "primary" : "default"}

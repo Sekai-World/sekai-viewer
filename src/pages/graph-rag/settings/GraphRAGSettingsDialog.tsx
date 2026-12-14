@@ -31,7 +31,6 @@ import {
 import { GraphViewer } from "../viewer/GraphViewer";
 import { embeddingService } from "../../../utils/graphRag/embeddings";
 import { useSnackbar } from "notistack";
-import { LoadingButton } from "@mui/lab";
 import TranslateIcon from "@mui/icons-material/Translate";
 import { GraphRAGIndexingPanel } from "./GraphRAGIndexingPanel";
 import { GraphRAGGraphStatus } from "./GraphRAGGraphStatus";
@@ -488,7 +487,7 @@ export const GraphRAGSettingsDialog = observer(
                           </Typography>
                         )}
                       </Box>
-                      <LoadingButton
+                      <Button
                         variant="outlined"
                         startIcon={<TranslateIcon />}
                         loading={isRetranslating}
@@ -503,7 +502,7 @@ export const GraphRAGSettingsDialog = observer(
                         sx={{ flexShrink: 0 }}
                       >
                         Retranslate All
-                      </LoadingButton>
+                      </Button>
                     </Stack>
                   </Paper>
 

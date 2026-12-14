@@ -67,7 +67,6 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
           {musicVocal[index].characters.map((chara) =>
             chara.characterType === "game_character" ? (
               <Grid
-                item
                 key={`chara-${chara.characterId}`}
                 style={{ marginLeft: "0.1em", marginRight: "0.1em" }}
               >
@@ -80,7 +79,6 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
               </Grid>
             ) : (
               <Grid
-                item
                 key={`outchara-${chara.characterId}`}
                 style={{ marginLeft: "0.1em", marginRight: "0.1em" }}
               >
@@ -105,24 +103,24 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
       <AgendaBox>
         <AgendaPaper>
           <Grid container alignItems="center" spacing={1}>
-            <Grid item xs={3} sm={2} md={1}>
+            <Grid size={{ xs: 3, sm: 2, md: 1 }}>
               <Skeleton
                 variant="rectangular"
                 width="96px"
                 height="96px"
               ></Skeleton>
             </Grid>
-            <Grid item xs={3} sm={2}>
+            <Grid size={{ xs: 3, sm: 2 }}>
               <Typography variant="body1">
                 <Skeleton variant="text" width="60%"></Skeleton>
               </Typography>
             </Grid>
-            <Grid item xs={4} sm={3}>
+            <Grid size={{ xs: 4, sm: 3 }}>
               <Typography variant="body1">
                 <Skeleton variant="text" width="60%"></Skeleton>
               </Typography>
             </Grid>
-            <Grid item xs={3} sm={2}>
+            <Grid size={{ xs: 3, sm: 2 }}>
               <Typography variant="body1">
                 <Skeleton variant="text" width="60%"></Skeleton>
               </Typography>
@@ -140,7 +138,7 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
     >
       <AgendaPaper>
         <Grid container alignItems="center" spacing={1}>
-          <Grid item xs={3} sm={2} md={1}>
+          <Grid size={{ xs: 3, sm: 2, md: 1 }}>
             <Image
               src={jacket}
               alt={getTranslated(`music_titles:${data.id}`, data.title)}
@@ -148,9 +146,9 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
               bgColor=""
             ></Image>
           </Grid>
-          <Grid item xs={9} sm={2}>
+          <Grid size={{ xs: 9, sm: 2 }}>
             <Grid container direction="column" spacing={1}>
-              <Grid item>
+              <Grid>
                 <ContentTrans
                   contentKey={`music_titles:${data.id}`}
                   original={data.title}
@@ -164,11 +162,11 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
               </Grid>
             </Grid>
           </Grid>
-          <Grid item xs={12} sm={3} md={4}>
-            <Grid item>
+          <Grid size={{ xs: 12, sm: 3, md: 4 }}>
+            <Grid>
               <Grid container direction="row" spacing={1}>
                 {diffis.map((elem) => (
-                  <Grid item xs={2} key={`diff-${elem.id}`}>
+                  <Grid key={`diff-${elem.id}`} size={2}>
                     <ChipDifficulty
                       difficulty={elem.musicDifficulty}
                       value={String(elem.playLevel)}
@@ -178,7 +176,7 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
               </Grid>
             </Grid>
           </Grid>
-          <Grid item xs={12} sm={2}>
+          <Grid size={{ xs: 12, sm: 2 }}>
             {(data.categories ?? []).map((cat) => (
               <Chip
                 label={t(
@@ -191,12 +189,10 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
             ))}
           </Grid>
           {musicVocal && (
-            <Grid item xs={12} sm={3} md={3}>
+            <Grid size={{ xs: 12, sm: 3, md: 3 }}>
               <Grid container spacing={2} alignItems="center">
                 {musicVocal.map((_, idx) => (
-                  <Grid item key={idx}>
-                    {getVocalCharaIcons(idx)}
-                  </Grid>
+                  <Grid key={idx}>{getVocalCharaIcons(idx)}</Grid>
                 ))}
               </Grid>
             </Grid>

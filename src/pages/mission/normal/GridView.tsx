@@ -40,14 +40,14 @@ export const MissionGridView: React.FC<{
     return (
       <Card>
         <Grid container alignItems="center">
-          <Grid item xs={8}>
+          <Grid size={8}>
             <CardContent>
               <Typography variant="subtitle1">
                 <Skeleton variant="text" width="90%"></Skeleton>
               </Typography>
             </CardContent>
           </Grid>
-          <Grid item xs={4} container justifyContent="center">
+          <Grid container justifyContent="center" size={4}>
             <Skeleton
               variant="rectangular"
               height="48px"
@@ -62,10 +62,10 @@ export const MissionGridView: React.FC<{
     <Fragment>
       <Card sx={{ cursor: "pointer" }}>
         <Grid container alignItems="center" wrap={wrap}>
-          <Grid item xs={8} md={9}>
+          <Grid size={{ xs: 8, md: 9 }}>
             <CardContent style={{ paddingBottom: "16px" }}>
               <Grid container direction="column" spacing={1}>
-                <Grid item>
+                <Grid>
                   <ContentTrans
                     contentKey={`${contentKeyPrefix}:${data.id}`}
                     original={data.sentence}
@@ -78,17 +78,14 @@ export const MissionGridView: React.FC<{
             </CardContent>
           </Grid>
           <Grid
-            item
-            xs={4}
-            md={3}
             container
             spacing={1}
             justifyContent="flex-end"
+            size={{ xs: 4, md: 3 }}
           >
             {rewards.map((reward) =>
               reward.resourceType === "material" ? (
                 <Grid
-                  item
                   key={reward.resourceBoxId}
                   container={materialItemContainer}
                 >
@@ -99,7 +96,7 @@ export const MissionGridView: React.FC<{
                   />
                 </Grid>
               ) : (
-                <Grid item key={reward.resourceBoxId}>
+                <Grid key={reward.resourceBoxId}>
                   <CommonMaterialIcon
                     materialName={reward.resourceType}
                     quantity={reward.resourceQuantity}

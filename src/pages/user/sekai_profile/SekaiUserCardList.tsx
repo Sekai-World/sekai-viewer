@@ -409,11 +409,11 @@ const SekaiUserCardList = observer(() => {
 
   return !!sekaiCardTeam ? (
     <Grid container spacing={1}>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Grid container justifyContent="space-between">
-          <Grid item>
+          <Grid>
             <Grid container spacing={1}>
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="primary"
@@ -448,7 +448,7 @@ const SekaiUserCardList = observer(() => {
                   {t("common:save")}
                 </Button>
               </Grid>
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="primary"
@@ -468,7 +468,7 @@ const SekaiUserCardList = observer(() => {
                   {t("common:reset")}
                 </Button>
               </Grid>
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="primary"
@@ -483,9 +483,9 @@ const SekaiUserCardList = observer(() => {
               </Grid>
             </Grid>
           </Grid>
-          <Grid item>
+          <Grid>
             <Grid container spacing={1}>
-              <Grid item>
+              <Grid>
                 <FilterToggleButton
                   showSortIcon
                   badgeInvisible={
@@ -501,7 +501,7 @@ const SekaiUserCardList = observer(() => {
           </Grid>
         </Grid>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Collapse in={filterOpen}>
           <Grid container direction="column" spacing={2}>
             <FilterRow
@@ -582,7 +582,7 @@ const SekaiUserCardList = observer(() => {
             <FilterRow label={t("card:rarity")} spaceBetween={false}>
               <Grid container spacing={1}>
                 {[1, 2, 3, 4, 5].map((rarity) => (
-                  <Grid key={rarity} item>
+                  <Grid key={rarity}>
                     <Chip
                       clickable
                       color={
@@ -595,7 +595,7 @@ const SekaiUserCardList = observer(() => {
                           {Array.from({
                             length: rarity === 5 ? 1 : rarity,
                           }).map((_, idx) => (
-                            <Grid item key={`rarity-${idx}`}>
+                            <Grid key={`rarity-${idx}`}>
                               <img
                                 src={
                                   rarity >= 5
@@ -700,7 +700,7 @@ const SekaiUserCardList = observer(() => {
                 });
               }}
             >
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="primary"
@@ -716,11 +716,11 @@ const SekaiUserCardList = observer(() => {
           </Grid>
         </Collapse>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Grid container spacing={1}>
           {/* {JSON.stringify(cardList)} */}
           {cardList.map((card) => (
-            <Grid item xs={3} sm={2} lg={1} key={card.cardId}>
+            <Grid key={card.cardId} size={{ xs: 3, sm: 2, lg: 1 }}>
               <CardThumb
                 cardId={card.cardId}
                 trained={Boolean(card.trained)}
@@ -749,7 +749,7 @@ const SekaiUserCardList = observer(() => {
         {card && (
           <Container>
             <Grid container direction="column" spacing={1}>
-              <Grid item>
+              <Grid>
                 <TextField
                   label={t("card:cardLevel")}
                   value={card.level}
@@ -764,7 +764,7 @@ const SekaiUserCardList = observer(() => {
                   fullWidth
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <TextField
                   label={t(
                     "user:profile.import_card.table.row.card_master_rank"
@@ -781,7 +781,7 @@ const SekaiUserCardList = observer(() => {
                   fullWidth
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <TextField
                   label={t("card:skillLevel")}
                   value={card.skillLevel}
@@ -796,14 +796,14 @@ const SekaiUserCardList = observer(() => {
                   fullWidth
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <FormControlLabel
                   control={<Switch checked={Boolean(card.trained)} />}
                   label={t("card:trained") as string}
                   onChange={(e, checked) => handleChange(checked, "trained")}
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <FormControlLabel
                   control={<Switch checked={Boolean(card.story1Unlock)} />}
                   label={t("card:sideStory1Unlocked") as string}
@@ -812,7 +812,7 @@ const SekaiUserCardList = observer(() => {
                   }
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <FormControlLabel
                   control={<Switch checked={Boolean(card.story2Unlock)} />}
                   label={t("card:sideStory2Unlocked") as string}
@@ -821,7 +821,7 @@ const SekaiUserCardList = observer(() => {
                   }
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="secondary"

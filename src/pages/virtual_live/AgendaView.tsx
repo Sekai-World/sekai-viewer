@@ -42,7 +42,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
             component={Paper}
             sx={(theme) => ({ margin: theme.spacing("1%", 0) })}
           >
-            <Grid item xs={12} md={4} container alignItems="center">
+            <Grid container alignItems="center" size={{ xs: 12, md: 4 }}>
               <Skeleton
                 variant="rectangular"
                 sx={() => ({
@@ -52,7 +52,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
                 })}
               />
             </Grid>
-            <Grid item xs={12} md={8}>
+            <Grid size={{ xs: 12, md: 8 }}>
               <Grid container direction="column" spacing={1}>
                 <Typography variant="subtitle1">
                   <Skeleton variant="text" width="90%"></Skeleton>
@@ -79,7 +79,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
             spacing={2}
             justifyContent="space-between"
           >
-            <Grid item xs={12} md={4}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Image
                 src={virtualLiveLogo}
                 alt={getTranslated(`virtualLive_name:${data.id}`, data.name)}
@@ -87,9 +87,9 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
                 bgColor=""
               ></Image>
             </Grid>
-            <Grid item xs={12} md={8}>
+            <Grid size={{ xs: 12, md: 8 }}>
               <Grid container direction="column" columnSpacing={1}>
-                <Grid item>
+                <Grid>
                   <ContentTrans
                     contentKey={`virtualLive_name:${data.id}`}
                     original={data.name}
@@ -98,13 +98,13 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
                     }}
                   />
                 </Grid>
-                <Grid item container columnSpacing={1}>
-                  <Grid item xs={12}>
+                <Grid container columnSpacing={1}>
+                  <Grid size={12}>
                     <Typography variant="body2" color="textSecondary">
                       {t(`virtual_live:type.${data.virtualLiveType}`)}
                     </Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography
                       variant="body2"
                       color="textSecondary"
@@ -113,7 +113,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
                       {new Date(data.startAt).toLocaleString()}
                     </Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography
                       variant="body2"
                       color="textSecondary"
@@ -122,7 +122,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
                       ~
                     </Typography>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Typography
                       variant="body2"
                       color="textSecondary"

@@ -118,12 +118,12 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={2}>
+            <Grid size={2}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("unit:introduction")}
               </Typography>
             </Grid>
-            <Grid item xs={6} md={8}>
+            <Grid size={{ xs: 6, md: 8 }}>
               <Grid container justifyContent="flex-end">
                 <ContentTrans
                   contentKey={`unit_profile:${unit.unit}.profileSentence`}
@@ -140,17 +140,17 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("unit:colorCode")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container spacing={1}>
-                <Grid item>
+                <Grid>
                   <Typography>{unit.colorCode}</Typography>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <ColorPreview colorCode={unit.colorCode} />
                 </Grid>
               </Grid>
@@ -164,12 +164,12 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={8}>
+            <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("member:scenario")}
               </Typography>
             </Grid>
-            <Grid item container justifyContent="flex-end">
+            <Grid container justifyContent="flex-end">
               <LinkNoDecoration to={`/storyreader/unitStory/${unit.unit}`}>
                 <Grid container alignItems="center">
                   <OpenInNew />
@@ -189,11 +189,11 @@ const UnitDetail: React.FC<unknown> = observer(() => {
         <GridOut container direction="row" spacing={2} justifyContent="center">
           {unitCharas.map((uc) => (
             <Fragment key={`chara-${uc.id}`}>
-              <Grid item xs={6} md={4} lg={3}>
+              <Grid size={{ xs: 6, md: 4, lg: 3 }}>
                 <Link to={"/chara/" + uc.id} style={{ textDecoration: "none" }}>
                   <Paper>
                     <Grid container direction="column" alignItems="center">
-                      <Grid item>
+                      <Grid>
                         <Grid
                           container
                           justifyContent="flex-end"
@@ -207,7 +207,7 @@ const UnitDetail: React.FC<unknown> = observer(() => {
                           ></img>
                         </Grid>
                       </Grid>
-                      <Grid item>
+                      <Grid>
                         <CharaNameTrans
                           characterId={uc.id}
                           originalProps={{
@@ -234,11 +234,11 @@ const UnitDetail: React.FC<unknown> = observer(() => {
         <GridOut container direction="row" spacing={2} justifyContent="center">
           {unitMusics.map((um) => (
             <Fragment key={`music-${um.id}`}>
-              <Grid item xs={6} md={3} lg={2}>
+              <Grid size={{ xs: 6, md: 3, lg: 2 }}>
                 <Link to={"/music/" + um.id} style={{ textDecoration: "none" }}>
                   <Paper>
                     <Grid container spacing={1}>
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <UnitMusicImage
                           assetbundleName={um.assetbundleName}
                           title={getTranslated(
@@ -248,7 +248,7 @@ const UnitDetail: React.FC<unknown> = observer(() => {
                           key={um.id}
                         />
                       </Grid>
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <ContentTrans
                           contentKey={`music_titles:${um.id}`}
                           original={um.title}

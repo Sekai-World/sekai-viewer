@@ -91,7 +91,7 @@ const RankingCells: React.FC<{
       <Grid container alignItems="center" spacing={1}>
         {rankingData.userCheerfulCarnival &&
           rankingData.userCheerfulCarnival.eventId && (
-            <Grid item md={3} lg={2} xl={1}>
+            <Grid size={{ md: 3, lg: 2, xl: 1 }}>
               <CheerfulCarnivalTeamIcon
                 eventId={
                   carnivalIconUsesRankingEventId
@@ -102,7 +102,7 @@ const RankingCells: React.FC<{
               />
             </Grid>
           )}
-        <Grid item md={8} lg={9} xl={10}>
+        <Grid size={{ md: 8, lg: 9, xl: 10 }}>
           <Typography style={{ minWidth: "100px" }}>
             {rankingData.userName}
           </Typography>
@@ -125,9 +125,9 @@ const RankingCells: React.FC<{
 const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
   rankingData,
 }) => (
-  <Grid item xs={9} sm={10} md={11}>
+  <Grid size={{ xs: 9, sm: 10, md: 11 }}>
     <Grid container>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography variant="subtitle1" fontWeight="bold">
           {rankingData.userName}
         </Typography>
@@ -138,9 +138,9 @@ const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
         )}
       </Grid>
       {rankingData.userProfile && !rankingData.userProfileHonors && (
-        <Grid item xs={12} container spacing={1}>
+        <Grid container spacing={1} size={12}>
           {rankingData.userProfile.honorId1 && (
-            <Grid item xs={4} md={3} lg={2}>
+            <Grid size={{ xs: 4, md: 3, lg: 2 }}>
               <DegreeImage
                 honorId={rankingData.userProfile.honorId1}
                 honorLevel={rankingData.userProfile.honorLevel1}
@@ -148,7 +148,7 @@ const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
             </Grid>
           )}
           {rankingData.userProfile.honorId2 && (
-            <Grid item xs={4} md={3} lg={2}>
+            <Grid size={{ xs: 4, md: 3, lg: 2 }}>
               <DegreeImage
                 honorId={rankingData.userProfile.honorId2}
                 honorLevel={rankingData.userProfile.honorLevel2}
@@ -156,7 +156,7 @@ const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
             </Grid>
           )}
           {rankingData.userProfile.honorId3 && (
-            <Grid item xs={4} md={3} lg={2}>
+            <Grid size={{ xs: 4, md: 3, lg: 2 }}>
               <DegreeImage
                 honorId={rankingData.userProfile.honorId3}
                 honorLevel={rankingData.userProfile.honorLevel3}
@@ -166,9 +166,9 @@ const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
         </Grid>
       )}
       {rankingData.userProfile && rankingData.userProfileHonors && (
-        <Grid item xs={12} container spacing={1}>
+        <Grid container spacing={1} size={12}>
           {rankingData.userProfileHonors.map((honor) => (
-            <Grid item xs={12} md={4} key={honor.honorId}>
+            <Grid key={honor.honorId} size={{ xs: 12, md: 4 }}>
               {honor.profileHonorType === "normal" ? (
                 <DegreeImage
                   honorId={honor.honorId}
@@ -224,7 +224,7 @@ export const HistoryRow: React.FC<{
         <TableCell colSpan={5} style={{ paddingTop: 0, paddingBottom: 0 }}>
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Grid container alignItems="center" spacing={2}>
-              <Grid item xs={2} md={1}>
+              <Grid size={{ xs: 2, md: 1 }}>
                 {rankingData.userCard && (
                   <CardThumb
                     cardId={rankingData.userCard.cardId}
@@ -237,8 +237,8 @@ export const HistoryRow: React.FC<{
               <ProfileDetail rankingData={rankingData} />
             </Grid>
             <Grid container>
-              <Grid item xs={12}>
-                <Grid item xs={12}>
+              <Grid size={12}>
+                <Grid size={12}>
                   <EventTrackerGraph
                     ranking={rankingData.rank as 1}
                     eventId={eventId}
@@ -319,7 +319,7 @@ export const LiveRow: React.FC<{
           <Collapse in={open} timeout="auto" unmountOnExit>
             <Grid container alignItems="center" spacing={2}>
               {rankingData.userCard && (
-                <Grid item xs={2} md={1}>
+                <Grid size={{ xs: 2, md: 1 }}>
                   <CardThumb
                     cardId={rankingData.userCard.cardId}
                     trained={
@@ -333,7 +333,7 @@ export const LiveRow: React.FC<{
               <ProfileDetail rankingData={rankingData} />
             </Grid>
             <Grid container>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <EventTrackerGraph
                   rtRanking={rankingData}
                   ranking={rankingData.rank as 1}

@@ -62,34 +62,34 @@ const VersionInfo: React.FC<unknown> = () => {
         <TypographyHeader>{t("home:versionInfo.caption")}</TypographyHeader>
         <ContainerContent>
           <Grid container spacing={2}>
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center">
-                <Grid item>{t("home:versionInfo.gameClientVer")}</Grid>
-                <Grid item>
+                <Grid>{t("home:versionInfo.gameClientVer")}</Grid>
+                <Grid>
                   <Chip label={version.appVersion} />
                 </Grid>
               </Grid>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center">
-                <Grid item>{t("home:versionInfo.dataVer")}</Grid>
-                <Grid item>
+                <Grid>{t("home:versionInfo.dataVer")}</Grid>
+                <Grid>
                   <Chip label={version.dataVersion} />
                 </Grid>
               </Grid>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center">
-                <Grid item>{t("home:versionInfo.assetVer")}</Grid>
-                <Grid item>
+                <Grid>{t("home:versionInfo.assetVer")}</Grid>
+                <Grid>
                   <Chip label={version.assetVersion} />
                 </Grid>
               </Grid>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center">
-                <Grid item>{t("home:versionInfo.multiPlayerVer")}</Grid>
-                <Grid item>
+                <Grid>{t("home:versionInfo.multiPlayerVer")}</Grid>
+                <Grid>
                   <Chip label={version.multiPlayVersion} />
                 </Grid>
               </Grid>
@@ -188,7 +188,7 @@ const Home: React.FC = () => {
           )}
         </Box>
         <Grid container justifyContent="center">
-          <Grid item xs={12} md={8} lg={6}>
+          <Grid size={{ xs: 12, md: 8, lg: 6 }}>
             {jpTime === "12/6" ? (
               <img
                 src={`/images/banner-shizuku.webp`}
@@ -310,181 +310,181 @@ const Home: React.FC = () => {
       <TypographyHeader>{t("home:directLink.caption")}</TypographyHeader>
       <ContainerContent>
         <Grid container rowSpacing={2}>
-          <Grid item container columnSpacing={2} rowSpacing={1}>
-            <Grid item>
+          <Grid container columnSpacing={2} rowSpacing={1}>
+            <Grid>
               <LinkNoDecoration
                 to="/card"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <AspectRatio fontSize="small"></AspectRatio>
                   </Grid>
-                  <Grid item>{t("common:card")}</Grid>
+                  <Grid>{t("common:card")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/music"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Album fontSize="small"></Album>
                   </Grid>
-                  <Grid item>{t("common:music")}</Grid>
+                  <Grid>{t("common:music")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/gacha"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <MoveToInbox fontSize="small"></MoveToInbox>
                   </Grid>
-                  <Grid item>{t("common:gacha")}</Grid>
+                  <Grid>{t("common:gacha")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/event"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <CalendarText fontSize="small"></CalendarText>
                   </Grid>
-                  <Grid item>{t("common:event")}</Grid>
+                  <Grid>{t("common:event")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/music_recommend"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Calculator fontSize="small"></Calculator>
                   </Grid>
-                  <Grid item>{t("common:musicRecommend")}</Grid>
+                  <Grid>{t("common:musicRecommend")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/mysekai/fixture"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <HomeIcon fontSize="small"></HomeIcon>
                   </Grid>
-                  <Grid item>{t("common:mysekaiFixture")}</Grid>
+                  <Grid>{t("common:mysekaiFixture")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/eventtracker"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Timeline fontSize="small"></Timeline>
                   </Grid>
-                  <Grid item>{t("common:eventTracker")}</Grid>
+                  <Grid>{t("common:eventTracker")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/storyreader"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Textsms fontSize="small"></Textsms>
                   </Grid>
-                  <Grid item>{t("common:storyReader")}</Grid>
+                  <Grid>{t("common:storyReader")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
           </Grid>
-          <Grid item container columnSpacing={2} rowSpacing={1}>
-            <Grid item>
+          <Grid container columnSpacing={2} rowSpacing={1}>
+            <Grid>
               <LinkNoDecoration
                 to="/settings"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <SettingsIcon fontSize="small"></SettingsIcon>
                   </Grid>
-                  <Grid item>{t("common:settings.title")}</Grid>
+                  <Grid>{t("common:settings.title")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <Link
                 href="https://app.transifex.com/dnaroma/sekai-viewer/dashboard/"
                 target="_blank"
                 underline="hover"
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Translate fontSize="small"></Translate>
                   </Grid>
-                  <Grid item>{t("home:alert1.translation")}</Grid>
+                  <Grid>{t("home:alert1.translation")}</Grid>
                 </Grid>
               </Link>
             </Grid>
-            <Grid item>
+            <Grid>
               <Link
                 href="https://github.com/Sekai-World/sekai-viewer"
                 target="_blank"
                 underline="hover"
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <GitHub fontSize="small"></GitHub>
                   </Grid>
-                  <Grid item>{t("home:alert1.development")}</Grid>
+                  <Grid>{t("home:alert1.development")}</Grid>
                 </Grid>
               </Link>
             </Grid>
             {i18n.language.startsWith("zh") && (
-              <Grid item>
+              <Grid>
                 <Link
                   href="https://www.bilibili.com/read/readlist/rl330783"
                   target="_blank"
                   underline="hover"
                 >
                   <Grid container direction="row" alignContent="center">
-                    <Grid item>
+                    <Grid>
                       <OpenInNew fontSize="small"></OpenInNew>
                     </Grid>
-                    <Grid item>攻略合集（by @xfl33）</Grid>
+                    <Grid>攻略合集（by @xfl33）</Grid>
                   </Grid>
                 </Link>
               </Grid>
             )}
-            <Grid item>
+            <Grid>
               <Link
                 href="https://www.patreon.com/bePatron?u=6503151"
                 target="_blank"
                 underline="hover"
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Patreon fontSize="small" />
                   </Grid>
-                  <Grid item>Patreon</Grid>
+                  <Grid>Patreon</Grid>
                 </Grid>
               </Link>
             </Grid>
@@ -504,60 +504,60 @@ const Home: React.FC = () => {
                 </Link>
               </Grid>
             )} */}
-            <Grid item>
+            <Grid>
               <LinkNoDecoration
                 to="/about"
                 style={{ color: theme.palette.primary.main }}
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <OpenInNew fontSize="small" />
                   </Grid>
-                  <Grid item>{t("home:directLink.contribList")}</Grid>
+                  <Grid>{t("home:directLink.contribList")}</Grid>
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-            <Grid item>
+            <Grid>
               <Link
                 href="https://github.com/Sekai-World/sekai-viewer/blob/main/CHANGELOG.md"
                 target="_blank"
                 underline="hover"
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <OpenInNew fontSize="small" />
                   </Grid>
-                  <Grid item>{t("home:changelog")}</Grid>
+                  <Grid>{t("home:changelog")}</Grid>
                 </Grid>
               </Link>
             </Grid>
           </Grid>
-          <Grid item container columnSpacing={2} rowSpacing={1}>
-            <Grid item>
+          <Grid container columnSpacing={2} rowSpacing={1}>
+            <Grid>
               <Link
                 href="https://www.twitter.com/SekaiViewer"
                 target="_blank"
                 underline="hover"
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Twitter fontSize="small"></Twitter>
                   </Grid>
-                  <Grid item>@SekaiViewer</Grid>
+                  <Grid>@SekaiViewer</Grid>
                 </Grid>
               </Link>
             </Grid>
-            <Grid item>
+            <Grid>
               <Link
                 href="https://discord.gg/xcDBRMd"
                 target="_blank"
                 underline="hover"
               >
                 <Grid container direction="row" alignContent="center">
-                  <Grid item>
+                  <Grid>
                     <Discord fontSize="small"></Discord>
                   </Grid>
-                  <Grid item>Sekai Viewer</Grid>
+                  <Grid>Sekai Viewer</Grid>
                 </Grid>
               </Link>
             </Grid>
@@ -572,10 +572,10 @@ const Home: React.FC = () => {
         responsive="true"
       /> */}
       <Grid container spacing={1}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <CurrentEventWidget />
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <AnnouncementWidget />
         </Grid>
       </Grid>

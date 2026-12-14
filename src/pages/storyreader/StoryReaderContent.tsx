@@ -73,14 +73,15 @@ const StoryReaderContent: React.FC<{
         <Paper sx={(theme) => ({ padding: theme.spacing(1.5, 0) })}>
           <Grid container spacing={1} justifyContent="space-around">
             <Grid
-              item
-              xs={storyType === "charaStory" ? 6 : 8}
-              sm={storyType === "charaStory" ? 3 : 4}
-              lg={storyType === "charaStory" ? 2 : 3}
+              size={{
+                xs: storyType === "charaStory" ? 6 : 8,
+                sm: storyType === "charaStory" ? 3 : 4,
+                lg: storyType === "charaStory" ? 2 : 3,
+              }}
             >
               <Image src={bannerUrl} bgColor="" />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <Grid
                 container
                 spacing={1}
@@ -89,25 +90,25 @@ const StoryReaderContent: React.FC<{
                 style={{ height: "100%" }}
               >
                 {chapterTitle ? (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Typography align="center">{chapterTitle}</Typography>
                   </Grid>
                 ) : null}
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Typography align="center">{episodeTitle}</Typography>
                 </Grid>
                 {releaseConditionId ? (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid
                       container
                       alignItems="center"
                       justifyContent="center"
                       spacing={1}
                     >
-                      <Grid item>
+                      <Grid>
                         <Chip label={t("common:releaseCondition")} />
                       </Grid>
-                      <Grid item>
+                      <Grid>
                         <ReleaseCondTrans
                           releaseCondId={releaseConditionId}
                           originalProps={{ align: "center" }}

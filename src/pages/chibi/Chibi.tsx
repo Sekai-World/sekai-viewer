@@ -336,7 +336,7 @@ const ChibiView: React.FC<unknown> = () => {
       </Alert>
       {allSpineList && (
         <Grid container spacing={1} alignItems="center">
-          <Grid item xs={12} sm={6} lg={5} xl={4}>
+          <Grid size={{ xs: 12, sm: 6, lg: 5, xl: 4 }}>
             <Autocomplete
               value={selectedSpine}
               onChange={(e, v) => {
@@ -349,7 +349,7 @@ const ChibiView: React.FC<unknown> = () => {
               size="small"
             />
           </Grid>
-          <Grid item xs sm="auto">
+          <Grid size={{ xs: "grow", sm: "auto" }}>
             <Box display="flex">
               <Button
                 disabled={!selectedSpine}

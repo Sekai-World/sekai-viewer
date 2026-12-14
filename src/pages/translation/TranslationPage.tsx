@@ -78,7 +78,7 @@ const Translation: React.FC<unknown> = observer(() => {
           >
             {({ submitForm, isSubmitting, dirty, isValid }) => (
               <Grid container spacing={1}>
-                <Grid item xs={9}>
+                <Grid size={9}>
                   <FormControl style={{ minWidth: 200, maxWidth: "100%" }}>
                     {/* <InputLabel htmlFor="prefer-lang-select">
                       {t("auth:signup.label.prefer_langs")}
@@ -102,8 +102,8 @@ const Translation: React.FC<unknown> = observer(() => {
                 <br />
                 <br />
                 <input type="submit" style={{ display: "none" }} />
-                <Grid item xs={3} container alignItems="center" spacing={1}>
-                  <Grid item>
+                <Grid container alignItems="center" spacing={1} size={3}>
+                  <Grid>
                     <Button
                       variant="contained"
                       color="primary"
@@ -114,7 +114,7 @@ const Translation: React.FC<unknown> = observer(() => {
                     </Button>
                   </Grid>
                   {isSubmitting && (
-                    <Grid item>
+                    <Grid>
                       <CircularProgress size={24} />
                     </Grid>
                   )}
@@ -140,7 +140,7 @@ const Translation: React.FC<unknown> = observer(() => {
         />
         <br />
         <Grid container>
-          <Grid item>
+          <Grid>
             <Button
               variant="contained"
               color="primary"

@@ -69,13 +69,13 @@ const ResultRow: React.FC<{
   label: React.ReactNode;
   value: React.ReactNode;
 }> = ({ label, value }) => (
-  <Grid item xs={12}>
+  <Grid size={12}>
     <Grid
       container
       justifyContent="space-between"
       sx={(theme) => ({ margin: theme.spacing(1, 0) })}
     >
-      <Grid item xs={4}>
+      <Grid size={4}>
         <Typography
           align="center"
           sx={(theme) => ({
@@ -85,7 +85,7 @@ const ResultRow: React.FC<{
           {label}
         </Typography>
       </Grid>
-      <Grid item xs={4}>
+      <Grid size={4}>
         <Typography align="center">{value}</Typography>
       </Grid>
     </Grid>
@@ -567,7 +567,7 @@ const EventPointCalc: React.FC<unknown> = () => {
             <StepContent>
               {/* <Typography>{t("event_calc:gameData.desc")}</Typography> */}
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <FormControl component="fieldset">
                     <FormLabel component="legend">
                       {t("common:event")}
@@ -591,9 +591,9 @@ const EventPointCalc: React.FC<unknown> = () => {
                   </FormControl>
                 </Grid>
                 {selectedEventMode === "existed" && (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container spacing={1}>
-                      <Grid item xs={12} md={4} lg={3}>
+                      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
                         <Autocomplete
                           options={(events || [])
                             .slice()
@@ -627,9 +627,9 @@ const EventPointCalc: React.FC<unknown> = () => {
                   </Grid>
                 )}
                 {selectedEventMode === "custom" && (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container spacing={1}>
-                      <Grid item xs={12} md={4} lg={3}>
+                      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
                         <FormControl style={{ width: "100%" }}>
                           <InputLabel id="event-select-label">
                             {t("common:type")}
@@ -654,7 +654,7 @@ const EventPointCalc: React.FC<unknown> = () => {
                     </Grid>
                   </Grid>
                 )}
-                <Grid item xs={12} sm={6} lg={3} xl={2}>
+                <Grid size={{ xs: 12, sm: 6, lg: 3, xl: 2 }}>
                   <TextField
                     label={t("event_calc:gameData.energyDrink")}
                     type="number"
@@ -695,7 +695,7 @@ const EventPointCalc: React.FC<unknown> = () => {
                   style={{ width: "100%" }}
                 />
               </Grid> */}
-                <Grid item xs={12} sm={6} lg={3} xl={2}>
+                <Grid size={{ xs: 12, sm: 6, lg: 3, xl: 2 }}>
                   <TextField
                     label={t("event_calc:gameData.eventBonusRate")}
                     type="number"
@@ -712,7 +712,7 @@ const EventPointCalc: React.FC<unknown> = () => {
                     disabled={selectedEventMode === "existed"}
                   />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <FormControl component="fieldset">
                     <FormLabel component="legend">{t("common:mode")}</FormLabel>
                     <RadioGroup
@@ -739,9 +739,9 @@ const EventPointCalc: React.FC<unknown> = () => {
                   </FormControl>
                 </Grid>
                 {playMode === "multi" && (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container spacing={1}>
-                      <Grid item xs={12} sm={6} lg={3} xl={2}>
+                      <Grid size={{ xs: 12, sm: 6, lg: 3, xl: 2 }}>
                         <TextField
                           label={t("event_calc:gameData.teamAvgPower")}
                           type="number"
@@ -771,7 +771,7 @@ const EventPointCalc: React.FC<unknown> = () => {
             <StepContent>
               {/* <Typography>{t("event_calc:songSelect.desc")}</Typography> */}
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <FormControl component="fieldset">
                     <FormLabel component="legend">
                       {t("event_calc:songMode.label")}
@@ -795,9 +795,9 @@ const EventPointCalc: React.FC<unknown> = () => {
                   </FormControl>
                 </Grid>
                 {selectedMusicMode === "only_one" && (
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container spacing={1}>
-                      <Grid item xs={12} md={4} lg={3}>
+                      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
                         <Autocomplete
                           options={(musics || []).slice().map((music) => ({
                             id: music.id,
@@ -823,7 +823,7 @@ const EventPointCalc: React.FC<unknown> = () => {
                           }}
                         />
                       </Grid>
-                      <Grid item xs={12} md={4} lg={3}>
+                      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
                         <Autocomplete
                           options={Object.entries(difficulties).map(
                             ([key, value]) => ({
@@ -856,7 +856,7 @@ const EventPointCalc: React.FC<unknown> = () => {
                   </Grid>
                 )}
                 {selectedMusicMode === "only_one" && (
-                  <Grid item xs={12} sm={6} lg={3} xl={2}>
+                  <Grid size={{ xs: 12, sm: 6, lg: 3, xl: 2 }}>
                     <TextField
                       label={t("event_calc:gameData.currentPoint")}
                       type="number"
@@ -873,7 +873,7 @@ const EventPointCalc: React.FC<unknown> = () => {
                   </Grid>
                 )}
                 {selectedMusicMode === "only_one" && (
-                  <Grid item xs={12} sm={6} lg={3} xl={2}>
+                  <Grid size={{ xs: 12, sm: 6, lg: 3, xl: 2 }}>
                     <TextField
                       label={t("event_calc:gameData.targetPoint")}
                       type="number"

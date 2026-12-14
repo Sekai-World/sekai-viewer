@@ -410,7 +410,7 @@ const MysekaiFixtureList: React.FC<unknown> = observer(() => {
           justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
         >
-          <Grid item>
+          <Grid>
             <ToggleButtonGroup
               value={viewGridType}
               color="primary"
@@ -434,7 +434,7 @@ const MysekaiFixtureList: React.FC<unknown> = observer(() => {
             </ToggleButtonGroup>
           </Grid>
 
-          <Grid item>
+          <Grid>
             <Badge
               color="secondary"
               variant="dot"

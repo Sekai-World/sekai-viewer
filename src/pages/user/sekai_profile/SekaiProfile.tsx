@@ -40,15 +40,15 @@ const SekaiProfile = observer(() => {
           <Typography>Coming Soon...</Typography>
         ) : (
           <Grid container spacing={1}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <SekaiID />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               {!!sekaiProfile &&
                 !sekaiProfile.sekaiUserToken &&
                 !!sekaiProfile.sekaiUserProfile && (
                   <Grid container direction="row" spacing={1}>
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                       <SekaiUserDeck
                         userDecks={
                           sekaiProfile.sekaiUserProfile.userDecks ?? [
@@ -58,7 +58,7 @@ const SekaiProfile = observer(() => {
                         userCards={sekaiProfile.sekaiUserProfile.userCards}
                       />
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                       <SekaiUserStatistics />
                     </Grid>
                   </Grid>

@@ -24,10 +24,10 @@ const FilterButtonsRow: React.FC<FilterButtonsRowProps> = ({
   const { t } = useTranslation();
 
   return (
-    <Grid item container xs={12} alignItems="center" spacing={1}>
-      <Grid item xs={false} md={1}></Grid>
+    <Grid container alignItems="center" spacing={1} size={12}>
+      <Grid size={{ xs: false, md: 1 }}></Grid>
       {onApply && (
-        <Grid item>
+        <Grid>
           <Button
             variant="contained"
             color="primary"
@@ -38,7 +38,7 @@ const FilterButtonsRow: React.FC<FilterButtonsRowProps> = ({
           </Button>
         </Grid>
       )}
-      <Grid item>
+      <Grid>
         <Button
           variant="contained"
           color={resetColor}

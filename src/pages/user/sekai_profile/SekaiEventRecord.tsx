@@ -15,7 +15,6 @@ import { IEventInfo } from "../../../types.d";
 import { useAlertSnackbar, useCachedData } from "../../../utils";
 import { useCurrentEvent, useStrapi } from "../../../utils/apiClient";
 import { useAssetI18n } from "../../../utils/i18n";
-import { LoadingButton } from "@mui/lab";
 import { useRootStore } from "../../../stores/root";
 import { ISekaiProfile } from "../../../stores/sekai";
 import { observer } from "mobx-react-lite";
@@ -107,9 +106,9 @@ const SekaiEventRecord = observer((props: Props) => {
   return (
     <Grid container direction="column" spacing={1}>
       {!props.eventId && (
-        <Grid item>
+        <Grid>
           <Grid container spacing={1} alignItems="center">
-            <Grid item>
+            <Grid>
               <Autocomplete
                 options={(events || [])
                   .filter((event) => event.startAt <= new Date().getTime())
@@ -143,7 +142,7 @@ const SekaiEventRecord = observer((props: Props) => {
                 }}
               />
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 onClick={async () => {
@@ -168,12 +167,12 @@ const SekaiEventRecord = observer((props: Props) => {
           </Grid>
         </Grid>
       )}
-      <Grid item container spacing={1} alignItems="center">
+      <Grid container spacing={1} alignItems="center">
         {!!selectedEvent &&
           !!currEvent &&
           selectedEvent.id === currEvent.eventId &&
           !!sekaiProfile && (
-            <Grid item>
+            <Grid>
               <Tooltip
                 title={
                   t("user:profile.label.update_left", {
@@ -185,7 +184,7 @@ const SekaiEventRecord = observer((props: Props) => {
                 arrow
               >
                 <span>
-                  <LoadingButton
+                  <Button
                     size="small"
                     loading={isEventRecording}
                     variant="contained"
@@ -217,30 +216,30 @@ const SekaiEventRecord = observer((props: Props) => {
                     startIcon={<Update />}
                   >
                     {t("common:update")}
-                  </LoadingButton>
+                  </Button>
                 </span>
               </Tooltip>
             </Grid>
           )}
-        <Grid item>
+        <Grid>
           <Typography>{t("user:profile.event.current_record_info")}</Typography>
         </Grid>
         {!eventRecords && <CircularProgress size={24} />}
         {!!eventRecords && eventRecords[0] && (
           <Fragment>
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("user:profile.event.current_record_point")}{" "}
                 {eventRecords[0].eventPoint}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("user:profile.event.current_record_rank")}{" "}
                 {eventRecords[0].eventRank}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("user:profile.event.current_record_time")}{" "}
                 {new Date(eventRecords[0].created_at).toLocaleString()}

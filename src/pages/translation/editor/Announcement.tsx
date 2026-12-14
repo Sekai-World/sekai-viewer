@@ -139,33 +139,33 @@ const Announcement: React.FC<{
       </TypographyHeader>
       <ContainerContent maxWidth="md">
         <Grid container spacing={1}>
-          <Grid item>
+          <Grid>
             <Typography color="textSecondary">
               {t("translate:editor.source_lang")}
             </Typography>
           </Grid>
-          <Grid item>
+          <Grid>
             <Typography>{sourceData.language.name}</Typography>
           </Grid>
         </Grid>
         <Fragment>
           <Grid container spacing={1}>
-            <Grid item>
+            <Grid>
               <Typography color="textSecondary">
                 {t("translate:editor.announcement.source_title")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography>{sourceData.title}</Typography>
             </Grid>
           </Grid>
           <Grid container spacing={1}>
-            <Grid item>
+            <Grid>
               <Typography color="textSecondary">
                 {t("translate:editor.announcement.source_desc")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography>{sourceData.description}</Typography>
             </Grid>
           </Grid>
@@ -188,12 +188,12 @@ const Announcement: React.FC<{
       </TypographyHeader>
       <ContainerContent maxWidth="md">
         <Grid container spacing={1} alignItems="center">
-          <Grid item>
+          <Grid>
             <Typography color="textSecondary">
               {t("translate:editor.target_lang")}
             </Typography>
           </Grid>
-          <Grid item>
+          <Grid>
             <Select
               style={{ minWidth: 200, maxWidth: "100%" }}
               value={targetLang}
@@ -212,7 +212,7 @@ const Announcement: React.FC<{
                 ))}
             </Select>
           </Grid>
-          <Grid item>
+          <Grid>
             <Button variant="contained" onClick={() => setCopySourceOpen(true)}>
               {t("translate:editor.button.copy_source")}
             </Button>
@@ -220,15 +220,15 @@ const Announcement: React.FC<{
         </Grid>
         {isTartgetExisted && (
           <Grid container spacing={1} alignItems="center">
-            <Grid item>
+            <Grid>
               <Typography color="textSecondary">
                 {t("translate:editor.target_contributors")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container spacing={1}>
                 {targetContributors.map((userMeta) => (
-                  <Grid item key={userMeta.id}>
+                  <Grid key={userMeta.id}>
                     <Chip
                       label={userMeta.nickname}
                       key={userMeta.id}
@@ -245,7 +245,7 @@ const Announcement: React.FC<{
           </Grid>
         )}
         <Grid container spacing={1} alignItems="center">
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextField
               label={t("translate:editor.announcement.target_title")}
               value={targetTitle}
@@ -253,7 +253,7 @@ const Announcement: React.FC<{
               onChange={(e) => setTargetTitle(e.target.value)}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <TextField
               label={t("translate:editor.announcement.target_desc")}
               value={targetDesc}
@@ -275,7 +275,7 @@ const Announcement: React.FC<{
         />
       </ContainerContent>
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Button
             variant="contained"
             color={isFin ? "secondary" : "primary"}
@@ -305,7 +305,7 @@ const Announcement: React.FC<{
               : t("translate:button.mark_finished")}
           </Button>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Button
             disabled={
               isSubmitting ||

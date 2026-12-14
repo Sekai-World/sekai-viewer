@@ -70,7 +70,7 @@ const MemberCostumeDialog: React.FC<
       <DialogContent>
         <GridOut container direction="row" spacing={2}>
           {costumes.map((cc) => (
-            <Grid item xs={3} md={2} key={"costume-" + cc.id}>
+            <Grid key={"costume-" + cc.id} size={{ xs: 3, md: 2 }}>
               <ImageWrapper
                 src={`thumbnail/costume/${cc.assetbundleName}.webp`}
                 region={region}
@@ -166,7 +166,7 @@ const MemberCostumeAccordion: React.FC<{
             {charaCostumes
               .filter((cc) => cc.colorId === 1)
               .map((cc) => (
-                <Grid item xs={3} md={2} lg={1} key={"costume-" + cc.id}>
+                <Grid key={"costume-" + cc.id} size={{ xs: 3, md: 2, lg: 1 }}>
                   <Tooltip title={cc.name} placement="top">
                     <Box
                       sx={{ cursor: "pointer" }}
@@ -287,7 +287,7 @@ const MemberHairAccordion: React.FC<{
             {charaCostumes
               .filter((cc) => cc.colorId === 1)
               .map((cc) => (
-                <Grid item xs={3} md={2} lg={1} key={"costume-" + cc.id}>
+                <Grid key={"costume-" + cc.id} size={{ xs: 3, md: 2, lg: 1 }}>
                   <Tooltip title={cc.name} placement="top">
                     <Box
                       sx={{ cursor: "pointer" }}
@@ -408,7 +408,7 @@ const MemberHeadAccordion: React.FC<{
             {charaCostumes
               .filter((cc) => cc.colorId === 1)
               .map((cc) => (
-                <Grid item xs={3} md={2} lg={1} key={"costume-" + cc.id}>
+                <Grid key={"costume-" + cc.id} size={{ xs: 3, md: 2, lg: 1 }}>
                   <Tooltip title={cc.name} placement="top">
                     <Box
                       sx={{ cursor: "pointer" }}
@@ -639,12 +639,12 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle1" fontWeight={600}>
                 {t("member:name")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <CharaNameTrans
                 characterId={Number(charaId)}
                 originalProps={{ align: "right" }}
@@ -713,19 +713,19 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={3}>
+                <Grid size={3}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("member:" + key)}
                   </Typography>
                 </Grid>
-                <Grid item xs={8}>
+                <Grid size={8}>
                   <Grid container spacing={1} justifyContent="flex-end">
-                    <Grid item>
+                    <Grid>
                       <Typography style={{ textTransform: "uppercase" }}>
                         {charaUnit[key as "colorCode"]}
                       </Typography>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <ColorPreview colorCode={charaUnit[key as "colorCode"]} />
                     </Grid>
                   </Grid>
@@ -750,14 +750,14 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                   justifyContent="space-between"
                   alignItems="center"
                 >
-                  <Grid item xs={2}>
+                  <Grid size={2}>
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                       {t("member:" + key)}
                     </Typography>
                   </Grid>
-                  <Grid item xs={6} md={8}>
+                  <Grid size={{ xs: 6, md: 8 }}>
                     <Grid container justifyContent="flex-end">
-                      <Grid item>
+                      <Grid>
                         <ContentTrans
                           contentKey={`character_profile:${charaId}.${key}`}
                           original={charaProfile[key as "height"]}
@@ -784,12 +784,12 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={8}>
+            <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("member:scenario")}
               </Typography>
             </Grid>
-            <Grid item container justifyContent="flex-end">
+            <Grid container justifyContent="flex-end">
               <LinkNoDecoration
                 to={`/storyreader/charaStory/${charaProfile.characterId}`}
               >
@@ -814,7 +814,7 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             >
               {charaSupportUnits.map((csu) => (
                 <Fragment key={"support-unit-" + csu.id}>
-                  <Grid item xs={6} md={4}>
+                  <Grid size={{ xs: 6, md: 4 }}>
                     <Link
                       to={"/unit/" + csu.unit}
                       style={{ textDecoration: "none" }}
@@ -861,7 +861,7 @@ const MemberDetail: React.FC<unknown> = observer(() => {
           <AccordionDetails>
             <GridOut container direction="row" spacing={2}>
               {charaCards.map((cc) => (
-                <Grid item xs={4} md={2} lg={1} key={"card-" + cc.id}>
+                <Grid key={"card-" + cc.id} size={{ xs: 4, md: 2, lg: 1 }}>
                   <Link
                     to={"/card/" + cc.id}
                     style={{ textDecoration: "none" }}

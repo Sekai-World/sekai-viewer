@@ -211,7 +211,7 @@ export const CharacterFilter: React.FC<{
         </Typography>
         <Grid container spacing={1}>
           {charas.map((chara) => (
-            <Grid key={"chara-filter-" + chara.id} item>
+            <Grid key={"chara-filter-" + chara.id}>
               <Tooltip title={getCharaName(chara.id)} placement="top">
                 <IconButton
                   size="small"
@@ -252,7 +252,7 @@ export const CharacterFilter: React.FC<{
             </Typography>
             <Grid container spacing={1}>
               {unitProfiles.map((unitProfile) => (
-                <Grid key={"supporting-unit-filter-" + unitProfile.unit} item>
+                <Grid key={"supporting-unit-filter-" + unitProfile.unit}>
                   <Tooltip
                     title={getTranslated(
                       `unit_profile:${unitProfile.unit}.name`,

@@ -28,19 +28,17 @@ const SnippetLayout: React.FC<{
 }> = ({ icon, contentXs, label, audioUrl, children }) => (
   <CardStyled>
     <Grid container alignItems="center" spacing={1}>
-      <Grid item xs={3} md={2} lg={1}>
-        {icon}
-      </Grid>
-      <Grid item xs={contentXs} md={9} lg={10}>
+      <Grid size={{ xs: 3, md: 2, lg: 1 }}>{icon}</Grid>
+      <Grid size={{ xs: contentXs, md: 9, lg: 10 }}>
         <Grid container spacing={1}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Chip label={label} />
           </Grid>
           {children}
         </Grid>
       </Grid>
       {audioUrl ? (
-        <Grid item xs={1}>
+        <Grid size={1}>
           <AudioPlayButton url={audioUrl} />
         </Grid>
       ) : null}
@@ -65,7 +63,7 @@ export const Talk: React.FC<{
       label={characterName}
       audioUrl={voiceUrl}
     >
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography>{text}</Typography>
       </Grid>
     </SnippetLayout>
@@ -90,7 +88,7 @@ export const SpecialEffect: React.FC<{
           label={t("story_reader:snippet.FullScreenText")}
           audioUrl={resource}
         >
-          <Grid item xs={12}>
+          <Grid size={12}>
             {/* Text-story SpecialEffectData.StringVal is string-typed; keep the legacy failure if malformed data violates that schema. */}
             <Typography>{text!.trimStart()}</Typography>
           </Grid>
@@ -99,7 +97,7 @@ export const SpecialEffect: React.FC<{
     case "Telop":
       return (
         <SnippetLayout contentXs={8} label={t("story_reader:snippet.Telop")}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             {/* Text-story SpecialEffectData.StringVal is string-typed; keep the legacy failure if malformed data violates that schema. */}
             <Typography>{text!.trimStart()}</Typography>
           </Grid>
@@ -112,7 +110,7 @@ export const SpecialEffect: React.FC<{
           label={t("story_reader:snippet.ChangeBackground")}
         >
           {isBGOpen ? (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <div onClick={() => window.open(resource, "_blank")}>
                 <Image
                   src={resource}
@@ -123,7 +121,7 @@ export const SpecialEffect: React.FC<{
               </div>
             </Grid>
           ) : (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Button variant="contained" onClick={() => setIsBGOpen(true)}>
                 {t("story_reader:snippet.ShowBackground")}
               </Button>
@@ -135,7 +133,7 @@ export const SpecialEffect: React.FC<{
       return (
         <SnippetLayout contentXs={8} label={t("story_reader:snippet.Movie")}>
           {isMovieOpen ? (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <MoviePlayer
                 path={resource}
                 style={{ maxWidth: "100%" }}
@@ -143,7 +141,7 @@ export const SpecialEffect: React.FC<{
               />
             </Grid>
           ) : (
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Button variant="contained" onClick={() => setIsMovieOpen(true)}>
                 {t("story_reader:snippet.ShowMovie")}
               </Button>
@@ -176,7 +174,7 @@ export const Sound: React.FC<{
       audioUrl={voiceUrl.endsWith("bgm00000.mp3") ? undefined : voiceUrl}
     >
       {voiceUrl.endsWith("bgm00000.mp3") ? (
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography>{t("story_reader:snippet.NoSound")}</Typography>
         </Grid>
       ) : null}
@@ -210,7 +208,7 @@ export const MysekaiTalk: React.FC<{
       label={characterName}
       audioUrl={voiceUrl}
     >
-      <Grid item xs={12}>
+      <Grid size={12}>
         <Typography>{text}</Typography>
       </Grid>
     </SnippetLayout>

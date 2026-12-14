@@ -71,9 +71,9 @@ const UserHome: React.FC<unknown> = observer(() => {
       <TypographyHeader>{t("common:user")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         <Grid container spacing={2}>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Grid container spacing={2}>
-              <Grid item xs={12} container justifyContent="center">
+              <Grid container justifyContent="center" size={12}>
                 <Avatar
                   src={avatarUrl || ""}
                   sx={(theme) => ({
@@ -90,7 +90,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                   {(nickname || "").substring(0, 2).toUpperCase()}
                 </Avatar>
               </Grid>
-              <Grid item xs={12} container justifyContent="center">
+              <Grid container justifyContent="center" size={12}>
                 <Box
                   component="input"
                   sx={{ display: "none" }}
@@ -133,7 +133,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                 />
                 <label htmlFor="upload-avatar-button">
                   <Grid container alignItems="center" spacing={1}>
-                    <Grid item>
+                    <Grid>
                       <Button
                         variant="outlined"
                         component="span"
@@ -152,7 +152,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                   </Grid>
                 </label>
               </Grid>
-              <Grid item xs={12} container justifyContent="center">
+              <Grid container justifyContent="center" size={12}>
                 <Button
                   onClick={() => {
                     logout();
@@ -167,9 +167,9 @@ const UserHome: React.FC<unknown> = observer(() => {
               </Grid>
             </Grid>
           </Grid>
-          <Grid item xs={12} md={8}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Grid container spacing={1}>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid container justifyContent="space-between">
                   <Typography fontWeight="bold">
                     {t("user:profile.username")}
@@ -177,10 +177,10 @@ const UserHome: React.FC<unknown> = observer(() => {
                   <Typography>{userinfo?.username}</Typography>
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Divider />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid
                   container
                   justifyContent="space-between"
@@ -261,10 +261,10 @@ const UserHome: React.FC<unknown> = observer(() => {
                   )}
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Divider />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid container justifyContent="space-between">
                   <Typography fontWeight="bold">
                     {t("user:profile.role")}
@@ -272,10 +272,10 @@ const UserHome: React.FC<unknown> = observer(() => {
                   <Typography>{userinfo?.role}</Typography>
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Divider />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid
                   container
                   justifyContent="space-between"
@@ -296,10 +296,10 @@ const UserHome: React.FC<unknown> = observer(() => {
                   )}
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Divider />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid container justifyContent="space-between">
                   <Typography fontWeight="bold">
                     {t("user:profile.email_confirmed")}
@@ -317,10 +317,10 @@ const UserHome: React.FC<unknown> = observer(() => {
                   </Typography>
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Divider />
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Grid
                   container
                   justifyContent="space-between"
@@ -363,7 +363,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                         <Fragment>
                           <Form>
                             <Grid container alignItems="center">
-                              <Grid item>
+                              <Grid>
                                 <FormControl>
                                   <InputLabel htmlFor="select-prefer-langs">
                                     {t("auth:signup.label.prefer_langs")}
@@ -382,7 +382,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                                   </Field>
                                 </FormControl>
                               </Grid>
-                              <Grid item>
+                              <Grid>
                                 <IconButton
                                   size="small"
                                   onClick={() => submitForm()}
@@ -419,7 +419,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                   )}
                 </Grid>
               </Grid>
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <Divider />
               </Grid>
             </Grid>

@@ -5,6 +5,7 @@ import { useRootStore } from "../../stores/root";
 import { IGameChara, IReleaseCondition } from "../../types.d";
 import { useCachedData } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 export const ContentTrans: React.FC<{
   contentKey: string;
@@ -35,7 +36,7 @@ export const ContentTrans: React.FC<{
       );
     case "both":
       return (
-        <Grid container direction="column">
+        <Grid className={LEGACY_GRID_NON_ITEM} container direction="column">
           <Typography {...originalProps} color="textPrimary">
             {original}
           </Typography>
@@ -79,7 +80,7 @@ export const ContentListTrans: React.FC<{
       );
     case "both":
       return (
-        <Grid container direction="column">
+        <Grid className={LEGACY_GRID_NON_ITEM} container direction="column">
           <Typography {...originalProps} color="textPrimary">
             {format(content.map((c) => c.original))}
           </Typography>
@@ -158,7 +159,7 @@ export const CharaNameTrans: React.FC<{
         );
       case "both":
         return (
-          <Grid container direction="column">
+          <Grid className={LEGACY_GRID_NON_ITEM} container direction="column">
             <Typography {...originalProps}>
               {chara.firstName} {chara.givenName}
             </Typography>

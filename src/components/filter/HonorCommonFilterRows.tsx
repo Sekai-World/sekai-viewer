@@ -53,7 +53,7 @@ const HonorCommonFilterRows: React.FC<HonorCommonFilterRowsProps> = ({
         contentMd={10}
       >
         <Grid container spacing={1}>
-          <Grid item>
+          <Grid>
             <Switch
               checked={isHonorGroupOnce}
               onChange={() => onHonorGroupOnceToggle()}

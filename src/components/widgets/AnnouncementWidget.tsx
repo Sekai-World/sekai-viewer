@@ -50,7 +50,7 @@ const AnnouncementWidget: React.FC<unknown> = () => {
             <Typography>{t("announcement:fetch_error")}</Typography>
           ) : announcements.length ? (
             announcements.map((data) => (
-              <Grid key={data.id} item xs={12}>
+              <Grid key={data.id} size={12}>
                 <LinkNoDecoration to={`/announcement/${data.id}`}>
                   <Card>
                     <CardContent>
@@ -58,7 +58,7 @@ const AnnouncementWidget: React.FC<unknown> = () => {
                         {data.isPin && <Pin fontSize="inherit" />} {data.title}
                       </Typography>
                       <Grid container spacing={1}>
-                        <Grid item>
+                        <Grid>
                           <Typography variant="subtitle2" color="textSecondary">
                             {t("announcement:category")}:{" "}
                             {t(`announcement:categoryName.${data.category}`)}

@@ -3,6 +3,7 @@ import { Grid, CircularProgress, Fab, Link } from "@mui/material";
 import React from "react";
 import { useState, useCallback, useEffect } from "react";
 import { Howl } from "howler";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 export const AudioPlayButton: React.FC<{ url: string }> = ({ url }) => {
   const [isPlay, setIsPlay] = useState(false);
@@ -48,8 +49,8 @@ export const AudioPlayButton: React.FC<{ url: string }> = ({ url }) => {
   }, [audioSource]);
 
   return (
-    <Grid container spacing={1}>
-      <Grid item>
+    <Grid className={LEGACY_GRID_NON_ITEM} container spacing={1}>
+      <Grid>
         <Fab onClick={PlayAudio} size="small">
           {isPlay ? (
             <Stop />
@@ -64,7 +65,7 @@ export const AudioPlayButton: React.FC<{ url: string }> = ({ url }) => {
           )}
         </Fab>
       </Grid>
-      <Grid item>
+      <Grid>
         <Fab size="small" component={Link} href={url} download>
           <CloudDownload />
         </Fab>

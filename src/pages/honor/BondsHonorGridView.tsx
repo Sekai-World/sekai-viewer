@@ -46,7 +46,7 @@ const BondsHonorGridView = ({ data }: Props) => {
         </CardContent>
         <CardContent>
           <Grid container direction="column" spacing={1}>
-            <Grid item>
+            <Grid>
               <ContentTrans
                 contentKey={`honor_name:${data.bond.name}`}
                 original={data.bond.name}

@@ -117,7 +117,7 @@ const FilterCardsModal: React.FC<
         <DialogTitle>{t("music_recommend:addCardDialog.title")}</DialogTitle>
         <DialogContent>
           <Grid container spacing={1} alignItems="center">
-            <Grid item>
+            <Grid>
               <FormControl style={{ minWidth: 200 }}>
                 <InputLabel id="add-card-dialog-select-chara-label">
                   {t("common:character")}
@@ -141,7 +141,7 @@ const FilterCardsModal: React.FC<
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item>
+            <Grid>
               <FormControl style={{ minWidth: 120 }}>
                 <InputLabel id="add-card-dialog-select-rarity-label">
                   {t("common:rarity")}
@@ -180,7 +180,7 @@ const FilterCardsModal: React.FC<
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item>
+            <Grid>
               <FormControl style={{ minWidth: 60 }}>
                 <InputLabel id="add-card-dialog-select-attr-label">
                   {t("common:attribute")}
@@ -208,7 +208,7 @@ const FilterCardsModal: React.FC<
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item>
+            <Grid>
               <FormControl style={{ minWidth: 200 }}>
                 <InputLabel id="add-card-dialog-select-skill-label">
                   {t("card:skillName")}
@@ -233,7 +233,7 @@ const FilterCardsModal: React.FC<
                 </Select>
               </FormControl>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="primary"
@@ -251,7 +251,7 @@ const FilterCardsModal: React.FC<
           </Grid>
           {!!filteredCards.length && !!sekaiCardTeam ? (
             <Grid container spacing={1}>
-              <Grid item>
+              <Grid>
                 <FormControlLabel
                   control={
                     <Switch
@@ -269,7 +269,10 @@ const FilterCardsModal: React.FC<
           )}
           <Grid container direction="row" spacing={1}>
             {filteredCards.map((card) => (
-              <Grid key={`filtered-card-${card.id}`} item xs={4} md={3} lg={2}>
+              <Grid
+                key={`filtered-card-${card.id}`}
+                size={{ xs: 4, md: 3, lg: 2 }}
+              >
                 <CardThumb
                   cardId={card.id}
                   onClick={() => onCardSelected(card, isSyncCardState)}

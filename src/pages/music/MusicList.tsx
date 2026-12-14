@@ -73,7 +73,7 @@ const AutocompleteFilterRow: React.FC<{
 }> = ({ label, value, onChange, options }) => (
   <FilterRow label={label}>
     <Grid container spacing={1}>
-      <Grid item>
+      <Grid>
         <FormControl size="small">
           <Autocomplete
             value={value}
@@ -413,7 +413,7 @@ const MusicList: React.FC<unknown> = observer(() => {
           justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
         >
-          <Grid item>
+          <Grid>
             <ViewTypeToggleGroup
               value={viewGridType}
               types={["grid", "agenda"]}
@@ -422,7 +422,7 @@ const MusicList: React.FC<unknown> = observer(() => {
               }}
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <FilterToggleButton
               showSortIcon
               badgeInvisible={isFilterEmpty}
@@ -446,7 +446,7 @@ const MusicList: React.FC<unknown> = observer(() => {
                     "light_music_club",
                     "other",
                   ].map((tag) => (
-                    <Grid key={tag} item>
+                    <Grid key={tag}>
                       {Object.hasOwn(UnitLogoMiniMap, tag) ? (
                         <FilterIconButton
                           title={musicTagToName[tag as "all"]}
@@ -484,7 +484,7 @@ const MusicList: React.FC<unknown> = observer(() => {
               >
                 <Grid container spacing={1} alignItems="center">
                   {Array.from({ length: 26 }).map((_, idx) => (
-                    <Grid key={"chara-filter-" + idx} item>
+                    <Grid key={"chara-filter-" + idx}>
                       {charaIcons[`CharaIcon${idx + 1}` as "CharaIcon1"] ? (
                         <FilterIconButton
                           title={getCharaName(idx + 1)}
@@ -521,7 +521,7 @@ const MusicList: React.FC<unknown> = observer(() => {
                   ))}
                   {outCharas &&
                     outCharas.map((outChara, idx) => (
-                      <Grid key={"outside-chara-filter-" + idx} item>
+                      <Grid key={"outside-chara-filter-" + idx}>
                         <Chip
                           clickable
                           color={

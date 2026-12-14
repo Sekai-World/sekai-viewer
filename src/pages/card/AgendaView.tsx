@@ -30,22 +30,20 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
             justifyContent="space-between"
           >
             <Grid
-              item
-              xs={5}
-              md={4}
               container
               direction="row"
               spacing={1}
               justifyContent="center"
+              size={{ xs: 5, md: 4 }}
             >
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <SvgSkeleton variant="rectangular" />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <SvgSkeleton variant="rectangular" />
               </Grid>
             </Grid>
-            <Grid item xs={6} md={7}>
+            <Grid size={{ xs: 6, md: 7 }}>
               <Typography variant="body1">
                 <Skeleton variant="text" width="70%"></Skeleton>
               </Typography>
@@ -72,28 +70,26 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
           justifyContent="space-between"
         >
           <Grid
-            item
-            xs={5}
-            md={5}
             container
             direction="row"
             spacing={1}
             justifyContent="center"
+            size={{ xs: 5, md: 5 }}
           >
             {!isTrainedOnlyCard && (
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <CardThumb cardId={data.id} />
               </Grid>
             )}
             {isTrainableCard && (
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <CardThumb cardId={data.id} trained />
               </Grid>
             )}
           </Grid>
-          <Grid item xs={6} md={7}>
+          <Grid size={{ xs: 6, md: 7 }}>
             <Grid container direction="column" spacing={1}>
-              <Grid item>
+              <Grid>
                 <ContentTrans
                   contentKey={`card_prefix:${data.id}`}
                   original={data.prefix}
@@ -101,7 +97,7 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
                   translatedProps={{ variant: "body1" }}
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <Typography variant="body2" color="textSecondary">
                   {getCharaName(data.characterId)}
                 </Typography>

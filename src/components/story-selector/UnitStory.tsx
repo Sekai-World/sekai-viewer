@@ -55,7 +55,7 @@ const UnitStory: React.FC<{
         <Grid container spacing={1}>
           {!!unitProfiles &&
             unitProfiles.map((unit) => (
-              <Grid item xs={12} sm={6} md={3} key={unit.unit}>
+              <Grid key={unit.unit} size={{ xs: 12, sm: 6, md: 3 }}>
                 <LinkNoDecorationAlsoNoHover to={`${path}/${unit.unit}`}>
                   <CardSelect>
                     <CardContent>
@@ -89,7 +89,7 @@ const UnitStory: React.FC<{
               return (
                 <Grid container spacing={1}>
                   {stories.chapters.map((chapter) => (
-                    <Grid item xs={12} sm={6} md={3} key={chapter.id}>
+                    <Grid key={chapter.id} size={{ xs: 12, sm: 6, md: 3 }}>
                       <LinkNoDecorationAlsoNoHover
                         to={`${match?.url}/${chapter.chapterNo}`}
                       >
@@ -131,7 +131,7 @@ const UnitStory: React.FC<{
                 return (
                   <Grid container spacing={1}>
                     {chapter.episodes.map((episode) => (
-                      <Grid item xs={12} sm={6} md={3} key={episode.id}>
+                      <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
                         <LinkNoDecorationAlsoNoHover
                           to={`${match?.url}/${episode.episodeNo}`}
                         >

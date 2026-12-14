@@ -19,6 +19,7 @@ import {
 import { assetUrl } from "../../utils/urls";
 import SvgSkeleton from "../styled/SvgSkeleton";
 import Svg from "../styled/Svg";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 type CardThumbProps = {
   cardId: number;
@@ -196,6 +197,7 @@ export const CardThumb = React.memo((props: CardThumbProps) => {
 export const CardThumbs: React.FC<{ cardIds: number[] }> = ({ cardIds }) => {
   return (
     <Grid
+      className={LEGACY_GRID_NON_ITEM}
       container
       direction="row"
       spacing={2}
@@ -203,7 +205,7 @@ export const CardThumbs: React.FC<{ cardIds: number[] }> = ({ cardIds }) => {
       alignItems="center"
     >
       {cardIds.map((cardId, id) => (
-        <Grid key={id} item xs={4} sm={2}>
+        <Grid key={id} size={{ xs: 4, sm: 2 }}>
           <CardThumb cardId={cardId} />
         </Grid>
       ))}

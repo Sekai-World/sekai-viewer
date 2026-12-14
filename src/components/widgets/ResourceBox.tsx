@@ -15,6 +15,7 @@ import { useRootStore } from "../../stores/root";
 import { assetUrl } from "../../utils/urls";
 import BondsDegreeImage from "./BondsDegreeImage";
 import BondsDegreeWord from "./BondsDegreeWord";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 const ResourceBox: React.FC<{
   resourceBoxId: number;
@@ -97,13 +98,14 @@ const ResourceBox: React.FC<{
   return !!resourceDetails?.length ? (
     <Fragment>
       <Grid
+        className={LEGACY_GRID_NON_ITEM}
         container
         spacing={1}
         justifyContent={justifyContent}
         alignItems="center"
       >
         {resourceDetails.map((detail) => (
-          <Grid item key={`${detail.resourceType}-${detail.resourceId}`}>
+          <Grid key={`${detail.resourceType}-${detail.resourceId}`}>
             {detail.resourceType === "material" && detail.resourceId ? (
               <MaterialIcon
                 materialId={detail.resourceId}

@@ -13,7 +13,7 @@ const SekaiUserDeck = observer((props: Props) => {
   return (
     <Grid container spacing={2} justifyContent="center">
       {Array.from({ length: 5 }).map((_, idx) => (
-        <Grid item xs={4} md={2} key={`user-deck-${idx}`}>
+        <Grid key={`user-deck-${idx}`} size={{ xs: 4, md: 2 }}>
           <CardThumbMedium
             cardId={props.userDecks[0][`member${idx + 1}` as "member1"]}
             trained={

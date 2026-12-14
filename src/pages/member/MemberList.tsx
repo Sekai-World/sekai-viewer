@@ -31,7 +31,7 @@ const MemberImage: React.FC<{ id: number }> = ({ id }) => {
   }, [id, region]);
 
   return (
-    <Grid item xs={3} md={2} key={`chara-${id}`}>
+    <Grid key={`chara-${id}`} size={{ xs: 3, md: 2 }}>
       <Link to={path + "/" + id} style={{ textDecoration: "none" }}>
         <MemberSelectImg src={url} alt={String(id)}></MemberSelectImg>
       </Link>
@@ -88,7 +88,6 @@ const MemberList: React.FC<unknown> = observer(() => {
           {Object.keys(charaUnitMap).map((unit) => (
             <Fragment key={`unit-${unit}`}>
               <Grid
-                item
                 container
                 justifyContent="center"
                 style={{ margin: "0.3em 0" }}
@@ -101,7 +100,6 @@ const MemberList: React.FC<unknown> = observer(() => {
                 </Link>
               </Grid>
               <Grid
-                item
                 container
                 justifyContent="center"
                 spacing={2}
