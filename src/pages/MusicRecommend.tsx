@@ -39,7 +39,7 @@ import {
   GridRenderCellParams,
   GridSortModel,
 } from "@mui/x-data-grid";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { OpenInNew, Search } from "@mui/icons-material";
 import { useScoreCalc } from "../utils/scoreCalc";
 import TeamBuilder from "../components/blocks/TeamBuilder";

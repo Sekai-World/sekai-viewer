@@ -1,5 +1,6 @@
 import React, { useEffect, useCallback, useState } from "react";
-import { Route, Switch, useRouteMatch } from "react-router-dom";
+import { Route, Routes, useMatch, useResolvedPath } from "react-router";
+import WithRouteMatch from "./WithRouteMatch";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
 
@@ -180,7 +181,7 @@ const AreaTalk: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { path } = useRouteMatch();
+  const { pathname: path } = useResolvedPath(".");
   const [areas] = useCachedData<IArea>("areas");
   const [actionSets] = useCachedData<IActionSet>("actionSets");
   const [chara2Ds] = useCachedData<ICharacter2D>("character2ds");
@@ -189,15 +190,15 @@ const AreaTalk: React.FC<{
     []
   );
 
-  const leafMatch = useRouteMatch({
+  const leafMatch = useMatch({
     path: `${path}/:areaId/:actionSetId`,
-    strict: true,
+    end: false,
   });
   useEffect(() => {
     if (leafMatch) {
       onSetStory({
         storyType: "areaTalk",
-        storyId: leafMatch.url,
+        storyId: leafMatch.pathname,
         region,
       });
     } else {
@@ -206,139 +207,149 @@ const AreaTalk: React.FC<{
   }, [leafMatch, onSetStory, region]);
 
   return (
-    <Switch>
-      <Route path={`${path}`} exact>
-        <Grid
-          container
-          direction="row"
-          spacing={1}
-          sx={{
-            alignItems: "stretch",
-          }}
-        >
-          {!!areas &&
-            areas
-              .filter((area) => area.label)
-              .map((area) => (
-                <AreaCard
-                  key={area.id}
-                  img={`worldmap/contents/collaboration/${
-                    area.assetbundleName
-                  }/img_worldmap_areas${String(area.id).padStart(2, "0")}.webp`}
-                  to={`${path}/${area.id}`}
-                  areaId={area.id}
-                  areaName={area.name}
-                  areaSubName={area.subName}
-                />
-              ))}
-          {!!areas &&
-            areas
-              .filter((area) => area.areaType === "spirit_world" && !area.label)
-              .map((area) => (
-                <AreaCard
-                  key={area.id}
-                  img={`worldmap/contents/normal/img_worldmap_areas${String(
-                    area.id
-                  ).padStart(2, "0")}.webp`}
-                  to={`${path}/${area.id}`}
-                  areaId={area.id}
-                  areaName={area.name}
-                  areaSubName={area.subName}
-                />
-              ))}
-          {!!areas &&
-            areas
-              .filter((area) => area.areaType === "reality_world")
-              .map((area, idx) => (
-                <AreaCard
-                  key={area.id}
-                  img={`worldmap/contents/normal/worldmap_area${String(
-                    realityAreaWorldmap[String(idx + 1)]
-                  ).padStart(2, "0")}.webp`}
-                  to={`${path}/${area.id}`}
-                  areaId={area.id}
-                  areaName={area.name}
-                  areaSubName={area.subName}
-                />
-              ))}
-        </Grid>
-      </Route>
-      <Route path={`${path}/:areaId`} exact>
-        {({ match }) => {
-          const areaId = match?.params.areaId;
-          if (areaId && areas) {
-            const area = areas.find((area) => area.id === Number(areaId));
-            if (area && actionSets && chara2Ds) {
-              return (
-                <Stack>
-                  <CharacterFilter onFilter={setCharacterNotSelected} />
-                  <Grid container spacing={1}>
-                    {actionSets
-                      .filter(
-                        (as) =>
-                          as.areaId === Number(areaId) &&
-                          !(as.characterIds ?? []).reduce((prev, cid) => {
-                            const character2d = chara2Ds.find(
-                              (c2d) => c2d.id === cid
-                            );
-                            if (!character2d) {
-                              return false;
-                            }
-                            return (
-                              prev &&
-                              characterNotSelected.includes(
-                                character2d.characterId
-                              )
-                            );
-                          }, true)
-                      )
-                      .map((actionSet) => (
-                        <Grid
-                          key={actionSet.id}
-                          size={{ xs: 6, sm: 4, md: 3, lg: 2 }}
-                        >
-                          <LinkNoDecorationAlsoNoHover
-                            to={`${match?.url}/${actionSet.id}`}
-                          >
-                            <CardSelect>
-                              <CardContent>
-                                <Grid container spacing={1}>
-                                  {(actionSet.characterIds ?? []).map(
-                                    (charaId) => {
-                                      const character2d = chara2Ds.find(
-                                        (c2d) => c2d.id === charaId
-                                      );
-                                      if (!character2d) {
-                                        return null;
-                                      }
-                                      return (
-                                        <Grid key={charaId}>
-                                          <Avatar
-                                            src={
-                                              charaIcons[
-                                                `CharaIcon${character2d.characterId}` as "CharaIcon1"
-                                              ]
-                                            }
-                                          />
-                                        </Grid>
-                                      );
-                                    }
-                                  )}
-                                </Grid>
-                              </CardContent>
-                            </CardSelect>
-                          </LinkNoDecorationAlsoNoHover>
-                        </Grid>
-                      ))}
-                  </Grid>
-                </Stack>
-              );
-            }
-          }
-          return null;
-        }}
-      </Route>
-    </Switch>
+    <Routes>
+      <Route
+        index
+        element={
+          <Grid
+            container
+            direction="row"
+            spacing={1}
+            sx={{
+              alignItems: "stretch",
+            }}
+          >
+            {!!areas &&
+              areas
+                .filter((area) => area.label)
+                .map((area) => (
+                  <AreaCard
+                    key={area.id}
+                    img={`worldmap/contents/collaboration/${
+                      area.assetbundleName
+                    }/img_worldmap_areas${String(area.id).padStart(2, "0")}.webp`}
+                    to={`${path}/${area.id}`}
+                    areaId={area.id}
+                    areaName={area.name}
+                    areaSubName={area.subName}
+                  />
+                ))}
+            {!!areas &&
+              areas
+                .filter(
+                  (area) => area.areaType === "spirit_world" && !area.label
+                )
+                .map((area) => (
+                  <AreaCard
+                    key={area.id}
+                    img={`worldmap/contents/normal/img_worldmap_areas${String(
+                      area.id
+                    ).padStart(2, "0")}.webp`}
+                    to={`${path}/${area.id}`}
+                    areaId={area.id}
+                    areaName={area.name}
+                    areaSubName={area.subName}
+                  />
+                ))}
+            {!!areas &&
+              areas
+                .filter((area) => area.areaType === "reality_world")
+                .map((area, idx) => (
+                  <AreaCard
+                    key={area.id}
+                    img={`worldmap/contents/normal/worldmap_area${String(
+                      realityAreaWorldmap[String(idx + 1)]
+                    ).padStart(2, "0")}.webp`}
+                    to={`${path}/${area.id}`}
+                    areaId={area.id}
+                    areaName={area.name}
+                    areaSubName={area.subName}
+                  />
+                ))}
+          </Grid>
+        }
+      />
+      <Route
+        path=":areaId"
+        element={
+          <WithRouteMatch>
+            {(match) => {
+              const areaId = match?.params.areaId;
+              if (areaId && areas) {
+                const area = areas.find((area) => area.id === Number(areaId));
+                if (area && actionSets && chara2Ds) {
+                  return (
+                    <Stack>
+                      <CharacterFilter onFilter={setCharacterNotSelected} />
+                      <Grid container spacing={1}>
+                        {actionSets
+                          .filter(
+                            (as) =>
+                              as.areaId === Number(areaId) &&
+                              !(as.characterIds ?? []).reduce((prev, cid) => {
+                                const character2d = chara2Ds.find(
+                                  (c2d) => c2d.id === cid
+                                );
+                                if (!character2d) {
+                                  return false;
+                                }
+                                return (
+                                  prev &&
+                                  characterNotSelected.includes(
+                                    character2d.characterId
+                                  )
+                                );
+                              }, true)
+                          )
+                          .map((actionSet) => (
+                            <Grid
+                              key={actionSet.id}
+                              size={{ xs: 6, sm: 4, md: 3, lg: 2 }}
+                            >
+                              <LinkNoDecorationAlsoNoHover
+                                to={`${match?.url}/${actionSet.id}`}
+                              >
+                                <CardSelect>
+                                  <CardContent>
+                                    <Grid container spacing={1}>
+                                      {(actionSet.characterIds ?? []).map(
+                                        (charaId) => {
+                                          const character2d = chara2Ds.find(
+                                            (c2d) => c2d.id === charaId
+                                          );
+                                          if (!character2d) {
+                                            return null;
+                                          }
+                                          return (
+                                            <Grid key={charaId}>
+                                              <Avatar
+                                                src={
+                                                  charaIcons[
+                                                    `CharaIcon${character2d.characterId}` as "CharaIcon1"
+                                                  ]
+                                                }
+                                              />
+                                            </Grid>
+                                          );
+                                        }
+                                      )}
+                                    </Grid>
+                                  </CardContent>
+                                </CardSelect>
+                              </LinkNoDecorationAlsoNoHover>
+                            </Grid>
+                          ))}
+                      </Grid>
+                    </Stack>
+                  );
+                }
+              }
+              return null;
+            }}
+          </WithRouteMatch>
+        }
+      />
+    </Routes>
   );
 };
 export default AreaTalk;

@@ -1,7 +1,7 @@
 import { Card, CardContent, Typography, CardMedia, Grid } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React from "react";
-import { useRouteMatch } from "react-router-dom";
+import { useResolvedPath } from "react-router";
 import { ICardInfo } from "../../types.d";
 import { useAssetI18n, useCharaName } from "../../utils/i18n";
 import { CardSmallImage } from "../../components/widgets/CardImage";
@@ -11,7 +11,7 @@ import SpoilerCard from "../../components/helpers/SpoilerCard";
 import ColumnGrid from "../../components/styled/ColumnGrid";
 
 const GridView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
-  const { path } = useRouteMatch();
+  const { pathname: path } = useResolvedPath(".");
   const { getTranslated } = useAssetI18n();
   const getCharaName = useCharaName();
 

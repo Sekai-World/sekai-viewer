@@ -8,7 +8,7 @@ import { useAlertSnackbar, useQuery } from "../../utils";
 import { useStrapi } from "../../utils/apiClient";
 import PasswordStrengthBar from "react-password-strength-bar";
 import { VpnKey } from "@mui/icons-material";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import SubmitButtonRow from "./SubmitButtonRow";
@@ -17,7 +17,7 @@ const ResetPassword: React.FC<unknown> = () => {
   const { t } = useTranslation();
   const { postResetPassword } = useStrapi();
   const query = useQuery();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { showError } = useAlertSnackbar();
 
   // const [isSucceed, setIsSucceed] = useState(false);
@@ -73,7 +73,7 @@ const ResetPassword: React.FC<unknown> = () => {
                 values.confirmPassword
               );
               // setIsSucceed(true);
-              history.replace("/user/login");
+              navigate("/user/login", { replace: true });
             } catch (error) {
               showError(t("auth:reset_password_wrong_email"));
             }

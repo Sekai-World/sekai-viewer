@@ -6,7 +6,7 @@ import React, {
   useMemo,
   useLayoutEffect,
 } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import {
   Typography,
   Grid,
@@ -70,7 +70,7 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
     document.title = t("title:mysekaiFixtureDetail");
   }, [t]);
 
-  const { id } = useParams<{ id: string }>();
+  const { id } = useParams() as { id: string };
   const getCharaName = useCharaName();
 
   const [fixtures] = useCachedData<IMysekaiFixtureInfo>("mysekaiFixtures");

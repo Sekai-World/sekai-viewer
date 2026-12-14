@@ -7,7 +7,7 @@ import React, {
   useState,
 } from "react";
 import SpoilerTag from "../widgets/SpoilerTag";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useIsTouchDevice } from "../../utils";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";

@@ -29,7 +29,7 @@ import {
 } from "@mui/icons-material";
 import { Skeleton } from "@mui/material";
 import React, { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { listItemIconCompat } from "../utils/listItemIconCompat";
 
 const drawerWidth = 240;

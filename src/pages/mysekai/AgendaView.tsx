@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Typography, Grid, Chip, Box } from "@mui/material";
 import { Skeleton } from "@mui/material";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import {
   IMysekaiFixtureInfo,
   IMysekaiFixtureGenre,

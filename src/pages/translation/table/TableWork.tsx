@@ -16,7 +16,7 @@ import React, {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useRootStore } from "../../../stores/root";
 import { LanguageModel, TranslationModel } from "../../../strapi-model";
 import { useStrapi } from "../../../utils/apiClient";

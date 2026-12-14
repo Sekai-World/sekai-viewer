@@ -9,7 +9,7 @@ import { Field, Formik } from "formik";
 import { Select } from "../../components/helpers/FormikFields";
 import React, { Fragment, useLayoutEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useStrapi } from "../../utils/apiClient";
 import TableAnnouncements from "./table/TableAnnouncements";
 import TableMe from "./table/TableWork";

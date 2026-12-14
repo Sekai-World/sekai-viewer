@@ -2,7 +2,7 @@ import { Card, CardContent, Typography, CardMedia, Grid } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useRouteMatch } from "react-router-dom";
+import { useResolvedPath } from "react-router";
 import { IMusicInfo } from "../../types.d";
 import { getRemoteAssetURL } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
@@ -14,7 +14,7 @@ import SpoilerCard from "../../components/helpers/SpoilerCard";
 import ColumnGrid from "../../components/styled/ColumnGrid";
 
 const GridView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
-  const { path } = useRouteMatch();
+  const { pathname: path } = useResolvedPath(".");
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
   const { region } = useRootStore();

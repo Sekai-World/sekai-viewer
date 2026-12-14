@@ -1,10 +1,10 @@
 import { Fragment, useMemo } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import Announcement from "./editor/Announcement";
 import React from "react";
 
 const TranslationEditor = () => {
-  const { slug } = useParams<{ slug: string }>();
+  const { slug } = useParams() as { slug: string };
 
   const [modelName] = useMemo(() => slug.split(":"), [slug]);
 

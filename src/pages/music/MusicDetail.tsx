@@ -23,7 +23,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import Viewer from "react-viewer";
 import {
   IMusicAchievement,
@@ -101,7 +101,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
   const [musicAssetVariants] =
     useCachedData<IMusicAssetVariant>("musicAssetVariants");
 
-  const { musicId } = useParams<{ musicId: string }>();
+  const { musicId } = useParams() as { musicId: string };
 
   const [visible, setVisible] = useState<boolean>(false);
   const [activeIdx, setActiveIdx] = useState<number>(0);

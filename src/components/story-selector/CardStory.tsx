@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { Route, Switch, useRouteMatch } from "react-router-dom";
+import { Route, Routes, useMatch, useResolvedPath } from "react-router";
+import WithRouteMatch from "./WithRouteMatch";
 
 import { useCachedData } from "../../utils";
 import { useRootStore } from "../../stores/root";
@@ -31,7 +32,7 @@ const CardStory: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { path } = useRouteMatch();
+  const { pathname: path } = useResolvedPath(".");
   const [characterProfiles] = useCachedData<ICharaProfile>("characterProfiles");
   const [cards] = useCachedData<ICardInfo>("cards");
   const [cardEpisodes] = useCachedData<ICardEpisode>("cardEpisodes");
@@ -40,15 +41,15 @@ const CardStory: React.FC<{
     settings: { isShowSpoiler },
   } = useRootStore();
 
-  const leafMatch = useRouteMatch({
+  const leafMatch = useMatch({
     path: `${path}/:charaId/:cardId/:episodeId`,
-    strict: true,
+    end: false,
   });
   useEffect(() => {
     if (leafMatch) {
       onSetStory({
         storyType: "cardStory",
-        storyId: leafMatch.url,
+        storyId: leafMatch.pathname,
         region,
       });
     } else {
@@ -57,100 +58,113 @@ const CardStory: React.FC<{
   }, [leafMatch, onSetStory, region]);
 
   return (
-    <Switch>
-      <Route path={`${path}`} exact>
-        <CharaSelectGrid path={path} characterProfiles={characterProfiles} />
-      </Route>
-      <Route path={`${path}/:charaId`} exact>
-        {({ match }) => {
-          const charaId = match?.params.charaId;
-          if (charaId && cards) {
-            const filteredCards = cards.filter(
-              (card) =>
-                card.characterId === Number(charaId) &&
-                (isShowSpoiler ||
-                  (card.releaseAt ?? card.archivePublishedAt!) <=
-                    new Date().getTime())
-            );
-            if (filteredCards.length) {
-              return (
-                <Grid container spacing={1}>
-                  {filteredCards.map((card) => (
-                    <Grid key={card.id} size={{ xs: 12, sm: 6, md: 3 }}>
-                      <LinkNoDecorationAlsoNoHover
-                        to={`${match?.url}/${card.id}`}
-                      >
-                        <CardSelect>
-                          <CardContent>
-                            <ImageWrapper
-                              src={`character/member_small/${card.assetbundleName}/card_normal.webp`}
-                              bgColor=""
-                              duration={0}
-                            />
-                          </CardContent>
-                          <CardContent>
-                            <ContentTrans
-                              contentKey={`card_prefix:${card.id}`}
-                              original={card.prefix}
-                              originalProps={{
-                                style: { overflow: "hidden" },
-                              }}
-                              translatedProps={{
-                                style: { overflow: "hidden" },
-                              }}
-                            />
-                          </CardContent>
-                        </CardSelect>
-                      </LinkNoDecorationAlsoNoHover>
+    <Routes>
+      <Route
+        index
+        element={
+          <CharaSelectGrid path={path} characterProfiles={characterProfiles} />
+        }
+      />
+      <Route
+        path=":charaId"
+        element={
+          <WithRouteMatch>
+            {(match) => {
+              const charaId = match?.params.charaId;
+              if (charaId && cards) {
+                const filteredCards = cards.filter(
+                  (card) =>
+                    card.characterId === Number(charaId) &&
+                    (isShowSpoiler ||
+                      (card.releaseAt ?? card.archivePublishedAt!) <=
+                        new Date().getTime())
+                );
+                if (filteredCards.length) {
+                  return (
+                    <Grid container spacing={1}>
+                      {filteredCards.map((card) => (
+                        <Grid key={card.id} size={{ xs: 12, sm: 6, md: 3 }}>
+                          <LinkNoDecorationAlsoNoHover
+                            to={`${match?.url}/${card.id}`}
+                          >
+                            <CardSelect>
+                              <CardContent>
+                                <ImageWrapper
+                                  src={`character/member_small/${card.assetbundleName}/card_normal.webp`}
+                                  bgColor=""
+                                  duration={0}
+                                />
+                              </CardContent>
+                              <CardContent>
+                                <ContentTrans
+                                  contentKey={`card_prefix:${card.id}`}
+                                  original={card.prefix}
+                                  originalProps={{
+                                    style: { overflow: "hidden" },
+                                  }}
+                                  translatedProps={{
+                                    style: { overflow: "hidden" },
+                                  }}
+                                />
+                              </CardContent>
+                            </CardSelect>
+                          </LinkNoDecorationAlsoNoHover>
+                        </Grid>
+                      ))}
                     </Grid>
-                  ))}
-                </Grid>
-              );
-            }
-          }
-          return null;
-        }}
-      </Route>
-      <Route path={`${path}/:charaId/:cardId`} exact>
-        {({ match }) => {
-          const cardId = match?.params.cardId;
-          if (cardId && cardEpisodes) {
-            const episodes = cardEpisodes.filter(
-              (ce) => ce.cardId === Number(cardId)
-            );
-            if (episodes.length) {
-              return (
-                <Grid container spacing={1}>
-                  {episodes.map((episode) => (
-                    <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
-                      <LinkNoDecorationAlsoNoHover
-                        to={`${match?.url}/${episode.id}`}
-                      >
-                        <CardSelect>
-                          <CardContent>
-                            <ContentTrans
-                              contentKey={`card_episode_title:${episode.title}`}
-                              original={episode.title}
-                              originalProps={{
-                                style: { overflow: "hidden" },
-                              }}
-                              translatedProps={{
-                                style: { overflow: "hidden" },
-                              }}
-                            />
-                          </CardContent>
-                        </CardSelect>
-                      </LinkNoDecorationAlsoNoHover>
+                  );
+                }
+              }
+              return null;
+            }}
+          </WithRouteMatch>
+        }
+      />
+      <Route
+        path=":charaId/:cardId"
+        element={
+          <WithRouteMatch>
+            {(match) => {
+              const cardId = match?.params.cardId;
+              if (cardId && cardEpisodes) {
+                const episodes = cardEpisodes.filter(
+                  (ce) => ce.cardId === Number(cardId)
+                );
+                if (episodes.length) {
+                  return (
+                    <Grid container spacing={1}>
+                      {episodes.map((episode) => (
+                        <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
+                          <LinkNoDecorationAlsoNoHover
+                            to={`${match?.url}/${episode.id}`}
+                          >
+                            <CardSelect>
+                              <CardContent>
+                                <ContentTrans
+                                  contentKey={`card_episode_title:${episode.title}`}
+                                  original={episode.title}
+                                  originalProps={{
+                                    style: { overflow: "hidden" },
+                                  }}
+                                  translatedProps={{
+                                    style: { overflow: "hidden" },
+                                  }}
+                                />
+                              </CardContent>
+                            </CardSelect>
+                          </LinkNoDecorationAlsoNoHover>
+                        </Grid>
+                      ))}
                     </Grid>
-                  ))}
-                </Grid>
-              );
-            }
-          }
-          return null;
-        }}
-      </Route>
-    </Switch>
+                  );
+                }
+              }
+              return null;
+            }}
+          </WithRouteMatch>
+        }
+      />
+    </Routes>
   );
 };
 export default CardStory;

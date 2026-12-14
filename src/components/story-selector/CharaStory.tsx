@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Route, Switch, useRouteMatch } from "react-router-dom";
+import { Route, Routes, useMatch, useResolvedPath } from "react-router";
 
 import { useCachedData } from "../../utils";
 import { useRootStore } from "../../stores/root";
@@ -14,19 +14,19 @@ const CharaStory: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { path } = useRouteMatch();
+  const { pathname: path } = useResolvedPath(".");
   const [characterProfiles] = useCachedData<ICharaProfile>("characterProfiles");
   const { region } = useRootStore();
 
-  const leafMatch = useRouteMatch({
+  const leafMatch = useMatch({
     path: `${path}/:charaId`,
-    strict: true,
+    end: false,
   });
   useEffect(() => {
     if (leafMatch) {
       onSetStory({
         storyType: "charaStory",
-        storyId: leafMatch.url,
+        storyId: leafMatch.pathname,
         region,
       });
     } else {
@@ -35,11 +35,14 @@ const CharaStory: React.FC<{
   }, [leafMatch, onSetStory, region]);
 
   return (
-    <Switch>
-      <Route path={`${path}`} exact>
-        <CharaSelectGrid path={path} characterProfiles={characterProfiles} />
-      </Route>
-    </Switch>
+    <Routes>
+      <Route
+        index
+        element={
+          <CharaSelectGrid path={path} characterProfiles={characterProfiles} />
+        }
+      />
+    </Routes>
   );
 };
 export default CharaStory;

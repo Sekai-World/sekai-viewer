@@ -14,7 +14,7 @@ import { TextField } from "../../components/helpers/FormikFields";
 import Discord from "~icons/mdi/discord";
 import React, { Fragment, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { LoginValues } from "../../strapi-model";
 import {
   apiUserInfoToStoreUserInfo,
@@ -37,7 +37,7 @@ const Login: React.FC<unknown> = observer(() => {
   const theme = useTheme();
   const { t } = useTranslation();
   const query = useQuery();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { postLoginLocal, getRedirectConnectLoginUrl, getUserMetadataMe } =
     useStrapi();
   const { showError } = useAlertSnackbar();
@@ -86,7 +86,7 @@ const Login: React.FC<unknown> = observer(() => {
               setMetadata((await getUserMetadataMe(data.jwt)) as IUserMetadata);
               // updateSekaiProfile(await getSekaiProfileMe(data.jwt));
               // updateSekaiCardTeam(await getSekaiCardTeamMe(data.jwt));
-              history.replace("/user");
+              navigate("/user", { replace: true });
               // window.location.reload();
               localStorage.setItem(
                 "lastUserCheck",

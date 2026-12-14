@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import Axios from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
@@ -90,16 +90,25 @@ function TalkHarness() {
 
   return (
     <MemoryRouter initialEntries={["/storyreader"]}>
-      <Route path="/storyreader">
-        <button
-          type="button"
-          onClick={() => setRevision((current) => current + 1)}
-          data-testid="parent-rerender"
-        >
-          rerender {revision}
-        </button>
-        <MysekaiTalk onSetStory={() => setStableValue((current) => current)} />
-      </Route>
+      <Routes>
+        <Route
+          path="/storyreader/*"
+          element={
+            <>
+              <button
+                type="button"
+                onClick={() => setRevision((current) => current + 1)}
+                data-testid="parent-rerender"
+              >
+                rerender {revision}
+              </button>
+              <MysekaiTalk
+                onSetStory={() => setStableValue((current) => current)}
+              />
+            </>
+          }
+        />
+      </Routes>
     </MemoryRouter>
   );
 }

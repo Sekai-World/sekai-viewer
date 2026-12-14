@@ -7,7 +7,7 @@ import React, {
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import { createMarkdownParser } from "../../utils/markdown";
 import MdEditor from "react-markdown-editor-lite";
 import "react-markdown-editor-lite/lib/index.css";
@@ -23,7 +23,7 @@ import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 
 const AnnouncementDetail: React.FC<unknown> = observer(() => {
-  const { id } = useParams<{ id: string }>();
+  const { id } = useParams() as { id: string };
   const query = useQuery();
   const {
     user: { metadata },

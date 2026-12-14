@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { Route, Switch, useRouteMatch } from "react-router-dom";
+import { Route, Routes, useMatch, useResolvedPath } from "react-router";
+import WithRouteMatch from "./WithRouteMatch";
 
 import { useCachedData } from "../../utils";
 import { useRootStore } from "../../stores/root";
@@ -28,20 +29,20 @@ const UnitStory: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { path } = useRouteMatch();
+  const { pathname: path } = useResolvedPath(".");
   const [unitProfiles] = useCachedData<IUnitProfile>("unitProfiles");
   const [unitStories] = useCachedData<IUnitStory>("unitStories");
   const { region } = useRootStore();
 
-  const leafMatch = useRouteMatch({
+  const leafMatch = useMatch({
     path: `${path}/:unit/:chapterNo/:episodeNo`,
-    strict: true,
+    end: false,
   });
   useEffect(() => {
     if (leafMatch) {
       onSetStory({
         storyType: "unitStory",
-        storyId: leafMatch.url,
+        storyId: leafMatch.pathname,
         region,
       });
     } else {
@@ -50,124 +51,140 @@ const UnitStory: React.FC<{
   }, [leafMatch, onSetStory, region]);
 
   return (
-    <Switch>
-      <Route path={`${path}`} exact>
-        <Grid container spacing={1}>
-          {!!unitProfiles &&
-            unitProfiles.map((unit) => (
-              <Grid key={unit.unit} size={{ xs: 12, sm: 6, md: 3 }}>
-                <LinkNoDecorationAlsoNoHover to={`${path}/${unit.unit}`}>
-                  <CardSelect>
-                    <CardContent>
-                      <ImageWrapper
-                        src={UnitLogoMap[region][unit.unit]}
-                        bgColor=""
-                        directSrc
-                        duration={0}
-                      />
-                    </CardContent>
-                    <CardContent>
-                      <ContentTrans
-                        contentKey={`unit_profile:${unit.unit}.name`}
-                        original={unit.unitName}
-                        originalProps={{ style: { overflow: "hidden" } }}
-                        translatedProps={{ style: { overflow: "hidden" } }}
-                      />
-                    </CardContent>
-                  </CardSelect>
-                </LinkNoDecorationAlsoNoHover>
-              </Grid>
-            ))}
-        </Grid>
-      </Route>
-      <Route path={`${path}/:unit`} exact>
-        {({ match }) => {
-          const unit = match?.params.unit;
-          if (unit && unitStories) {
-            const stories = unitStories.find((us) => us.unit === unit);
-            if (stories) {
-              return (
-                <Grid container spacing={1}>
-                  {stories.chapters.map((chapter) => (
-                    <Grid key={chapter.id} size={{ xs: 12, sm: 6, md: 3 }}>
-                      <LinkNoDecorationAlsoNoHover
-                        to={`${match?.url}/${chapter.chapterNo}`}
-                      >
-                        <CardSelect>
-                          <CardContent>
-                            <ContentTrans
-                              contentKey={`unit_story_chapter_title:${chapter.unit}-${chapter.chapterNo}`}
-                              original={chapter.title}
-                              originalProps={{
-                                style: { overflow: "hidden" },
-                              }}
-                              translatedProps={{
-                                style: { overflow: "hidden" },
-                              }}
-                            />
-                          </CardContent>
-                        </CardSelect>
-                      </LinkNoDecorationAlsoNoHover>
-                    </Grid>
-                  ))}
+    <Routes>
+      <Route
+        index
+        element={
+          <Grid container spacing={1}>
+            {!!unitProfiles &&
+              unitProfiles.map((unit) => (
+                <Grid key={unit.unit} size={{ xs: 12, sm: 6, md: 3 }}>
+                  <LinkNoDecorationAlsoNoHover to={`${path}/${unit.unit}`}>
+                    <CardSelect>
+                      <CardContent>
+                        <ImageWrapper
+                          src={UnitLogoMap[region][unit.unit]}
+                          bgColor=""
+                          directSrc
+                          duration={0}
+                        />
+                      </CardContent>
+                      <CardContent>
+                        <ContentTrans
+                          contentKey={`unit_profile:${unit.unit}.name`}
+                          original={unit.unitName}
+                          originalProps={{ style: { overflow: "hidden" } }}
+                          translatedProps={{ style: { overflow: "hidden" } }}
+                        />
+                      </CardContent>
+                    </CardSelect>
+                  </LinkNoDecorationAlsoNoHover>
                 </Grid>
-              );
-            }
-          }
-          return null;
-        }}
-      </Route>
-      <Route path={`${path}/:unit/:chapterNo`} exact>
-        {({ match }) => {
-          const unit = match?.params.unit;
-          const chapterNo = match?.params.chapterNo;
-          if (unit && chapterNo && unitStories) {
-            const stories = unitStories.find((us) => us.unit === unit);
-            if (stories) {
-              const chapter = stories.chapters.find(
-                (s) => s.chapterNo === Number(chapterNo)
-              );
-              if (chapter) {
-                return (
-                  <Grid container spacing={1}>
-                    {chapter.episodes.map((episode) => (
-                      <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
-                        <LinkNoDecorationAlsoNoHover
-                          to={`${match?.url}/${episode.episodeNo}`}
-                        >
-                          <CardSelect>
-                            <CardContent>
-                              <ImageWrapper
-                                src={`story/episode_image/${chapter.assetbundleName}/${episode.assetbundleName}.webp`}
-                                bgColor=""
-                                duration={0}
-                              />
-                            </CardContent>
-                            <CardContent>
-                              <ContentTrans
-                                contentKey={`unit_story_episode_title:${episode.unit}-${episode.chapterNo}-${episode.episodeNo}`}
-                                original={episode.title}
-                                originalProps={{
-                                  style: { overflow: "hidden" },
-                                }}
-                                translatedProps={{
-                                  style: { overflow: "hidden" },
-                                }}
-                              />
-                            </CardContent>
-                          </CardSelect>
-                        </LinkNoDecorationAlsoNoHover>
-                      </Grid>
-                    ))}
-                  </Grid>
-                );
+              ))}
+          </Grid>
+        }
+      />
+      <Route
+        path=":unit"
+        element={
+          <WithRouteMatch>
+            {(match) => {
+              const unit = match?.params.unit;
+              if (unit && unitStories) {
+                const stories = unitStories.find((us) => us.unit === unit);
+                if (stories) {
+                  return (
+                    <Grid container spacing={1}>
+                      {stories.chapters.map((chapter) => (
+                        <Grid key={chapter.id} size={{ xs: 12, sm: 6, md: 3 }}>
+                          <LinkNoDecorationAlsoNoHover
+                            to={`${match?.url}/${chapter.chapterNo}`}
+                          >
+                            <CardSelect>
+                              <CardContent>
+                                <ContentTrans
+                                  contentKey={`unit_story_chapter_title:${chapter.unit}-${chapter.chapterNo}`}
+                                  original={chapter.title}
+                                  originalProps={{
+                                    style: { overflow: "hidden" },
+                                  }}
+                                  translatedProps={{
+                                    style: { overflow: "hidden" },
+                                  }}
+                                />
+                              </CardContent>
+                            </CardSelect>
+                          </LinkNoDecorationAlsoNoHover>
+                        </Grid>
+                      ))}
+                    </Grid>
+                  );
+                }
               }
-            }
-          }
-          return null;
-        }}
-      </Route>
-    </Switch>
+              return null;
+            }}
+          </WithRouteMatch>
+        }
+      />
+      <Route
+        path=":unit/:chapterNo"
+        element={
+          <WithRouteMatch>
+            {(match) => {
+              const unit = match?.params.unit;
+              const chapterNo = match?.params.chapterNo;
+              if (unit && chapterNo && unitStories) {
+                const stories = unitStories.find((us) => us.unit === unit);
+                if (stories) {
+                  const chapter = stories.chapters.find(
+                    (s) => s.chapterNo === Number(chapterNo)
+                  );
+                  if (chapter) {
+                    return (
+                      <Grid container spacing={1}>
+                        {chapter.episodes.map((episode) => (
+                          <Grid
+                            key={episode.id}
+                            size={{ xs: 12, sm: 6, md: 3 }}
+                          >
+                            <LinkNoDecorationAlsoNoHover
+                              to={`${match?.url}/${episode.episodeNo}`}
+                            >
+                              <CardSelect>
+                                <CardContent>
+                                  <ImageWrapper
+                                    src={`story/episode_image/${chapter.assetbundleName}/${episode.assetbundleName}.webp`}
+                                    bgColor=""
+                                    duration={0}
+                                  />
+                                </CardContent>
+                                <CardContent>
+                                  <ContentTrans
+                                    contentKey={`unit_story_episode_title:${episode.unit}-${episode.chapterNo}-${episode.episodeNo}`}
+                                    original={episode.title}
+                                    originalProps={{
+                                      style: { overflow: "hidden" },
+                                    }}
+                                    translatedProps={{
+                                      style: { overflow: "hidden" },
+                                    }}
+                                  />
+                                </CardContent>
+                              </CardSelect>
+                            </LinkNoDecorationAlsoNoHover>
+                          </Grid>
+                        ))}
+                      </Grid>
+                    );
+                  }
+                }
+              }
+              return null;
+            }}
+          </WithRouteMatch>
+        }
+      />
+    </Routes>
   );
 };
 export default UnitStory;

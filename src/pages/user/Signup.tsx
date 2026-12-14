@@ -15,7 +15,7 @@ import { Form, Formik } from "formik";
 import { Select, TextField } from "../../components/helpers/FormikFields";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import PasswordStrengthBar from "react-password-strength-bar";
 import { RegisterValues } from "../../strapi-model";
 import { useStrapi } from "../../utils/apiClient";
@@ -28,7 +28,7 @@ import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 
 const Signup: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const {
     settings: { languages },
   } = useRootStore();
@@ -86,7 +86,7 @@ const Signup: React.FC<unknown> = observer(() => {
           onSubmit={async (values, { setErrors }) => {
             try {
               await postRegisterLocal(values);
-              history.push("/user/confirmation");
+              navigate("/user/confirmation");
               // window.location.reload();
               // localStorage.setItem(
               //   "lastUserCheck",

@@ -21,7 +21,7 @@ import {
 import Image from "../../components/helpers/Image";
 import { TabContext } from "@mui/lab";
 import React, { Fragment, useCallback, useLayoutEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import Viewer from "react-viewer";
 import { ImageDecorator } from "react-viewer/lib/ViewerProps";
 import {
@@ -185,7 +185,7 @@ const RateSection: React.FC<{
 );
 
 const GachaDetailPage: React.FC<unknown> = observer(() => {
-  const { gachaId } = useParams<{ gachaId: string }>();
+  const { gachaId } = useParams() as { gachaId: string };
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
   const {

@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import App from "./pages/App";
 // import * as serviceWorker from "./serviceWorker";
-import { BrowserRouter as Router } from "react-router-dom";
+import { BrowserRouter as Router } from "react-router";
 import "./modernizr-custom";
 import { initGlobalI18n } from "./utils/i18n";
 import "./index.css";

@@ -1,7 +1,7 @@
 import { Divider, Grid, Paper, Typography } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import Image from "../components/helpers/Image";
 import {
   IGameChara,
@@ -51,7 +51,7 @@ const UnitMusicImage: React.FC<{
 };
 
 const UnitDetail: React.FC<unknown> = observer(() => {
-  const { unitId } = useParams<{ unitId: string }>();
+  const { unitId } = useParams() as { unitId: string };
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
   const getCharaName = useCharaName();
