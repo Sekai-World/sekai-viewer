@@ -1625,7 +1625,7 @@ export interface ILive2DModelData {
   Groups: {
     Target: string;
     Name: string;
-    Ids: number[];
+    Ids: string[];
   }[];
   url: string;
 }

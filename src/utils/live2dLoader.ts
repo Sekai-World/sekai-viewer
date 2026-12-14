@@ -155,6 +155,27 @@ async function applyModelFileReferencesFallback(
   }
 }
 
+/**
+ * Ensures the model blinks. Cubism only auto-blinks when the model3.json
+ * "EyeBlink" group lists parameters, and many models ship with an empty list,
+ * so fall back to the standard eye-open parameters.
+ *
+ * @param model3Json - The model3.json whose Groups are updated in place
+ */
+export function ensureEyeBlinkGroup(
+  model3Json: Pick<ILive2DModelData, "Groups">
+) {
+  const defaultEyeIds = ["ParamEyeLOpen", "ParamEyeROpen"];
+  let group = model3Json.Groups?.find((g) => g.Name === "EyeBlink");
+  if (!group) {
+    group = { Target: "Parameter", Name: "EyeBlink", Ids: [] };
+    model3Json.Groups = [...(model3Json.Groups ?? []), group];
+  }
+  if (!group.Ids?.length) {
+    group.Ids = defaultEyeIds;
+  }
+}
+
 export async function getModelData(
   modelItem: ILive2dModelListElement,
   motionFade: [number, number] = [1, 1],
@@ -183,6 +204,7 @@ export async function getModelData(
   ]);
 
   await applyModelFileReferencesFallback(modelItem, model3Json.FileReferences);
+  ensureEyeBlinkGroup(model3Json);
   // step 2 - get motion data
   const additionalMotionData =
     modelBuildData.AdditionalMotionData.length > 0
