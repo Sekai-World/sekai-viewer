@@ -140,6 +140,7 @@ describe("PixiStage", () => {
     const { rerender, getByTestId } = render(tree());
     suspend = true;
     rerender(tree());
+    expect(pixiMocks.log).toContain("child cleanup");
     suspend = false;
     rerender(tree());
     await Promise.resolve();
