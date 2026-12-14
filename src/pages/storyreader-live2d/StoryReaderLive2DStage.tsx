@@ -1,6 +1,6 @@
 import { useRef, forwardRef, useImperativeHandle, useEffect } from "react";
 
-import { useApp } from "@pixi/react";
+import { usePixiApp } from "../../components/pixi/PixiStage";
 
 import { extensions, TickerPlugin } from "pixi.js";
 extensions.add(TickerPlugin);
@@ -21,7 +21,7 @@ const StoryReaderLive2DStage = forwardRef<
     onRenderProgress: ILive2DLoadProgressHandler;
   }
 >(({ stageSize, controllerData, onModelLoad, onRenderProgress }, ref) => {
-  const app = useApp();
+  const app = usePixiApp();
   const controller = useRef<Live2DController>();
   const disposed = useRef(false);
   const initialConfig = useRef({
@@ -43,8 +43,16 @@ const StoryReaderLive2DStage = forwardRef<
   useEffect(() => {
     controller.current?.set_stage_size(stageSize);
   }, [stageSize]);
+  const pendingDestroy = useRef(false);
   useEffect(() => {
     disposed.current = false;
+    if (pendingDestroy.current) {
+      // React Strict Mode's simulated remount: keep the controller. Destroying
+      // it would unload the scenario's audio and images, which the next
+      // controller shares through controllerData.
+      pendingDestroy.current = false;
+      return destroyLater;
+    }
     const {
       app: initialApp,
       stageSize: initialStageSize,
@@ -68,14 +76,21 @@ const StoryReaderLive2DStage = forwardRef<
         "Failed to load Live2D model to canvas."
       );
     }
-    return () => {
+    return destroyLater;
+    /** Destroys the controller after React Strict Mode had its chance to remount. */
+    function destroyLater() {
       disposed.current = true;
-      const activeController = controller.current;
-      if (activeController) {
-        activeController.destroy();
-        controller.current = undefined;
-      }
-    };
+      pendingDestroy.current = true;
+      queueMicrotask(() => {
+        if (!pendingDestroy.current) return;
+        pendingDestroy.current = false;
+        const activeController = controller.current;
+        if (activeController) {
+          activeController.destroy();
+          controller.current = undefined;
+        }
+      });
+    }
   }, []);
   /**
    * Reloads the Live2D stage and begins loading the model with the current configuration.

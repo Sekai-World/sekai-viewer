@@ -28,8 +28,8 @@ const stageMocks = vi.hoisted(() => ({
   pendingLoads: [] as Array<Promise<void>>,
 }));
 
-vi.mock("@pixi/react", () => ({
-  useApp: () => stageMocks.app,
+vi.mock("../../components/pixi/PixiStage", () => ({
+  usePixiApp: () => stageMocks.app,
 }));
 
 vi.mock("../../utils/Live2DPlayer/Live2DController", () => ({
@@ -183,8 +183,34 @@ describe("StoryReaderLive2DStage", () => {
     expect(latestOnModelLoad).toHaveBeenLastCalledWith(LoadStatus.Loaded);
 
     unmount();
+    await Promise.resolve();
 
     expect(stageMocks.controllers[0].destroyCalls).toBe(1);
     expect(stageMocks.controllers[1].destroyCalls).toBe(1);
+  });
+
+  it("keeps its controller through React Strict Mode's simulated remount", async () => {
+    const onModelLoad = vi.fn<(status: LoadStatus, error?: unknown) => void>();
+    const { unmount } = render(
+      <React.StrictMode>
+        <StoryReaderLive2DStage
+          stageSize={[640, 480]}
+          controllerData={createControllerData()}
+          onModelLoad={onModelLoad}
+          onRenderProgress={vi.fn()}
+        />
+      </React.StrictMode>
+    );
+    await act(async () => {});
+
+    expect(stageMocks.constructorCalls).toHaveLength(1);
+    expect(stageMocks.controllers[0].destroyCalls).toBe(0);
+    expect(stageMocks.controllers[0].loadCalls).toBe(1);
+    expect(onModelLoad).toHaveBeenLastCalledWith(LoadStatus.Loaded);
+
+    unmount();
+    await Promise.resolve();
+
+    expect(stageMocks.controllers[0].destroyCalls).toBe(1);
   });
 });

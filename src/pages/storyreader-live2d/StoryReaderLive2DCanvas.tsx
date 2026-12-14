@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { CircularProgress, Typography, Stack } from "@mui/material";
 
-import { Stage } from "@pixi/react";
+import PixiStage from "../../components/pixi/PixiStage";
 
 import { Live2DController } from "../../utils/Live2DPlayer/Live2DController";
 import { LoadStatus } from "../../utils/Live2DPlayer/types.d";
@@ -281,7 +281,7 @@ const StoryReaderLive2DCanvas: React.FC<{
         </Typography>
       )}
       <div ref={wrap} style={{ position: "relative" }}>
-        <Stage
+        <PixiStage
           width={stageSize[0]}
           height={stageSize[1]}
           options={{
@@ -300,7 +300,7 @@ const StoryReaderLive2DCanvas: React.FC<{
               onRenderProgress={handleRenderProgress}
             />
           )}
-        </Stage>
+        </PixiStage>
         {finished && (
           <Stack
             sx={{

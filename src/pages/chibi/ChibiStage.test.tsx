@@ -13,8 +13,8 @@ const chibiMocks = vi.hoisted(() => ({
   destroyCalls: 0,
 }));
 
-vi.mock("@pixi/react", () => ({
-  useApp: () => chibiMocks.app,
+vi.mock("../../components/pixi/PixiStage", () => ({
+  usePixiApp: () => chibiMocks.app,
 }));
 
 vi.mock("../../utils/ChibiPlayer/ChibiPlayer", () => ({
@@ -40,7 +40,7 @@ describe("ChibiStage", () => {
     chibiMocks.destroyCalls = 0;
   });
 
-  it("constructs once per mount, resizes the existing player, and destroys it on unmount", () => {
+  it("constructs once per mount, resizes the existing player, and destroys it on unmount", async () => {
     const ref = createRef<{ player: ChibiPlayer | null }>();
     const initialSize: [number, number] = [640, 480];
     const resizedSize: [number, number] = [800, 600];
@@ -55,6 +55,26 @@ describe("ChibiStage", () => {
     expect(chibiMocks.resizeCalls).toEqual([resizedSize]);
 
     unmount();
+    await Promise.resolve();
+
+    expect(chibiMocks.destroyCalls).toBe(1);
+  });
+
+  it("keeps its player through React Strict Mode's simulated remount", async () => {
+    const ref = createRef<{ player: ChibiPlayer | null }>();
+    const { unmount } = render(
+      <React.StrictMode>
+        <ChibiStage ref={ref} stageSize={[640, 480]} />
+      </React.StrictMode>
+    );
+    await Promise.resolve();
+
+    expect(chibiMocks.constructorCalls).toHaveLength(1);
+    expect(chibiMocks.destroyCalls).toBe(0);
+    expect(ref.current?.player).not.toBeNull();
+
+    unmount();
+    await Promise.resolve();
 
     expect(chibiMocks.destroyCalls).toBe(1);
   });

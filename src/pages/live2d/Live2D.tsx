@@ -19,7 +19,9 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
-import { Stage } from "@pixi/react";
+import PixiStage, {
+  type PixiStageHandle,
+} from "../../components/pixi/PixiStage";
 import { saveFile } from "../../utils/saveFile";
 import { useTranslation } from "react-i18next";
 import ContainerContent from "../../components/styled/ContainerContent";
@@ -85,7 +87,7 @@ const Live2DView: React.FC<unknown> = () => {
   );
 
   const wrap = useRef<HTMLDivElement>(null);
-  const stage = useRef<Stage>(null);
+  const stage = useRef<PixiStageHandle>(null);
   const live2dModel = useRef<Live2DModel<InternalModel>>(null);
 
   const [stageWidth, setStageWidth] = useState(0);
@@ -228,10 +230,9 @@ const Live2DView: React.FC<unknown> = () => {
   }, [getMessage, modelName, selectedModelItem]);
 
   const handleScreenshot = useCallback(() => {
-    if (stage.current && live2dModel.current) {
+    if (stage.current?.app && live2dModel.current) {
       // console.log(stage.current);
-      // @ts-expect-error app is private
-      const app = stage.current.app as PIXI.Application;
+      const app = stage.current.app;
       const region = app.stage.getBounds();
       region.x = live2dX;
       region.y = live2dY;
@@ -450,7 +451,7 @@ const Live2DView: React.FC<unknown> = () => {
         )}
         {/* <canvas ref={canvas}></canvas> */}
         <Box sx={{ width: "fit-content", display: "flex" }}>
-          <Stage
+          <PixiStage
             width={stageWidth}
             height={stageHeight}
             ref={stage}
@@ -465,7 +466,7 @@ const Live2DView: React.FC<unknown> = () => {
               scaleY={live2dScale}
               onReady={onLive2dModelReady}
             />
-          </Stage>
+          </PixiStage>
         </Box>
       </Box>
     </Fragment>
