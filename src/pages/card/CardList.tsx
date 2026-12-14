@@ -673,7 +673,7 @@ const CardList: React.FC<unknown> = observer(() => {
           justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
         >
-          <Grid item>
+          <Grid>
             <ViewTypeToggleGroup
               value={viewGridType}
               types={["grid", "agenda", "comfy"]}
@@ -682,7 +682,7 @@ const CardList: React.FC<unknown> = observer(() => {
               }}
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <FilterToggleButton
               showSortIcon
               badgeInvisible={!hasActiveFilters}
@@ -699,10 +699,7 @@ const CardList: React.FC<unknown> = observer(() => {
                   {(unitProfiles || [])
                     .sort((a, b) => a.seq - b.seq)
                     .map((unitProfile) => (
-                      <Grid
-                        key={"unit-profile-filter-" + unitProfile.unit}
-                        item
-                      >
+                      <Grid key={"unit-profile-filter-" + unitProfile.unit}>
                         <FilterIconButton
                           title={getTranslated(
                             `unit_profile:${unitProfile.unit}.name`,
@@ -732,7 +729,7 @@ const CardList: React.FC<unknown> = observer(() => {
                 <Grid container spacing={1}>
                   {["cute", "mysterious", "cool", "happy", "pure"].map(
                     (attr) => (
-                      <Grid key={"attr-filter-" + attr} item>
+                      <Grid key={"attr-filter-" + attr}>
                         <FilterIconButton
                           title={capitalize(attr)}
                           alt={attr}
@@ -757,7 +754,7 @@ const CardList: React.FC<unknown> = observer(() => {
                         "school_refusal",
                         "light_sound",
                       ].map((supportUnit) => (
-                        <Grid key={"supportUnit-filter-" + supportUnit} item>
+                        <Grid key={"supportUnit-filter-" + supportUnit}>
                           <FilterIconButton
                             title={
                               supportUnit === "none"
@@ -793,7 +790,7 @@ const CardList: React.FC<unknown> = observer(() => {
               <FilterRow label={t("common:skill")}>
                 <Grid container spacing={1}>
                   {skillMapping.map((skill, index) => (
-                    <Grid key={"skill-filter-" + index} item>
+                    <Grid key={"skill-filter-" + index}>
                       <Chip
                         clickable
                         color={
@@ -803,7 +800,7 @@ const CardList: React.FC<unknown> = observer(() => {
                         }
                         label={
                           <Grid container>
-                            <Grid item>{skill.name}</Grid>
+                            <Grid>{skill.name}</Grid>
                           </Grid>
                         }
                         onClick={() => handleSkillIconClick(skill)}
@@ -815,7 +812,7 @@ const CardList: React.FC<unknown> = observer(() => {
               <FilterRow label={t("card:rarity")}>
                 <Grid container spacing={1}>
                   {[1, 2, 3, 4, 5].map((rarity) => (
-                    <Grid key={rarity} item>
+                    <Grid key={rarity}>
                       <Chip
                         clickable
                         color={
@@ -828,11 +825,7 @@ const CardList: React.FC<unknown> = observer(() => {
                             {Array.from({
                               length: rarity === 5 ? 1 : rarity,
                             }).map((_, idx) => (
-                              <Grid
-                                item
-                                key={`rarity-${idx}`}
-                                sx={{ height: 16 }}
-                              >
+                              <Grid key={`rarity-${idx}`} sx={{ height: 16 }}>
                                 <img
                                   src={
                                     rarity >= 5
@@ -857,7 +850,7 @@ const CardList: React.FC<unknown> = observer(() => {
               <FilterRow label={t("card:supplyType")}>
                 <Grid container spacing={1}>
                   {(cardSupplies || []).map((cs, index) => (
-                    <Grid key={"supply-filter-" + index} item>
+                    <Grid key={"supply-filter-" + index}>
                       <Chip
                         clickable
                         color={
@@ -867,7 +860,7 @@ const CardList: React.FC<unknown> = observer(() => {
                         }
                         label={
                           <Grid container>
-                            <Grid item>
+                            <Grid>
                               {
                                 supplyTypeMapping.find(
                                   (item) => item.type === cs.cardSupplyType
@@ -928,7 +921,7 @@ const CardList: React.FC<unknown> = observer(() => {
                 onReset={() => resetFilter()}
                 resetDisabled={!hasActiveFilters}
               >
-                <Grid item>
+                <Grid>
                   <Button
                     variant="contained"
                     color="primary"
@@ -987,7 +980,7 @@ const CardList: React.FC<unknown> = observer(() => {
         >
           <Container style={{ paddingBottom: "1em", paddingTop: "1em" }}>
             <Grid container alignItems="center">
-              <Grid item>
+              <Grid>
                 <TextField
                   select
                   label={t("common:event")}
@@ -1008,7 +1001,7 @@ const CardList: React.FC<unknown> = observer(() => {
                       ))}
                 </TextField>
               </Grid>
-              <Grid item>
+              <Grid>
                 <IconButton
                   size="small"
                   onClick={() => {

@@ -214,7 +214,7 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
       <ContainerContent maxWidth="md">
         <Grid container spacing={3}>
           {/* Image Section */}
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Paper sx={{ p: 2 }}>
               <TabContext value={tabValue}>
                 <Tabs
@@ -261,12 +261,11 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
           </Grid>
 
           {/* Information Section */}
-          <Grid item xs={12}>
+          <Grid size={12}>
             <PaperContainer>
               <Grid container direction="column">
                 {/* ID */}
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -280,7 +279,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -294,7 +292,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -310,7 +307,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                   <Fragment>
                     <Divider style={{ margin: "1% 0" }} />
                     <Grid
-                      item
                       container
                       direction="row"
                       justifyContent="space-between"
@@ -329,7 +325,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -345,7 +340,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -359,7 +353,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -375,7 +368,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -391,7 +383,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -407,7 +398,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
 
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -425,7 +415,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                   <Fragment>
                     <Divider style={{ margin: "1% 0" }} />
                     <Grid
-                      item
                       container
                       direction="row"
                       justifyContent="space-between"
@@ -455,7 +444,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                   <Fragment>
                     <Divider style={{ margin: "1% 0" }} />
                     <Grid
-                      item
                       container
                       direction="row"
                       justifyContent="space-between"
@@ -489,7 +477,7 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                               const materialIconUrl = `${assetUrl.minio["jp"]}/mysekai/thumbnail/material/${assetBundleName}.webp`;
 
                               return (
-                                <Grid item key={index}>
+                                <Grid key={index}>
                                   <Box sx={{ textAlign: "center" }}>
                                     <Image
                                       src={materialIconUrl}
@@ -522,7 +510,6 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                   <Fragment>
                     <Divider style={{ margin: "1% 0" }} />
                     <Grid
-                      item
                       container
                       direction="row"
                       justifyContent="space-between"

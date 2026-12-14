@@ -476,7 +476,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </Tabs>
             <TabPanelPadding value="0">
               <Grid container direction="row">
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Image
                     // className={classes.bannerImg}
                     src={eventLogo}
@@ -486,7 +486,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     fit="contain"
                   />
                 </Grid>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <Image
                     // className={classes.bannerImg}
                     src={eventBanner}
@@ -542,7 +542,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           {Date.now() > event.startAt && Date.now() < event.aggregateAt && (
             <Fragment>
               <Grid
-                item
                 container
                 direction="row"
                 wrap="nowrap"
@@ -559,7 +558,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </Fragment>
           )}
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -573,19 +571,18 @@ const EventDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:title")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container direction="column" spacing={1}>
                 <ContentTrans
                   contentKey={`event_name:${eventId}`}
@@ -598,7 +595,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -614,19 +610,18 @@ const EventDetail: React.FC<unknown> = observer(() => {
           {Date.now() >= event.startAt && (
             <Fragment>
               <Grid
-                item
                 container
                 direction="row"
                 wrap="nowrap"
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={8}>
+                <Grid size={8}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:eventTracker")}
                   </Typography>
                 </Grid>
-                <Grid item container justifyContent="flex-end">
+                <Grid container justifyContent="flex-end">
                   <LinkNoDecoration to={`/eventtracker?id=${eventId}`}>
                     <Grid container alignItems="center">
                       <OpenInNew />
@@ -644,12 +639,12 @@ const EventDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={8}>
+            <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:storyReader")}
               </Typography>
             </Grid>
-            <Grid item container justifyContent="flex-end">
+            <Grid container justifyContent="flex-end">
               <LinkNoDecoration to={`/storyreader/eventStory/${event.id}`}>
                 <Grid container alignItems="center">
                   <Typography variant="subtitle1">
@@ -679,12 +674,12 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={8}>
+                <Grid size={8}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("event:newlyWrittenSong")}
                   </Typography>
                 </Grid>
-                <Grid item container justifyContent="flex-end">
+                <Grid container justifyContent="flex-end">
                   <LinkNoDecoration to={`/music/${eventMusic.musicId}`}>
                     <Grid container alignItems="center">
                       <OpenInNew />
@@ -703,28 +698,27 @@ const EventDetail: React.FC<unknown> = observer(() => {
           {!!eventAttrBonus && (
             <Fragment>
               <Grid
-                item
                 container
                 direction="row"
                 wrap="nowrap"
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={5}>
+                <Grid size={5}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("event:boostAttribute")}
                   </Typography>
                 </Grid>
-                <Grid item xs={5} sm={6}>
+                <Grid size={{ xs: 5, sm: 6 }}>
                   <Grid
                     spacing={1}
                     container
                     alignItems="center"
                     justifyContent="space-between"
                   >
-                    <Grid item xs={6} sm={10}>
+                    <Grid size={{ xs: 6, sm: 10 }}>
                       <Grid container spacing={1} justifyContent="flex-end">
-                        <Grid item>
+                        <Grid>
                           <img
                             style={{ maxHeight: "36px" }}
                             src={attrIconMap[eventAttrBonus.cardAttr!]}
@@ -733,7 +727,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                         </Grid>
                       </Grid>
                     </Grid>
-                    <Grid item xs={5} sm={2}>
+                    <Grid size={{ xs: 5, sm: 2 }}>
                       <Typography>+{eventAttrBonus.bonusRate}%</Typography>
                     </Grid>
                   </Grid>
@@ -743,29 +737,28 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </Fragment>
           )}
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={5}>
+            <Grid size={5}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("event:boostCharacters")}
               </Typography>
             </Grid>
-            <Grid item xs={5} sm={6}>
+            <Grid size={{ xs: 5, sm: 6 }}>
               <Grid
                 container
                 spacing={1}
                 alignItems="center"
                 justifyContent="space-between"
               >
-                <Grid item xs={6} sm={10}>
+                <Grid size={{ xs: 6, sm: 10 }}>
                   <Grid container spacing={1} justifyContent="flex-end">
                     {eventBonusCharas.map((chara, idx) => (
-                      <Grid key={`chara-${idx}`} item>
+                      <Grid key={`chara-${idx}`}>
                         <img
                           style={{ maxHeight: "36px" }}
                           src={charaIcons[`CharaIcon${chara.gameCharacterId}`]}
@@ -775,7 +768,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     ))}
                   </Grid>
                 </Grid>
-                <Grid item xs={5} sm={2}>
+                <Grid size={{ xs: 5, sm: 2 }}>
                   <Typography>
                     +
                     {eventDeckBonus
@@ -795,19 +788,18 @@ const EventDetail: React.FC<unknown> = observer(() => {
           {boostCards.length > 0 && (
             <Fragment>
               <Grid
-                item
                 container
                 direction="row"
                 wrap="nowrap"
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={3}>
+                <Grid size={3}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("event:boostCards")}
                   </Typography>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <Button
                     onClick={() => {
                       setIsCardsDialog(true);
@@ -827,29 +819,25 @@ const EventDetail: React.FC<unknown> = observer(() => {
       <ContainerContent maxWidth="md">
         <GridOut container direction="column">
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={3}>
+            <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("event:eventCards")}
               </Typography>
             </Grid>
             <Grid
-              item
-              xs={8}
-              sm={7}
-              md={6}
               container
               justifyContent="flex-end"
               spacing={2}
+              size={{ xs: 8, sm: 7, md: 6 }}
             >
               {eventCards.map((card) => (
-                <Grid key={card.cardId} item xs={5} md={4} lg={3}>
+                <Grid key={card.cardId} size={{ xs: 5, md: 4, lg: 3 }}>
                   <Link to={`/card/${card.cardId}`}>
                     <CardThumb cardId={card.cardId} />
                   </Link>
@@ -875,7 +863,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 translatedProps={{ align: "center", variant: "h6" }}
               />
               <GridOut container spacing={1} justifyContent="space-around">
-                <Grid item xs={5} md={3} lg={2}>
+                <Grid size={{ xs: 5, md: 3, lg: 2 }}>
                   <CheerfulCarnivalTeamIcon
                     eventId={event.id}
                     teamId={ccTeams[0].id}
@@ -887,7 +875,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     translatedProps={{ align: "center" }}
                   />
                 </Grid>
-                <Grid item xs={5} md={3} lg={2}>
+                <Grid size={{ xs: 5, md: 3, lg: 2 }}>
                   <CheerfulCarnivalTeamIcon
                     eventId={event.id}
                     teamId={ccTeams[1].id}
@@ -902,7 +890,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
               </GridOut>
               <GridOut container direction="column">
                 <Grid
-                  item
                   container
                   direction="row"
                   wrap="nowrap"
@@ -918,7 +905,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 </Grid>
                 <Divider style={{ margin: "1% 0" }} />
                 <Grid
-                  item
                   container
                   direction="row"
                   wrap="nowrap"
@@ -941,7 +927,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
       <ContainerContent maxWidth="md">
         <GridOut container direction="column">
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -957,7 +942,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -973,7 +957,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -989,7 +972,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -1005,7 +987,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <Grid
-            item
             container
             direction="row"
             wrap="nowrap"
@@ -1045,14 +1026,13 @@ const EventDetail: React.FC<unknown> = observer(() => {
           {event.eventRankingRewardRanges.map((rankingReward) => (
             <Fragment key={rankingReward.id}>
               <Grid
-                item
                 container
                 direction="row"
                 wrap="nowrap"
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={4}>
+                <Grid size={4}>
                   <Typography>
                     {t("event:rankingReward.start")}: {rankingReward.fromRank}
                   </Typography>
@@ -1060,8 +1040,8 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     {t("event:rankingReward.end")}: {rankingReward.toRank}
                   </Typography>
                 </Grid>
-                <Grid item xs={8} container spacing={1} alignItems="center">
-                  <Grid item xs={12}>
+                <Grid container spacing={1} alignItems="center" size={8}>
+                  <Grid size={12}>
                     <ResourceBox
                       resourceBoxId={
                         rankingReward.eventRankingRewards[0].resourceBoxId
@@ -1111,14 +1091,13 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     {chapter.gameCharacterId && (
                       <Fragment>
                         <Grid
-                          item
                           container
                           direction="row"
                           wrap="nowrap"
                           justifyContent="space-between"
                           alignItems="center"
                         >
-                          <Grid item xs={5}>
+                          <Grid size={5}>
                             <Typography
                               variant="subtitle1"
                               style={{ fontWeight: 600 }}
@@ -1126,7 +1105,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                               {t("common:character")}
                             </Typography>
                           </Grid>
-                          <Grid item>
+                          <Grid>
                             <img
                               style={{ maxHeight: "48px" }}
                               src={
@@ -1142,7 +1121,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
                       </Fragment>
                     )}
                     <Grid
-                      item
                       container
                       direction="row"
                       wrap="nowrap"
@@ -1161,7 +1139,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     </Grid>
                     <Divider style={{ margin: "1% 0" }} />
                     <Grid
-                      item
                       container
                       direction="row"
                       wrap="nowrap"
@@ -1180,7 +1157,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     </Grid>
                     <Divider style={{ margin: "1% 0" }} />
                     <Grid
-                      item
                       container
                       direction="row"
                       wrap="nowrap"
@@ -1204,14 +1180,13 @@ const EventDetail: React.FC<unknown> = observer(() => {
                       {worldBloomChapterRankings.map((rankingReward) => (
                         <Fragment key={rankingReward.id}>
                           <Grid
-                            item
                             container
                             direction="row"
                             wrap="nowrap"
                             justifyContent="space-between"
                             alignItems="center"
                           >
-                            <Grid item xs={4}>
+                            <Grid size={4}>
                               <Typography>
                                 {t("event:rankingReward.start")}:{" "}
                                 {rankingReward.fromRank}
@@ -1222,13 +1197,12 @@ const EventDetail: React.FC<unknown> = observer(() => {
                               </Typography>
                             </Grid>
                             <Grid
-                              item
-                              xs={8}
                               container
                               spacing={1}
                               alignItems="center"
+                              size={8}
                             >
-                              <Grid item xs={12}>
+                              <Grid size={12}>
                                 <ResourceBox
                                   resourceBoxId={rankingReward.resourceBoxId}
                                   resourceBoxPurpose="world_bloom_chapter_ranking_reward"

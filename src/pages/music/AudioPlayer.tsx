@@ -112,10 +112,8 @@ const AudioPlayer: React.FC<{
     <Paper style={style}>
       <Container>
         <Grid container justifyContent="space-between" alignItems="center">
-          <Grid item xs={2} md={1}>
-            {formatTime(playbackTime)}
-          </Grid>
-          <Grid item xs={7} md={9}>
+          <Grid size={{ xs: 2, md: 1 }}>{formatTime(playbackTime)}</Grid>
+          <Grid size={{ xs: 7, md: 9 }}>
             <Slider
               value={playbackTime}
               onChange={seekHandler}
@@ -124,9 +122,7 @@ const AudioPlayer: React.FC<{
               step={0.1}
             />
           </Grid>
-          <Grid item xs={2} md={1}>
-            {formatTime(totalTime)}
-          </Grid>
+          <Grid size={{ xs: 2, md: 1 }}>{formatTime(totalTime)}</Grid>
         </Grid>
         <Grid container justifyContent="space-between" alignItems="center">
           {/* <Grid item xs={2} md={1}>
@@ -139,7 +135,7 @@ const AudioPlayer: React.FC<{
               <Loop color={isLoop ? "action" : "disabled"} />
             </IconButton>
           </Grid> */}
-          <Grid item xs={2} md={1}>
+          <Grid size={{ xs: 2, md: 1 }}>
             <IconButton
               onClick={() => {
                 if (onSave) onSave(src);
@@ -155,7 +151,7 @@ const AudioPlayer: React.FC<{
               )}
             </IconButton>
           </Grid>
-          <Grid item xs={2} md={1}>
+          <Grid size={{ xs: 2, md: 1 }}>
             <IconButton
               onClick={() => {
                 setIsPlay(!isPlay);
@@ -168,14 +164,12 @@ const AudioPlayer: React.FC<{
             </IconButton>
           </Grid>
           <Grid
-            item
-            xs={4}
-            md={3}
             container
             justifyContent="space-between"
             alignItems="center"
+            size={{ xs: 4, md: 3 }}
           >
-            <Grid item xs={2}>
+            <Grid size={2}>
               <IconButton
                 onClick={() => {
                   setIsMute(!isMute);
@@ -186,7 +180,7 @@ const AudioPlayer: React.FC<{
                 {isMute ? <VolumeOff /> : <VolumeUp />}
               </IconButton>
             </Grid>
-            <Grid item xs={7} md={8}>
+            <Grid size={{ xs: 7, md: 8 }}>
               <Slider
                 value={volume}
                 onChange={(_, v) => {

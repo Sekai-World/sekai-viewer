@@ -117,7 +117,7 @@ const BondsHonorDetailDialog: React.FC<{
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogContent>
         <Grid container spacing={2}>
-          <Grid item container justifyContent="center">
+          <Grid container justifyContent="center">
             <DegreeImage honorId={data.id} type="mission_reward" />
           </Grid>
         </Grid>
@@ -179,9 +179,9 @@ const BondsHonorDetailDialog: React.FC<{
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("member:availableWords")}
           </Typography>
-          <Grid item container justifyContent="flex-end">
+          <Grid container justifyContent="flex-end">
             {bondsWords?.map((bw) => (
-              <Grid key={bw.id} item xs={10} md={8} lg={6} xl={4}>
+              <Grid key={bw.id} size={{ xs: 10, md: 8, lg: 6, xl: 4 }}>
                 <BondsDegreeWord bondsHonorWordId={bw.id} />
               </Grid>
             ))}
@@ -213,12 +213,12 @@ const BondsHonorDetailDialog: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={3} md={2}>
+          <Grid size={{ xs: 3, md: 2 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
               {t("common:description")}
             </Typography>
           </Grid>
-          <Grid item xs={8} md={9}>
+          <Grid size={{ xs: 8, md: 9 }}>
             <Typography align="right">{levelData?.description}</Typography>
           </Grid>
         </Grid>
@@ -250,12 +250,12 @@ const BondsHonorDetailDialog: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={3} md={2}>
+          <Grid size={{ xs: 3, md: 2 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
               {t("common:description")}
             </Typography>
           </Grid>
-          <Grid item xs={8} md={9}>
+          <Grid size={{ xs: 8, md: 9 }}>
             <Typography align="right">{reward?.description}</Typography>
           </Grid>
         </Grid>
@@ -267,12 +267,12 @@ const BondsHonorDetailDialog: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={3} md={2}>
+          <Grid size={{ xs: 3, md: 2 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
               {t("common:rewards")}
             </Typography>
           </Grid>
-          <Grid item xs={8} md={9}>
+          <Grid size={{ xs: 8, md: 9 }}>
             {reward?.bondsRewardType === "resource" && (
               <ResourceBox
                 resourceBoxId={reward.resourceBoxId}

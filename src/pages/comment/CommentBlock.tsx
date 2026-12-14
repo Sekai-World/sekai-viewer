@@ -25,28 +25,27 @@ const CommentBlock: React.FC<{
   return (
     <Grid container spacing={1}>
       <Grid
-        item
-        xs={12}
         container
         justifyContent="space-between"
         alignItems="center"
+        size={12}
       >
-        <Grid item>
+        <Grid>
           <Grid container spacing={1} alignItems="center">
-            <Grid item>
+            <Grid>
               <Chip
                 label={comment.authorUser.nickname}
                 avatar={<Avatar src={comment.authorAvatar ?? undefined} />}
               />
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle2">
                 {new Date(comment.created_at).toLocaleString()}
               </Typography>
             </Grid>
           </Grid>
         </Grid>
-        <Grid item>
+        <Grid>
           <ButtonGroup>
             {!!onThumbsUp && (
               <Button
@@ -70,7 +69,7 @@ const CommentBlock: React.FC<{
           </ButtonGroup>
         </Grid>
       </Grid>
-      <Grid item xs={12}>
+      <Grid size={12}>
         <MdEditor
           value={comment.content}
           renderHTML={(text) => mdParser.render(text)}

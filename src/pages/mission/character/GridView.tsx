@@ -28,13 +28,13 @@ const GridView: React.FC<{ data?: ICharacterMission }> = ({ data }) => {
         }}
       >
         <Grid container alignItems="center">
-          <Grid item xs={12}>
+          <Grid size={12}>
             <CardContent style={{ paddingBottom: "16px" }}>
               <Grid container spacing={1} alignItems="center">
-                <Grid item xs={2} container justifyContent="center">
+                <Grid container justifyContent="center" size={2}>
                   <Chip label={data.seq} />
                 </Grid>
-                <Grid item xs={10}>
+                <Grid size={10}>
                   <ContentTrans
                     contentKey={`character_mission:${data.characterMissionType}`}
                     original={data.sentence}

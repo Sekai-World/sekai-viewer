@@ -48,6 +48,7 @@ import {
 } from "@mui/material";
 
 import LinkNoDecorationAlsoNoHover from "../styled/LinkNoDecorationAlsoHover";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 const CardSelect = styled(Card)`
   &:hover {
@@ -58,7 +59,7 @@ const CardSelect = styled(Card)`
 
 const LoadingCard: React.FC = () => {
   return (
-    <Grid item xs={12} sm={6} md={4} lg={3}>
+    <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
       <Card>
         <CardContent sx={{ p: 2 }}>
           <Box sx={{ display: "flex", gap: 1.5 }}>
@@ -115,7 +116,7 @@ const TalkCard: React.FC<{
   }, [talk.fixtureInfo]);
 
   return (
-    <Grid item xs={12} sm={6} md={4} lg={3}>
+    <Grid size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
       <LinkNoDecorationAlsoNoHover to={to}>
         <CardSelect>
           <CardContent sx={{ p: 2 }}>
@@ -521,7 +522,7 @@ const MysekaiTalk: React.FC<{
                 </Box>
               )}
 
-              <Grid container spacing={1}>
+              <Grid className={LEGACY_GRID_NON_ITEM} container spacing={1}>
                 {currentPageProcessedTalks.map((talk) => (
                   <TalkCard
                     key={talk.id}

@@ -8,7 +8,6 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { IndexingProgress } from "../../../utils/graphRag/types";
@@ -62,7 +61,7 @@ export function GraphRAGIndexingPanel(p: Props) {
           </Alert>
         )}
         <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
-          <LoadingButton
+          <Button
             variant="contained"
             color="primary"
             size="large"
@@ -80,7 +79,7 @@ export function GraphRAGIndexingPanel(p: Props) {
             {p.indexingProgress.status === "completed"
               ? "Re-index All Stories"
               : `Index All Stories${p.estimatedTime && !p.isRunning ? ` (${p.estimatedTime})` : ""}`}
-          </LoadingButton>
+          </Button>
           {p.isRunning && (
             <Button
               variant="outlined"

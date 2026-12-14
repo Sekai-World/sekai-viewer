@@ -167,7 +167,7 @@ const MusicMeta = () => {
       <TypographyHeader>{t("common:musicMeta")}</TypographyHeader>
       <ContainerContent>
         <Grid container direction="column" spacing={1}>
-          <Grid item>
+          <Grid>
             <FormControl variant="standard" size="small">
               <InputLabel htmlFor="search-song-name">Song Name</InputLabel>
               <Input
@@ -190,7 +190,7 @@ const MusicMeta = () => {
               />
             </FormControl>
           </Grid>
-          <Grid item>
+          <Grid>
             <DataGrid
               rows={validMetas.map((elem, idx) =>
                 Object.assign({}, elem, { id: idx })

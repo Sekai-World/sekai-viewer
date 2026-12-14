@@ -11,8 +11,8 @@ const SubmitButtonRow: React.FC<{
   <Fragment>
     <input type="submit" style={{ display: "none" }} />
     <Grid container spacing={1}>
-      <Grid item xs={12} container alignItems="center" spacing={spacing}>
-        <Grid item>
+      <Grid container alignItems="center" spacing={spacing} size={12}>
+        <Grid>
           <Button
             variant="contained"
             color="primary"
@@ -23,7 +23,7 @@ const SubmitButtonRow: React.FC<{
           </Button>
         </Grid>
         {isSubmitting && (
-          <Grid item>
+          <Grid>
             <CircularProgress size={24} />
           </Grid>
         )}

@@ -52,7 +52,6 @@ import { ICardInfo } from "../../../types.d";
 import { useStrapi } from "../../../utils/apiClient";
 import StepCarousel from "../../../components/helpers/StepCarousel";
 import { Alert } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
 import { useRootStore } from "../../../stores/root";
 import { observer } from "mobx-react-lite";
 import { ISekaiCardState, ISekaiCardTeam } from "../../../stores/sekai";
@@ -975,7 +974,7 @@ const SekaiUserImportMember = observer(() => {
         {t("common:betaIndicator")}
       </Alert>
       <Grid container spacing={1}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Box
             component="input"
             sx={{ display: "none" }}
@@ -998,9 +997,9 @@ const SekaiUserImportMember = observer(() => {
             disabled={isUploading || !cards || !cards.length}
           />
           <Grid container alignItems="center" spacing={1}>
-            <Grid item>
+            <Grid>
               <label htmlFor="upload-member-button">
-                <LoadingButton
+                <Button
                   variant="outlined"
                   component="span"
                   disabled={!cards || !cards.length}
@@ -1008,10 +1007,10 @@ const SekaiUserImportMember = observer(() => {
                   startIcon={<Upload />}
                 >
                   {t("user:profile.import_card.import_button")}
-                </LoadingButton>
+                </Button>
               </label>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="outlined"
                 startIcon={<Information />}
@@ -1027,9 +1026,9 @@ const SekaiUserImportMember = observer(() => {
             <canvas ref={canvasRef} style={{ width: "100%" }}></canvas>
           </Grid>
         </Grid> */}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid container>
-            <Grid item>
+            <Grid>
               <Tooltip
                 title={
                   <Typography
@@ -1057,7 +1056,7 @@ const SekaiUserImportMember = observer(() => {
           </Grid>
         </Grid>
         {mdUp && (
-          <Grid item xs={12} style={{ height: "600px" }}>
+          <Grid style={{ height: "600px" }} size={12}>
             <DataGrid
               columns={columns}
               rows={rows}
@@ -1069,28 +1068,28 @@ const SekaiUserImportMember = observer(() => {
             />
           </Grid>
         )}
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid container spacing={1}>
             {!mdUp &&
               rows.map((row) => (
-                <Grid item xs={12} key={row.id}>
+                <Grid key={row.id} size={12}>
                   <Paper variant="outlined" style={{ padding: "0.5rem" }}>
                     <Grid container spacing={1}>
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <Grid
                           container
                           justifyContent="space-around"
                           alignItems="center"
                           spacing={1}
                         >
-                          <Grid item>
+                          <Grid>
                             <img
                               src={row.crop}
                               style={{ height: "64px", width: "64px" }}
                               alt=""
                             />
                           </Grid>
-                          <Grid item>
+                          <Grid>
                             <Grid
                               container
                               direction="column"
@@ -1120,9 +1119,9 @@ const SekaiUserImportMember = observer(() => {
                           </Grid>
                         </Grid>
                       </Grid>
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <Grid container spacing={1}>
-                          <Grid item xs={4}>
+                          <Grid size={4}>
                             <TextField
                               value={row.level}
                               type="number"
@@ -1138,7 +1137,7 @@ const SekaiUserImportMember = observer(() => {
                               }
                             />
                           </Grid>
-                          <Grid item xs={4}>
+                          <Grid size={4}>
                             <TextField
                               value={row.masterRank}
                               type="number"
@@ -1160,7 +1159,7 @@ const SekaiUserImportMember = observer(() => {
                               }
                             />
                           </Grid>
-                          <Grid item xs={4}>
+                          <Grid size={4}>
                             <TextField
                               value={row.skillLevel}
                               type="number"
@@ -1182,7 +1181,7 @@ const SekaiUserImportMember = observer(() => {
                           </Grid>
                         </Grid>
                       </Grid>
-                      <Grid item xs={12}>
+                      <Grid size={12}>
                         <Grid container direction="column">
                           <FormControlLabel
                             control={
@@ -1246,8 +1245,8 @@ const SekaiUserImportMember = observer(() => {
           </Grid>
         </Grid>
 
-        <Grid item xs={12}>
-          <LoadingButton
+        <Grid size={12}>
+          <Button
             variant="contained"
             color="primary"
             disabled={!rows.length}
@@ -1257,7 +1256,7 @@ const SekaiUserImportMember = observer(() => {
             // startIcon={postingCardList && <CircularProgress size={24} />}
           >
             {t("common:submit")}
-          </LoadingButton>
+          </Button>
         </Grid>
       </Grid>
       <Dialog
@@ -1277,7 +1276,6 @@ const SekaiUserImportMember = observer(() => {
                 .full.map((url, idx) => (
                   <Grid
                     key={idx}
-                    item
                     onClick={() => {
                       const rowIndex = rows.findIndex(
                         (row) => row.id === editId
@@ -1300,7 +1298,7 @@ const SekaiUserImportMember = observer(() => {
                           ? "none"
                           : "inherit",
                     }}
-                    xs={2}
+                    size={2}
                   >
                     <Grid container direction="column" alignItems="center">
                       <img

@@ -47,6 +47,7 @@ import {
 } from "../../stores/sekai";
 import { autorun } from "mobx";
 import FilterCardsModal from "../widgets/FilterCardsModal";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 const TeamBuilder: React.FC<{
   teamCards: number[];
@@ -566,10 +567,10 @@ const TeamBuilder: React.FC<{
     ]);
 
     return (
-      <Grid container spacing={2}>
-        <Grid item xs={12}>
+      <Grid className={LEGACY_GRID_NON_ITEM} container spacing={2}>
+        <Grid size={12}>
           <Grid container spacing={1}>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="primary"
@@ -579,7 +580,7 @@ const TeamBuilder: React.FC<{
                 {t("music_recommend:buildTeam.addCard")}
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="primary"
@@ -589,7 +590,7 @@ const TeamBuilder: React.FC<{
                 {t("music_recommend:buildTeam.saveTeam")}
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="primary"
@@ -599,7 +600,7 @@ const TeamBuilder: React.FC<{
                 {t("music_recommend:buildTeam.loadTeam")}
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="secondary"
@@ -614,10 +615,10 @@ const TeamBuilder: React.FC<{
             </Grid>
           </Grid>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid container spacing={1} justifyContent="center">
             {teamCards.map((cardId, index) => (
-              <Grid key={`team-card-${cardId}`} item xs={4} md={2}>
+              <Grid key={`team-card-${cardId}`} size={{ xs: 4, md: 2 }}>
                 <CardThumbMedium
                   cardId={cardId}
                   trained={!!teamCardsStates[index].trained}
@@ -630,10 +631,10 @@ const TeamBuilder: React.FC<{
             ))}
           </Grid>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           {teamCards.length > 0 && (
             <Grid container spacing={1} alignItems="center">
-              <Grid item>
+              <Grid>
                 <TextField
                   label={t("music_recommend:buildTeam.teamPower")}
                   type="number"
@@ -644,7 +645,7 @@ const TeamBuilder: React.FC<{
                   onChange={(e) => setTeamTotalPower(Number(e.target.value))}
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <Button
                   variant="contained"
                   color="primary"
@@ -653,7 +654,7 @@ const TeamBuilder: React.FC<{
                   {t("team_build:button.calc_total_power")}
                 </Button>
               </Grid>
-              <Grid item>
+              <Grid>
                 <FormControlLabel
                   control={<Switch checked={isAutoCalcBonus} />}
                   onChange={() => toggleIsAutoCalcBonus()}
@@ -713,29 +714,27 @@ const TeamBuilder: React.FC<{
             )}
             <Grid container spacing={1}>
               {teamBuildArray.teams.map((team, idx) => (
-                <Grid key={`save-team-${idx}`} item xs={12}>
+                <Grid key={`save-team-${idx}`} size={12}>
                   <Paper variant="outlined" sx={{ p: 1 }}>
                     <Grid container spacing={1} alignItems="center">
-                      <Grid item xs={12} md={2}>
+                      <Grid size={{ xs: 12, md: 2 }}>
                         <Typography># {idx + 1}</Typography>
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid size={{ xs: 12, md: 6 }}>
                         <Grid container spacing={1}>
                           {team.teamCards.map((cardId) => (
                             <Grid
                               key={`save-team-card-${cardId}`}
-                              item
-                              xs={4}
-                              sm={2}
+                              size={{ xs: 4, sm: 2 }}
                             >
                               <CardThumb cardId={cardId} />
                             </Grid>
                           ))}
                         </Grid>
                       </Grid>
-                      <Grid item xs={12} md={4}>
+                      <Grid size={{ xs: 12, md: 4 }}>
                         <Grid container spacing={1} justifyContent="flex-end">
-                          <Grid item>
+                          <Grid>
                             <Button
                               variant="outlined"
                               onClick={() => handleReplaceTeamEntry(idx)}
@@ -744,7 +743,7 @@ const TeamBuilder: React.FC<{
                               {t("common:replace")}
                             </Button>
                           </Grid>
-                          <Grid item>
+                          <Grid>
                             <Button
                               variant="outlined"
                               onClick={() => handleDeleteTeamEntry(idx)}
@@ -795,27 +794,25 @@ const TeamBuilder: React.FC<{
             </DialogContentText>
             {(!!sekaiProfile && !!sekaiProfile.sekaiUserProfile && (
               <Grid container spacing={1}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <DialogContentText>
                     {t("user:profile.title.user_deck")}
                   </DialogContentText>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Paper variant="outlined" sx={{ p: 1 }}>
                     <Grid container spacing={1} alignItems="center">
-                      <Grid item xs={12} md={3}>
+                      <Grid size={{ xs: 12, md: 3 }}>
                         <Typography>
                           {t("user:profile.title.user_deck")}
                         </Typography>
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid size={{ xs: 12, md: 6 }}>
                         <Grid container spacing={1}>
                           {Array.from({ length: 5 }).map((_, idx) => (
                             <Grid
                               key={`load-team-card-${idx + 100000}`}
-                              item
-                              xs={4}
-                              sm={2}
+                              size={{ xs: 4, sm: 2 }}
                             >
                               <CardThumb
                                 cardId={
@@ -832,9 +829,9 @@ const TeamBuilder: React.FC<{
                           ))}
                         </Grid>
                       </Grid>
-                      <Grid item xs={12} md={3}>
+                      <Grid size={{ xs: 12, md: 3 }}>
                         <Grid container spacing={1} justifyContent="flex-end">
-                          <Grid item>
+                          <Grid>
                             <Button
                               variant="outlined"
                               onClick={() => handleLoadSekaiTeamEntry()}
@@ -877,20 +874,18 @@ const TeamBuilder: React.FC<{
             </FormControl>
             <Grid container spacing={1}>
               {teamBuildArray.teams.map((team, idx) => (
-                <Grid key={`load-team-${idx}`} item xs={12}>
+                <Grid key={`load-team-${idx}`} size={12}>
                   <Paper variant="outlined" sx={{ p: 1 }}>
                     <Grid container spacing={1} alignItems="center">
-                      <Grid item xs={12} md={3}>
+                      <Grid size={{ xs: 12, md: 3 }}>
                         <Typography># {idx + 1}</Typography>
                       </Grid>
-                      <Grid item xs={12} md={6}>
+                      <Grid size={{ xs: 12, md: 6 }}>
                         <Grid container spacing={1}>
                           {team.teamCards.map((cardId) => (
                             <Grid
                               key={`load-team-card-${cardId}`}
-                              item
-                              xs={4}
-                              sm={2}
+                              size={{ xs: 4, sm: 2 }}
                             >
                               <CardThumb
                                 cardId={cardId}
@@ -900,9 +895,9 @@ const TeamBuilder: React.FC<{
                           ))}
                         </Grid>
                       </Grid>
-                      <Grid item xs={12} md={3}>
+                      <Grid size={{ xs: 12, md: 3 }}>
                         <Grid container spacing={1} justifyContent="flex-end">
-                          <Grid item>
+                          <Grid>
                             <Button
                               variant="outlined"
                               onClick={() => handleLoadTeamEntry(idx)}
@@ -910,7 +905,7 @@ const TeamBuilder: React.FC<{
                               {t("common:load")}
                             </Button>
                           </Grid>
-                          <Grid item>
+                          <Grid>
                             <Button
                               variant="outlined"
                               onClick={() => handleDeleteTeamEntry(idx)}
@@ -947,7 +942,7 @@ const TeamBuilder: React.FC<{
           {editingCard && (
             <Container style={{ paddingBottom: "1em", paddingTop: "1em" }}>
               <Grid container direction="column" spacing={1}>
-                <Grid item>
+                <Grid>
                   <TextField
                     label={t("card:cardLevel")}
                     value={editingCard.level}
@@ -961,7 +956,7 @@ const TeamBuilder: React.FC<{
                     fullWidth
                   />
                 </Grid>
-                <Grid item>
+                <Grid>
                   <TextField
                     label={t(
                       "user:profile.import_card.table.row.card_master_rank"
@@ -978,7 +973,7 @@ const TeamBuilder: React.FC<{
                     fullWidth
                   />
                 </Grid>
-                <Grid item>
+                <Grid>
                   <TextField
                     label={t("card:skillLevel")}
                     value={editingCard.skillLevel}
@@ -994,7 +989,7 @@ const TeamBuilder: React.FC<{
                   />
                 </Grid>
                 {editingCard.trainable && (
-                  <Grid item>
+                  <Grid>
                     <FormControlLabel
                       control={<Switch checked={!!editingCard.trained} />}
                       label={t("card:trained") as string}
@@ -1004,7 +999,7 @@ const TeamBuilder: React.FC<{
                     />
                   </Grid>
                 )}
-                <Grid item>
+                <Grid>
                   <FormControlLabel
                     control={<Switch checked={!!editingCard.story1Unlock} />}
                     label={t("card:sideStory1Unlocked") as string}
@@ -1013,7 +1008,7 @@ const TeamBuilder: React.FC<{
                     }
                   />
                 </Grid>
-                <Grid item>
+                <Grid>
                   <FormControlLabel
                     control={<Switch checked={!!editingCard.story2Unlock} />}
                     label={t("card:sideStory2Unlocked") as string}
@@ -1022,7 +1017,7 @@ const TeamBuilder: React.FC<{
                     }
                   />
                 </Grid>
-                <Grid item>
+                <Grid>
                   <Button
                     variant="contained"
                     color="secondary"

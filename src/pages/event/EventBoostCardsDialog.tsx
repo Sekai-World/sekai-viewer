@@ -127,11 +127,7 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
     return (
       <Grid container alignItems="center" wrap="nowrap">
         {Array.from({ length: starCount }).map((_, idx) => (
-          <Grid
-            item
-            key={`rarity-star-${rarityType}-${idx}`}
-            sx={{ height: 16 }}
-          >
+          <Grid key={`rarity-star-${rarityType}-${idx}`} sx={{ height: 16 }}>
             <img src={rarityNormal} alt="rarity star" height="16" />
           </Grid>
         ))}
@@ -150,7 +146,7 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
         }}
       >
         <Grid container spacing={2} style={{ marginBottom: 8, marginTop: 0 }}>
-          <Grid item xs={6} md={3}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <FormControl fullWidth>
               <InputLabel id="event-boost-cards-attr-filter-label">
                 {t("common:attribute")}
@@ -171,21 +167,21 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
                       wrap="nowrap"
                       spacing={1}
                     >
-                      <Grid item>
+                      <Grid>
                         <img
                           src={attrIconMap[attr as "cool"]}
                           alt={attr}
                           style={{ maxHeight: 16 }}
                         />
                       </Grid>
-                      <Grid item>{attr}</Grid>
+                      <Grid>{attr}</Grid>
                     </Grid>
                   </MenuItem>
                 ))}
               </Select>
             </FormControl>
           </Grid>
-          <Grid item xs={6} md={3}>
+          <Grid size={{ xs: 6, md: 3 }}>
             <FormControl fullWidth>
               <InputLabel id="event-boost-cards-rarity-filter-label">
                 {t("common:rarity")}
@@ -212,7 +208,7 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
         </Grid>
         <Grid container spacing={1}>
           {renderedCards.map((item) => (
-            <Grid key={item.card.id} item xs={4} md={2}>
+            <Grid key={item.card.id} size={{ xs: 4, md: 2 }}>
               <LinkNoDecoration to={`/card/${item.card.id}`} target="_blank">
                 <Grid container direction="column">
                   <CardThumb cardId={item.card.id} card={item.card} />

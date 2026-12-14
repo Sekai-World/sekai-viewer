@@ -67,7 +67,7 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
     <Fragment>
       <TypographyHeader>{announcement.title}</TypographyHeader>
       <Grid container spacing={1} alignItems="center">
-        <Grid item>
+        <Grid>
           <Typography variant="subtitle2" color="textSecondary">
             {t("announcement:category")}:{" "}
             {t(`announcement:categoryName.${announcement.category}`)}
@@ -85,7 +85,7 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
             }
           />
         </Grid> */}
-        <Grid item>
+        <Grid>
           <Typography variant="subtitle2" color="textSecondary">
             {t("announcement:published_at")}:{" "}
             {new Date(announcement.created_at).toLocaleString()}
@@ -96,15 +96,15 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
       <ContainerContent>
         {!!contributors.length && (
           <Grid container spacing={1} alignItems="center">
-            <Grid item>
+            <Grid>
               <Typography color="textSecondary">
                 {t("announcement:translators")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container spacing={1}>
                 {contributors.map((userMeta) => (
-                  <Grid item key={userMeta.id}>
+                  <Grid key={userMeta.id}>
                     <Chip
                       label={userMeta.nickname}
                       avatar={

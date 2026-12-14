@@ -61,7 +61,7 @@ const EventStory: React.FC<{
               .slice()
               .reverse()
               .map((ev) => (
-                <Grid item xs={12} sm={6} md={3} key={ev.id}>
+                <Grid key={ev.id} size={{ xs: 12, sm: 6, md: 3 }}>
                   <LinkNoDecorationAlsoNoHover to={`${path}/${ev.id}`}>
                     <CardSelect>
                       <CardContent>
@@ -99,14 +99,14 @@ const EventStory: React.FC<{
               return (
                 <Grid container spacing={1}>
                   {!!chapter.outline && (
-                    <Grid item xs={12}>
+                    <Grid size={12}>
                       <Typography variant="body2" color="textSecondary">
                         {chapter.outline}
                       </Typography>
                     </Grid>
                   )}
                   {chapter.eventStoryEpisodes.map((episode) => (
-                    <Grid item xs={12} sm={6} md={3} key={episode.id}>
+                    <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
                       <LinkNoDecorationAlsoNoHover
                         to={`${match?.url}/${episode.episodeNo}`}
                       >

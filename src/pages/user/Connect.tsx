@@ -86,10 +86,10 @@ const Connect: React.FC<unknown> = observer(() => {
     <Fragment>
       <TypographyHeader>{t("auth:connect.redirect")}</TypographyHeader>
       <Grid container spacing={1}>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Typography>{step}</Typography>
         </Grid>
-        <Grid item xs={12}>
+        <Grid size={12}>
           <LinearProgress variant="determinate" value={progress} />
         </Grid>
       </Grid>

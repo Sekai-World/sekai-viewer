@@ -14,9 +14,9 @@ const MobileRowHeader: React.FC<{
   open: boolean;
   setOpen: (open: boolean) => void;
 }> = ({ rankingData, open, setOpen }) => (
-  <Grid item xs={12}>
+  <Grid size={12}>
     <Grid container alignItems="center" spacing={1}>
-      <Grid item xs={2} sm={1}>
+      <Grid size={{ xs: 2, sm: 1 }}>
         {!!rankingData.score && (
           <IconButton
             aria-label="expand row"
@@ -29,17 +29,17 @@ const MobileRowHeader: React.FC<{
       </Grid>
       {rankingData.userCheerfulCarnival &&
         rankingData.userCheerfulCarnival.eventId && (
-          <Grid item xs={1}>
+          <Grid size={1}>
             <CheerfulCarnivalTeamIcon
               eventId={rankingData.userCheerfulCarnival.eventId}
               teamId={rankingData.userCheerfulCarnival.cheerfulCarnivalTeamId}
             />
           </Grid>
         )}
-      <Grid item xs={3}>
+      <Grid size={3}>
         <Typography>{`# ${rankingData.rank}`}</Typography>
       </Grid>
-      <Grid item xs={4}>
+      <Grid size={4}>
         <Typography align="right">{rankingData.score} P</Typography>
       </Grid>
     </Grid>
@@ -50,10 +50,10 @@ const MobileUserInfo: React.FC<{
   rankingData: EventRankingResponse;
   cardExtra?: React.ReactNode;
 }> = ({ rankingData, cardExtra }) => (
-  <Grid item xs={12}>
+  <Grid size={12}>
     <Grid container alignItems="center" spacing={1}>
       {rankingData.userCard && (
-        <Grid item xs={3}>
+        <Grid size={3}>
           {cardExtra}
           <CardThumb
             cardId={rankingData.userCard.cardId}
@@ -63,9 +63,9 @@ const MobileUserInfo: React.FC<{
           />
         </Grid>
       )}
-      <Grid item xs={9}>
+      <Grid size={9}>
         <Grid container>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography variant="subtitle1" fontWeight="bold">
               {rankingData.userName}
             </Typography>
@@ -108,7 +108,7 @@ export const HistoryMobileRow: React.FC<{
           {rankingData.userProfile && (
             <Fragment>
               {rankingData.userProfile.honorId1 && (
-                <Grid item xs={4} sm={6}>
+                <Grid size={{ xs: 4, sm: 6 }}>
                   <DegreeImage
                     honorId={rankingData.userProfile.honorId1}
                     honorLevel={rankingData.userProfile.honorLevel1}
@@ -116,7 +116,7 @@ export const HistoryMobileRow: React.FC<{
                 </Grid>
               )}
               {rankingData.userProfile.honorId2 && (
-                <Grid item xs={4} sm={6}>
+                <Grid size={{ xs: 4, sm: 6 }}>
                   <DegreeImage
                     honorId={rankingData.userProfile.honorId2}
                     honorLevel={rankingData.userProfile.honorLevel2}
@@ -124,7 +124,7 @@ export const HistoryMobileRow: React.FC<{
                 </Grid>
               )}
               {rankingData.userProfile.honorId3 && (
-                <Grid item xs={4} sm={6}>
+                <Grid size={{ xs: 4, sm: 6 }}>
                   <DegreeImage
                     honorId={rankingData.userProfile.honorId3}
                     honorLevel={rankingData.userProfile.honorLevel3}
@@ -184,17 +184,17 @@ export const LiveMobileRow: React.FC<{
           open={open}
           setOpen={setOpen}
         />
-        <Grid item xs={12}>
+        <Grid size={12}>
           <Grid container>
             {!noPred && (
-              <Grid item xs={5}>
+              <Grid size={5}>
                 <Typography>
                   {t("event:rankingTable.head.prediction")}
                 </Typography>
               </Grid>
             )}
             {!noPred && (
-              <Grid item xs={4}>
+              <Grid size={4}>
                 <Typography align="right">{rankingPred || "N/A"} P</Typography>
               </Grid>
             )}
@@ -217,7 +217,7 @@ export const LiveMobileRow: React.FC<{
         {rankingData.userProfile && !rankingData.userProfileHonors && (
           <Grid container spacing={1}>
             {rankingData.userProfile.honorId1 && (
-              <Grid item xs={6} sm={6}>
+              <Grid size={{ xs: 6, sm: 6 }}>
                 <DegreeImage
                   honorId={rankingData.userProfile.honorId1}
                   honorLevel={rankingData.userProfile.honorLevel1}
@@ -225,7 +225,7 @@ export const LiveMobileRow: React.FC<{
               </Grid>
             )}
             {rankingData.userProfile.honorId2 && (
-              <Grid item xs={3} sm={6}>
+              <Grid size={{ xs: 3, sm: 6 }}>
                 <DegreeImage
                   honorId={rankingData.userProfile.honorId2}
                   honorLevel={rankingData.userProfile.honorLevel2}
@@ -234,7 +234,7 @@ export const LiveMobileRow: React.FC<{
               </Grid>
             )}
             {rankingData.userProfile.honorId3 && (
-              <Grid item xs={3} sm={6}>
+              <Grid size={{ xs: 3, sm: 6 }}>
                 <DegreeImage
                   honorId={rankingData.userProfile.honorId3}
                   honorLevel={rankingData.userProfile.honorLevel3}
@@ -247,7 +247,7 @@ export const LiveMobileRow: React.FC<{
         {rankingData.userProfile && rankingData.userProfileHonors && (
           <Grid container spacing={1}>
             {rankingData.userProfileHonors.map((honor, idx) => (
-              <Grid item xs={idx === 0 ? 6 : 3} sm={6} key={honor.honorId}>
+              <Grid key={honor.honorId} size={{ xs: idx === 0 ? 6 : 3, sm: 6 }}>
                 {honor.profileHonorType === "normal" ? (
                   <DegreeImage
                     honorId={honor.honorId}

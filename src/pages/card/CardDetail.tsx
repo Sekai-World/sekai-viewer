@@ -102,17 +102,11 @@ const SliderRow: React.FC<{
   max?: number;
   marks?: SliderProps["marks"];
 }> = ({ label, value, onChange, min, max, marks }) => (
-  <Grid
-    item
-    container
-    xs={12}
-    alignItems="center"
-    justifyContent="space-between"
-  >
-    <Grid item xs={12} md={2}>
+  <Grid container alignItems="center" justifyContent="space-between" size={12}>
+    <Grid size={{ xs: 12, md: 2 }}>
       <TypographyCaption>{label}</TypographyCaption>
     </Grid>
-    <Grid item xs={12} md={9}>
+    <Grid size={{ xs: 12, md: 9 }}>
       <BoxSliderContainer>
         <Slider
           value={value}
@@ -147,12 +141,12 @@ const CardEpisodePanel: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={2}>
+          <Grid size={2}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:releaseCondition")}
             </Typography>
           </Grid>
-          <Grid item xs={8} container justifyContent="flex-end">
+          <Grid container justifyContent="flex-end" size={8}>
             <ReleaseCondTrans
               releaseCondId={episode.releaseConditionId}
               originalProps={{ align: "right" }}
@@ -168,15 +162,15 @@ const CardEpisodePanel: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={2}>
+          <Grid size={2}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:releaseCosts")}
             </Typography>
           </Grid>
-          <Grid item xs={10}>
+          <Grid size={10}>
             <Grid container spacing={1} justifyContent="flex-end">
               {episode.costs.map((c, idx) => (
-                <Grid key={`episode-cost-${idx}`} item>
+                <Grid key={`episode-cost-${idx}`}>
                   <MaterialIcon
                     materialId={c.resourceId}
                     quantity={c.quantity}
@@ -195,17 +189,17 @@ const CardEpisodePanel: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={2}>
+          <Grid size={2}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:rewards")}
             </Typography>
           </Grid>
-          <Grid item xs={10}>
+          <Grid size={10}>
             <Grid container spacing={1} justifyContent="flex-end">
               {(
                 episode.rewardResourceBoxIds || [defaultRewardResourceBoxId]
               ).map((id) => (
-                <Grid key={`episode-reward-${id}`} item>
+                <Grid key={`episode-reward-${id}`}>
                   <ResourceBox
                     resourceBoxId={id}
                     resourceBoxPurpose="episode_reward"
@@ -225,12 +219,12 @@ const CardEpisodePanel: React.FC<{
           justifyContent="space-between"
           alignItems="center"
         >
-          <Grid item xs={8}>
+          <Grid size={8}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:storyReader")}
             </Typography>
           </Grid>
-          <Grid item container justifyContent="flex-end">
+          <Grid container justifyContent="flex-end">
             <LinkNoDecoration
               to={`/storyreader/cardStory/${characterId}/${cardId}/${episode.id}`}
             >
@@ -1040,12 +1034,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item>
+            <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:title")}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <ContentTrans
                 contentKey={`card_prefix:${card.id}`}
                 original={card.prefix}
@@ -1064,19 +1058,19 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item>
+                <Grid>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("card:gachaPhrase")}
                   </Typography>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <Grid
                     container
                     spacing={1}
                     alignItems="center"
                     justifyContent="flex-end"
                   >
-                    <Grid item>
+                    <Grid>
                       <ContentTrans
                         contentKey={`card_gacha_phrase:${card.id}`}
                         original={card.gachaPhrase}
@@ -1084,7 +1078,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                         translatedProps={{ align: "right" }}
                       />
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       <AudioPlayButton url={gachaPhraseUrl} />
                     </Grid>
                   </Grid>
@@ -1100,19 +1094,19 @@ const CardDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={3}>
+            <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("card:supplyType")}
               </Typography>
             </Grid>
-            <Grid item xs={8}>
+            <Grid size={8}>
               <Grid
                 container
                 spacing={1}
                 alignItems="center"
                 justifyContent="flex-end"
               >
-                <Grid item>
+                <Grid>
                   {t(`filter:card_supply.${cardSupplyType || "unknown"}`)}
                 </Grid>
               </Grid>
@@ -1126,12 +1120,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={3}>
+            <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:character")}
               </Typography>
             </Grid>
-            <Grid item xs={8}>
+            <Grid size={8}>
               <LinkNoDecoration to={"/chara/" + card.characterId}>
                 <Grid
                   container
@@ -1139,14 +1133,14 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   alignItems="center"
                   justifyContent="flex-end"
                 >
-                  <Grid item>
+                  <Grid>
                     <CharaNameTrans
                       characterId={card.characterId}
                       originalProps={{ align: "right" }}
                       translatedProps={{ align: "right" }}
                     />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <ImgRarityStar
                       src={charaIcons[`CharaIcon${card.characterId}`]}
                       alt={getCharaName(card.characterId)}
@@ -1164,12 +1158,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={3}>
+            <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:unit")}
               </Typography>
             </Grid>
-            <Grid item xs={8}>
+            <Grid size={8}>
               <LinkNoDecoration
                 to={"/unit/" + getCharaUnitName(card.characterId)}
               >
@@ -1179,7 +1173,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   alignItems="center"
                   justifyContent="flex-end"
                 >
-                  <Grid item>
+                  <Grid>
                     <ContentTrans
                       contentKey={`unit_profile:${getCharaUnitName(
                         card.characterId
@@ -1193,7 +1187,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                       translatedProps={{ align: "right" }}
                     />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <ImgRarityStar
                       src={getCharaUnitImage(card.characterId)}
                       alt={getCharaUnitName(card.characterId)}
@@ -1213,12 +1207,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={3}>
+                <Grid size={3}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:support_unit")}
                   </Typography>
                 </Grid>
-                <Grid item xs={8}>
+                <Grid size={8}>
                   <Link
                     to={"/unit/" + card.supportUnit}
                     style={{ textDecoration: "none" }}
@@ -1229,7 +1223,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                       alignItems="center"
                       justifyContent="flex-end"
                     >
-                      <Grid item>
+                      <Grid>
                         <ContentTrans
                           contentKey={`unit_profile:${card.supportUnit}.name`}
                           original={
@@ -1244,7 +1238,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                           translatedProps={{ align: "right" }}
                         />
                       </Grid>
-                      <Grid item>
+                      <Grid>
                         <ImgRarityStar
                           src={UnitLogoMiniMap[card.supportUnit]}
                           alt={card.supportUnit}
@@ -1264,19 +1258,19 @@ const CardDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={3}>
+            <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:attribute")}
               </Typography>
             </Grid>
-            <Grid item xs={8}>
+            <Grid size={8}>
               <Grid
                 container
                 spacing={1}
                 alignItems="center"
                 justifyContent="flex-end"
               >
-                <Grid item>
+                <Grid>
                   <Typography style={{ textTransform: "capitalize" }}>
                     {card.attr}
                   </Typography>
@@ -1292,7 +1286,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                         translatedProps={{ align: "right" }}
                       /> */}
                 </Grid>
-                <Grid item>
+                <Grid>
                   <ImgRarityStar
                     src={attrIconMap[card.attr]}
                     alt={card.attr}
@@ -1311,12 +1305,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item>
+                <Grid>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:event")}
                   </Typography>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <LinkNoDecoration to={`/event/${event.id}`}>
                     <ContentTrans
                       contentKey={`event_name:${event.id}`}
@@ -1385,12 +1379,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
             justifyContent="space-between"
             alignItems="center"
           >
-            <Grid item xs={8}>
+            <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:thumb")}
               </Typography>
             </Grid>
-            <Grid item xs={4}>
+            <Grid size={4}>
               <Grid
                 container
                 direction="row"
@@ -1398,12 +1392,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 spacing={2}
               >
                 {!isTrainedOnlyCard && (
-                  <Grid item xs={12} sm={6} md={5} lg={4}>
+                  <Grid size={{ xs: 12, sm: 6, md: 5, lg: 4 }}>
                     <CardThumb cardId={Number(cardId)} />
                   </Grid>
                 )}
                 {isTrainableCard && !isBirthdayCard && (
-                  <Grid item xs={12} sm={6} md={5} lg={4}>
+                  <Grid size={{ xs: 12, sm: 6, md: 5, lg: 4 }}>
                     <CardThumb cardId={Number(cardId)} trained />
                   </Grid>
                 )}
@@ -1420,19 +1414,19 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={8}>
+                <Grid size={8}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("card:specialCutIn")}
                   </Typography>
                 </Grid>
-                <Grid item xs={4}>
+                <Grid size={4}>
                   <Grid
                     container
                     direction="row"
                     justifyContent="flex-end"
                     spacing={2}
                   >
-                    <Grid item>
+                    <Grid>
                       <LinkNoDecoration to={`/music/${cardCutInMusic.id}`}>
                         <Typography>
                           {getTranslated(
@@ -1502,13 +1496,13 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={2}>
+                <Grid size={2}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("card:skillName")}{" "}
                     {!!card.specialTrainingSkillId && `(${t("card:normal")})`}
                   </Typography>
                 </Grid>
-                <Grid item xs={9}>
+                <Grid size={9}>
                   <ContentTrans
                     contentKey={`card_skill_name:${cardId}`}
                     original={card.cardSkillName}
@@ -1525,14 +1519,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={2}>
+                <Grid size={2}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("card:skillEffect")} ({t("card:normal")})
                   </Typography>
                 </Grid>
-                <Grid item xs={9}>
-                  {skillDesc}
-                </Grid>
+                <Grid size={9}>{skillDesc}</Grid>
               </Grid>
               <Divider style={{ margin: "1% 0" }} />
               {!!trainedSkill && (
@@ -1544,7 +1536,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     justifyContent="space-between"
                     alignItems="center"
                   >
-                    <Grid item xs={2}>
+                    <Grid size={2}>
                       <Typography
                         variant="subtitle1"
                         style={{ fontWeight: 600 }}
@@ -1552,7 +1544,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                         {t("card:skillName")} ({t("card:trained")})
                       </Typography>
                     </Grid>
-                    <Grid item xs={9}>
+                    <Grid size={9}>
                       <Typography align="right">
                         {card.specialTrainingSkillName}
                       </Typography>
@@ -1566,7 +1558,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     justifyContent="space-between"
                     alignItems="center"
                   >
-                    <Grid item xs={2}>
+                    <Grid size={2}>
                       <Typography
                         variant="subtitle1"
                         style={{ fontWeight: 600 }}
@@ -1576,9 +1568,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                           `(${t("card:trained")})`}
                       </Typography>
                     </Grid>
-                    <Grid item xs={9}>
-                      {trainedSkillDesc}
-                    </Grid>
+                    <Grid size={9}>{trainedSkillDesc}</Grid>
                   </Grid>
                   <Divider style={{ margin: "1% 0" }} />
                 </Fragment>
@@ -1610,12 +1600,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 justifyContent="space-between"
                 alignItems="center"
               >
-                <Grid item xs={2}>
+                <Grid size={2}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:cost")}
                   </Typography>
                 </Grid>
-                <Grid item xs={9} container justifyContent="flex-end">
+                <Grid container justifyContent="flex-end" size={9}>
                   {(() => {
                     const masterLesson = masterLessons.find(
                       (ml) => ml.masterRank === masterRank
@@ -1638,7 +1628,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     });
 
                     return filteredCosts.map((c, idx) => (
-                      <Grid key={`master-rank-cost-${idx}`} item>
+                      <Grid key={`master-rank-cost-${idx}`}>
                         <MaterialIcon
                           materialId={c.resourceId}
                           quantity={c.quantity}
@@ -1664,12 +1654,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   justifyContent="space-between"
                   alignItems="center"
                 >
-                  <Grid item xs={2}>
+                  <Grid size={2}>
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                       {t("common:rewards")}
                     </Typography>
                   </Grid>
-                  <Grid item xs={9}>
+                  <Grid size={9}>
                     <ResourceBox
                       resourceBoxId={
                         masterLessonRewards.find(
@@ -1727,18 +1717,17 @@ const CardDetail: React.FC<unknown> = observer(() => {
             />
             {!!cardEpisode.length && (
               <Grid
-                item
                 container
-                xs={12}
                 alignItems="center"
                 justifyContent="space-between"
+                size={12}
               >
-                <Grid item xs={12} md={2}>
+                <Grid size={{ xs: 12, md: 2 }}>
                   <TypographyCaption>{t("card:sideStory")}</TypographyCaption>
                 </Grid>
-                <Grid item container xs={12} md={9} spacing={1}>
+                <Grid container spacing={1} size={{ xs: 12, md: 9 }}>
                   {!!cardEpisode[0] && (
-                    <Grid item>
+                    <Grid>
                       <Chip
                         clickable
                         color={sideStory1Unlocked ? "primary" : "default"}
@@ -1748,7 +1737,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     </Grid>
                   )}
                   {!!cardEpisode[1] && (
-                    <Grid item>
+                    <Grid>
                       <Chip
                         clickable
                         color={sideStory2Unlocked ? "primary" : "default"}

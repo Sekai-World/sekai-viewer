@@ -87,27 +87,27 @@ const Support: React.FC<unknown> = () => {
                   {patrons
                     .filter((elem) => elem.tier === tier)
                     .map((patron) => (
-                      <Grid item xs={12} md={4} lg={3} key={patron.id}>
+                      <Grid key={patron.id} size={{ xs: 12, md: 4, lg: 3 }}>
                         <Grid container alignItems="center" spacing={1}>
-                          <Grid item>
+                          <Grid>
                             <Avatar
                               src={patron.avatarUrl}
                               alt={patron.name}
                             ></Avatar>
                           </Grid>
-                          <Grid item>
+                          <Grid>
                             <Typography>{patron.name}</Typography>
                           </Grid>
                         </Grid>
                       </Grid>
                     ))}
                   {!patrons.filter((elem) => elem.tier === tier).length && (
-                    <Grid item xs={12} md={4} lg={3}>
+                    <Grid size={{ xs: 12, md: 4, lg: 3 }}>
                       <Grid container alignItems="center" spacing={1}>
-                        <Grid item>
+                        <Grid>
                           <Avatar>NA</Avatar>
                         </Grid>
-                        <Grid item>
+                        <Grid>
                           <Typography>N/A</Typography>
                         </Grid>
                       </Grid>

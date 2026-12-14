@@ -69,9 +69,9 @@ const SortToggleBar: React.FC<SortToggleBarProps> = ({
   filterBadgeInvisible,
 }) => (
   <Grid container justifyContent="space-between">
-    <Grid item>
+    <Grid>
       <Grid container spacing={1} style={sortGroupStyle}>
-        <Grid item>
+        <Grid>
           <SortTypeToggleGroup
             value={sortType}
             onChange={(_, sort: "asc" | "desc" | null) => {
@@ -79,7 +79,7 @@ const SortToggleBar: React.FC<SortToggleBarProps> = ({
             }}
           />
         </Grid>
-        <Grid item>
+        <Grid>
           <ToggleButtonGroup
             size="medium"
             value={sortBy}
@@ -99,7 +99,7 @@ const SortToggleBar: React.FC<SortToggleBarProps> = ({
         </Grid>
       </Grid>
     </Grid>
-    <Grid item>
+    <Grid>
       <FilterToggleButton
         badgeInvisible={filterBadgeInvisible}
         selected={filterOpened}

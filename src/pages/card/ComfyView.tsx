@@ -25,15 +25,15 @@ const ComfyViewSkeleton = () => (
       rowSpacing={1}
       justifyContent="space-between"
     >
-      <Grid item container direction="row" spacing={1} justifyContent="center">
-        <Grid item xs={4}>
+      <Grid container direction="row" spacing={1} justifyContent="center">
+        <Grid size={4}>
           <SvgSkeleton variant="rectangular" />
         </Grid>
-        <Grid item xs={4}>
+        <Grid size={4}>
           <SvgSkeleton variant="rectangular" />
         </Grid>
       </Grid>
-      <Grid item>
+      <Grid>
         <Typography variant="body1">
           <Skeleton
             variant="text"
@@ -42,7 +42,7 @@ const ComfyViewSkeleton = () => (
           ></Skeleton>
         </Typography>
       </Grid>
-      <Grid item>
+      <Grid>
         <Typography variant="body2">
           <Skeleton
             variant="text"
@@ -83,27 +83,21 @@ const ComfyView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
           justifyContent="space-between"
           rowSpacing={1}
         >
-          <Grid
-            item
-            container
-            direction="row"
-            spacing={1}
-            justifyContent="center"
-          >
+          <Grid container direction="row" spacing={1} justifyContent="center">
             {!isTrainedOnlyCard && (
-              <Grid item xs={4}>
+              <Grid size={4}>
                 <CardThumb cardId={data.id} />
               </Grid>
             )}
             {isTrainableCard && (
-              <Grid item xs={4}>
+              <Grid size={4}>
                 <CardThumb cardId={data.id} trained />
               </Grid>
             )}
           </Grid>
-          <Grid item style={{ width: "100%" }}>
+          <Grid style={{ width: "100%" }}>
             <Grid container direction="column" rowSpacing={0.5}>
-              <Grid item>
+              <Grid>
                 <ContentTrans
                   contentKey={`card_prefix:${data.id}`}
                   original={data.prefix}
@@ -117,7 +111,7 @@ const ComfyView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
                   }}
                 />
               </Grid>
-              <Grid item>
+              <Grid>
                 <Typography
                   variant="body2"
                   align="center"

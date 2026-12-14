@@ -168,7 +168,7 @@ const TableMe: React.FC<Props> = observer(() => {
   return (
     <Fragment>
       <Grid container spacing={2}>
-        <Grid item>
+        <Grid>
           <FormControl>
             <InputLabel htmlFor="table-lang-filter">
               {t("filter:language.source")}
@@ -191,7 +191,7 @@ const TableMe: React.FC<Props> = observer(() => {
             </Select>
           </FormControl>
         </Grid>
-        <Grid item>
+        <Grid>
           <FormControl>
             <InputLabel htmlFor="table-lang-filter">
               {t("filter:language.target")}
@@ -237,7 +237,7 @@ const TableMe: React.FC<Props> = observer(() => {
       </div>
       <br />
       <Grid container spacing={2}>
-        <Grid item>
+        <Grid>
           {selectedWork?.isFin ? (
             <Button
               variant="contained"
@@ -279,7 +279,7 @@ const TableMe: React.FC<Props> = observer(() => {
           )}
         </Grid>
         {selectedWork?.isFin === false && (
-          <Grid item>
+          <Grid>
             <Button
               variant="contained"
               color="primary"

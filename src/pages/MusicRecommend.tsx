@@ -399,7 +399,7 @@ const MusicRecommend: React.FC<unknown> = () => {
                         {(selected as number[]).map((v) => {
                           const m = musics.find((music) => music.id === v);
                           return (
-                            <Grid item>
+                            <Grid>
                               <Chip
                                 key={v}
                                 label={getTranslated(
@@ -463,13 +463,13 @@ const MusicRecommend: React.FC<unknown> = () => {
             <StepLabel>{t("music_recommend:result.label")}</StepLabel>
             <StepContent>
               <Grid container direction="column" spacing={1}>
-                <Grid item>
+                <Grid>
                   <Alert severity="info">
                     {t("music_recommend:assumption")}
                   </Alert>
                 </Grid>
-                <Grid item container alignItems="center" spacing={1}>
-                  <Grid item>
+                <Grid container alignItems="center" spacing={1}>
+                  <Grid>
                     <Button
                       disabled={activeStep === 0}
                       onClick={() => setActiveStep((s) => s - 1)}
@@ -478,7 +478,7 @@ const MusicRecommend: React.FC<unknown> = () => {
                       {t("common:back")}
                     </Button>
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <FormControl variant="standard" size="small">
                       <InputLabel htmlFor="search-song-name">
                         Song Name
@@ -504,7 +504,7 @@ const MusicRecommend: React.FC<unknown> = () => {
                     </FormControl>
                   </Grid>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <div style={{ height: 650 }}>
                     <DataGrid
                       pagination

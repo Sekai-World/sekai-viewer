@@ -1,11 +1,11 @@
-import { Grid, GridProps, SxProps, Theme } from "@mui/material";
+import { Grid, SxProps, Theme } from "@mui/material";
 import React from "react";
 import TypographyCaption from "../styled/TypographyCaption";
 
 interface FilterRowProps {
   label: React.ReactNode;
-  labelMd?: GridProps["md"];
-  contentMd?: GridProps["md"];
+  labelMd?: number;
+  contentMd?: number;
   /** Sets `alignItems="center"` on the row. */
   alignCenter?: boolean;
   /** Sets `justifyContent="space-between"` on the row. */
@@ -31,19 +31,16 @@ const FilterRow: React.FC<FilterRowProps> = ({
   children,
 }) => (
   <Grid
-    item
     container
-    xs={12}
     alignItems={alignCenter ? "center" : undefined}
     justifyContent={spaceBetween ? "space-between" : undefined}
     spacing={1}
+    size={12}
   >
-    <Grid item xs={12} md={labelMd}>
+    <Grid size={{ xs: 12, md: labelMd }}>
       <TypographyCaption sx={labelSx}>{label}</TypographyCaption>
     </Grid>
-    <Grid item xs={12} md={contentMd}>
-      {children}
-    </Grid>
+    <Grid size={{ xs: 12, md: contentMd }}>{children}</Grid>
     {after}
   </Grid>
 );

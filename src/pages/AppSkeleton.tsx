@@ -2,7 +2,6 @@ import {
   useMediaQuery,
   CssBaseline,
   AppBar,
-  Hidden,
   IconButton,
   Toolbar,
   Typography,
@@ -137,7 +136,7 @@ const AppSkeletonInner: React.FC<{ theme: Theme }> = (props: {
             >
               <ArrowBackIos fontSize="inherit" />
             </IconButton>
-            <Hidden mdDown implementation="css">
+            <Box sx={{ display: { xs: "none", md: "block" } }}>
               <IconButton
                 color="inherit"
                 style={{ padding: ".6rem" }}
@@ -154,16 +153,16 @@ const AppSkeletonInner: React.FC<{ theme: Theme }> = (props: {
                   <AccountCircle fontSize="inherit" />
                 </IconButton>
               </Link>
-            </Hidden>
-            <Hidden mdUp implementation="css">
+            </Box>
+            <Box sx={{ display: { xs: "block", md: "none" } }}>
               <IconButton color="inherit" size="large">
                 <MoreVert />
               </IconButton>
-            </Hidden>
+            </Box>
           </Toolbar>
         </AppBar>
         <nav className="app-skeleton-inner-drawer">
-          <Hidden mdUp implementation="css">
+          <Box sx={{ display: { xs: "block", md: "none" } }}>
             <Drawer
               container={container}
               variant="temporary"
@@ -178,8 +177,8 @@ const AppSkeletonInner: React.FC<{ theme: Theme }> = (props: {
             >
               <DrawerContent />
             </Drawer>
-          </Hidden>
-          <Hidden mdDown implementation="css">
+          </Box>
+          <Box sx={{ display: { xs: "none", md: "block" } }}>
             <Drawer
               variant="permanent"
               open
@@ -189,7 +188,7 @@ const AppSkeletonInner: React.FC<{ theme: Theme }> = (props: {
             >
               <DrawerContent />
             </Drawer>
-          </Hidden>
+          </Box>
         </nav>
       </div>
     </Root>

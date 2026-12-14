@@ -49,7 +49,7 @@ const GridView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
       </CardMedia>
       <CardContent style={{ paddingBottom: "16px" }}>
         <Grid container direction="column" spacing={1}>
-          <Grid item>
+          <Grid>
             <ContentTrans
               contentKey={`card_prefix:${data.id}`}
               original={data.prefix}
@@ -61,7 +61,7 @@ const GridView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
               }}
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <Typography variant="body2" color="textSecondary">
               {getCharaName(data.characterId)}
             </Typography>

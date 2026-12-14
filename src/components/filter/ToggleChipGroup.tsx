@@ -35,7 +35,7 @@ function ToggleChipGroup<T extends string | number>({
       {options.map((option) => {
         const isSelected = selected.includes(option);
         return (
-          <Grid key={getKey(option)} item>
+          <Grid key={getKey(option)}>
             <Chip
               clickable
               color={isSelected ? "primary" : "default"}

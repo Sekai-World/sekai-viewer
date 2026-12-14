@@ -28,7 +28,7 @@ const GridView: React.FC<{ data?: AnnouncementModel }> = ({ data }) => {
           </CardContent>
           <CardContent>
             <Grid container spacing={1} alignItems="center">
-              <Grid item>
+              <Grid>
                 <Typography variant="subtitle2" color="textSecondary">
                   {t("announcement:category")}:{" "}
                   {t(`announcement:categoryName.${data.category}`)}
@@ -44,7 +44,7 @@ const GridView: React.FC<{ data?: AnnouncementModel }> = ({ data }) => {
                   }
                 />
               </Grid> */}
-              <Grid item>
+              <Grid>
                 <Typography variant="subtitle2" color="textSecondary">
                   {t("announcement:published_at")}:{" "}
                   {new Date(data.created_at).toLocaleString()}

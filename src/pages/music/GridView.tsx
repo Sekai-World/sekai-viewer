@@ -66,7 +66,7 @@ const GridView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
       ></CardMedia>
       <CardContent style={{ paddingBottom: "16px" }}>
         <Grid container direction="column" spacing={1}>
-          <Grid item>
+          <Grid>
             <ContentTrans
               contentKey={`music_titles:${data.id}`}
               original={data.title}
@@ -78,7 +78,7 @@ const GridView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
               }}
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <Typography variant="body2" color="textSecondary">
               {(data.categories ?? [])
                 .map((cat) =>

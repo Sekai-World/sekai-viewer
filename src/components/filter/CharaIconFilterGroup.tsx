@@ -22,7 +22,7 @@ const CharaIconFilterGroup: React.FC<CharaIconFilterGroupProps> = ({
   return (
     <Grid container spacing={1}>
       {(charas || []).map((chara) => (
-        <Grid key={"chara-filter-" + chara.id} item>
+        <Grid key={"chara-filter-" + chara.id}>
           <FilterIconButton
             title={getCharaName(chara.id)}
             alt={getCharaName(chara.id)}

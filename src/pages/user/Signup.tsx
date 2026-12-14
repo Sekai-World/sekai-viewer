@@ -108,7 +108,7 @@ const Signup: React.FC<unknown> = observer(() => {
         >
           {({ submitForm, isSubmitting, dirty, isValid, values }) => (
             <Grid container justifyContent="center">
-              <Grid item>
+              <Grid>
                 <Form>
                   <Field
                     component={TextField}
@@ -218,7 +218,7 @@ const Signup: React.FC<unknown> = observer(() => {
                   <br />
                   <input type="submit" style={{ display: "none" }} />
                   <Grid container alignItems="center" spacing={1}>
-                    <Grid item>
+                    <Grid>
                       <Button
                         variant="contained"
                         color="primary"
@@ -229,7 +229,7 @@ const Signup: React.FC<unknown> = observer(() => {
                       </Button>
                     </Grid>
                     {isSubmitting && (
-                      <Grid item>
+                      <Grid>
                         <CircularProgress size={24} />
                       </Grid>
                     )}

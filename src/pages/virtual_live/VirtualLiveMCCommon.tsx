@@ -98,16 +98,16 @@ export const MCCharacterSpawn: React.FC<{ data: CharacterSpawnEvent }> = ({
 
   return character ? (
     <Fragment>
-      <Grid item xs={12} md={4} lg={3}>
+      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
         <Chip
           label={getCharaName(character.id)}
           avatar={<Avatar src={charaIcons[`CharaIcon${character.id}`]} />}
         />
       </Grid>
-      <Grid item xs={6} md={1}>
+      <Grid size={{ xs: 6, md: 1 }}>
         <Image src={headThumbnail} bgColor="" />
       </Grid>
-      <Grid item xs={6} md={1}>
+      <Grid size={{ xs: 6, md: 1 }}>
         <Image src={bodyThumbnail} bgColor="" />
       </Grid>
     </Fragment>
@@ -144,13 +144,13 @@ export const MCCharacterUnspawn: React.FC<{ data: CharacterUnspawnEvent }> = ({
 
   return character ? (
     <Fragment>
-      <Grid item xs={12} md={4} lg={3}>
+      <Grid size={{ xs: 12, md: 4, lg: 3 }}>
         <Chip
           label={getCharaName(character.id)}
           avatar={<Avatar src={charaIcons[`CharaIcon${character.id}`]} />}
         />
       </Grid>
-      <Grid item xs={12} md={3}>
+      <Grid size={{ xs: 12, md: 3 }}>
         <Typography>{t("virtual_live:mc.character_unspawn")}</Typography>
       </Grid>
     </Fragment>
@@ -200,20 +200,20 @@ export const MCCharacterTalk: React.FC<{
 
   return character ? (
     <Fragment>
-      <Grid item xs={10} md={11}>
+      <Grid size={{ xs: 10, md: 11 }}>
         <Grid container spacing={1}>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Chip
               label={getCharaName(character.id)}
               avatar={<Avatar src={charaIcons[`CharaIcon${character.id}`]} />}
             />
           </Grid>
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography>{data.Serif}</Typography>
           </Grid>
         </Grid>
       </Grid>
-      <Grid item xs={2} md={1}>
+      <Grid size={{ xs: 2, md: 1 }}>
         <AudioPlayButton url={voiceUrl} />
       </Grid>
     </Fragment>

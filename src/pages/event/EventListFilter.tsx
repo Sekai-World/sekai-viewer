@@ -295,17 +295,16 @@ const EventListFilter: React.FC<{
       <PaperContainer>
         <Grid container direction="column" spacing={2}>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:title")}</TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <FormControl size="small">
                 <TextField
                   size="small"
@@ -320,20 +319,19 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:type")}</TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <Grid container spacing={1}>
                 {eventTypes.map((type, index) => (
-                  <Grid key={"event-type-filter-" + index} item>
+                  <Grid key={"event-type-filter-" + index}>
                     <Chip
                       clickable
                       color={
@@ -343,7 +341,7 @@ const EventListFilter: React.FC<{
                       }
                       label={
                         <Grid container>
-                          <Grid item>{t(type.label)}</Grid>
+                          <Grid>{t(type.label)}</Grid>
                         </Grid>
                       }
                       onClick={() =>
@@ -356,19 +354,18 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:startAt")}</TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <Grid container spacing={1}>
-                <Grid item xs={6} md={3}>
+                <Grid size={{ xs: 6, md: 3 }}>
                   <FormControl fullWidth>
                     <Select
                       value={startAtType}
@@ -393,7 +390,7 @@ const EventListFilter: React.FC<{
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid item xs={6} md={3}>
+                <Grid size={{ xs: 6, md: 3 }}>
                   <LocalizationProvider dateAdapter={AdapterDayjs}>
                     <DatePicker
                       defaultValue={startAt ? dayjs(startAt) : undefined}
@@ -407,19 +404,18 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>
                 {t("filter:event.unitType.caption")}
               </TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <FormControl size="small">
                 <RadioGroup row>
                   <FormControlLabel
@@ -463,22 +459,21 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:unit")}</TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <Grid container spacing={1}>
                 {(unitProfiles || [])
                   .sort((a, b) => a.seq - b.seq)
                   .map((unitProfile) => (
-                    <Grid key={"unit-profile-filter-" + unitProfile.unit} item>
+                    <Grid key={"unit-profile-filter-" + unitProfile.unit}>
                       <Tooltip
                         title={getTranslated(
                           `unit_profile:${unitProfile.unit}.name`,
@@ -511,17 +506,16 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("event:keyStory")}</TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <InclExclRadioGroup
                 value={isKeyEventStory}
                 onChange={setIsKeyEventStory}
@@ -529,19 +523,18 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>
                 {t("event:newlyWrittenSong")}
               </TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <InclExclRadioGroup
                 value={hasEventMusic}
                 onChange={setHasEventMusic}
@@ -549,20 +542,19 @@ const EventListFilter: React.FC<{
             </Grid>
           </Grid>
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             justifyContent="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("event:boostAttribute")}</TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <Grid container spacing={1}>
                 {["cute", "mysterious", "cool", "happy", "pure"].map((attr) => (
-                  <Grid key={"attr-filter-" + attr} item>
+                  <Grid key={"attr-filter-" + attr}>
                     <Tooltip title={capitalize(attr)} placement="top">
                       <IconButton
                         size="small"
@@ -584,22 +576,16 @@ const EventListFilter: React.FC<{
               </Grid>
             </Grid>
           </Grid>
-          <Grid
-            item
-            container
-            xs={12}
-            justifyContent="space-between"
-            spacing={1}
-          >
-            <Grid item xs={12} md={2}>
+          <Grid container justifyContent="space-between" spacing={1} size={12}>
+            <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption sx={{ paddingTop: "0.375em" }}>
                 {t("event:boostCharacters")}
               </TypographyCaption>
             </Grid>
-            <Grid item xs={12} md={10}>
+            <Grid size={{ xs: 12, md: 10 }}>
               <Grid container spacing={1}>
                 {(charas || []).map((chara) => (
-                  <Grid key={"chara-filter-" + chara.id} item>
+                  <Grid key={"chara-filter-" + chara.id}>
                     <Tooltip title={getCharaName(chara.id)} placement="top">
                       <IconButton
                         size="small"
@@ -627,19 +613,18 @@ const EventListFilter: React.FC<{
           </Grid>
           {eventBonusCharaId.some((charaId) => charaId >= 21) && (
             <Grid
-              item
               container
-              xs={12}
               alignItems="center"
               justifyContent="space-between"
               spacing={1}
+              size={12}
             >
-              <Grid item xs={12} md={2}>
+              <Grid size={{ xs: 12, md: 2 }}>
                 <TypographyCaption>
                   {t("common:support_unit")}
                 </TypographyCaption>
               </Grid>
-              <Grid item xs={12} md={10}>
+              <Grid size={{ xs: 12, md: 10 }}>
                 <Grid container spacing={1}>
                   {unitProfiles &&
                     [
@@ -649,7 +634,7 @@ const EventListFilter: React.FC<{
                       "school_refusal",
                       "light_sound",
                     ].map((supportUnit) => (
-                      <Grid key={"supportUnit-filter-" + supportUnit} item>
+                      <Grid key={"supportUnit-filter-" + supportUnit}>
                         <Tooltip
                           title={getTranslated(
                             `unit_profile:${supportUnit}.name`,
@@ -688,15 +673,14 @@ const EventListFilter: React.FC<{
             </Grid>
           )}
           <Grid
-            item
             container
-            xs={12}
             alignItems="center"
             // justify="space-between"
             spacing={1}
+            size={12}
           >
-            <Grid item xs={false} md={1}></Grid>
-            <Grid item>
+            <Grid size={{ xs: false, md: 1 }}></Grid>
+            <Grid>
               <Button
                 variant="contained"
                 color="primary"
@@ -706,7 +690,7 @@ const EventListFilter: React.FC<{
                 {t("filter:button.apply")}
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="secondary"
@@ -717,7 +701,7 @@ const EventListFilter: React.FC<{
                 {t("filter:button.resetChanges")}
               </Button>
             </Grid>
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="secondary"

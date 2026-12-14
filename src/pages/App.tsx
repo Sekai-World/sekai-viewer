@@ -94,6 +94,7 @@ import { useRootStore } from "../stores/root";
 import { observer } from "mobx-react-lite";
 import { IUserMetadata } from "../stores/user";
 import { fontFaceOverride, fontList } from "../utils/fonts";
+import { legacyGridCompat } from "../utils/legacyGridCompat";
 import BondsHonorList from "./honor/BondsHonorList";
 
 const CardList = lazy(() => import("./card/CardList"));
@@ -1112,13 +1113,13 @@ const AppInner = observer((props: { theme: Theme }) => {
             <Suspense
               fallback={
                 <Grid container direction="column" spacing={3}>
-                  <Grid item>
+                  <Grid>
                     <Skeleton variant="rectangular" width="30%" height={30} />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Skeleton variant="rectangular" width="90%" height={200} />
                   </Grid>
-                  <Grid item>
+                  <Grid>
                     <Skeleton variant="rectangular" width="90%" height={200} />
                   </Grid>
                 </Grid>
@@ -1295,6 +1296,7 @@ const App = observer(() => {
           MuiCssBaseline: {
             styleOverrides: fontFaceOverride,
           },
+          MuiGrid: legacyGridCompat,
         },
         palette: {
           mode:

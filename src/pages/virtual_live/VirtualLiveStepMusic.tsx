@@ -55,14 +55,14 @@ const VirtualLiveStepMusic: React.FC<{
             spacing={1}
             justifyContent="space-around"
           >
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center" spacing={1}>
-                <Grid item>
+                <Grid>
                   <Typography color="textSecondary">
                     {t("common:title")}
                   </Typography>
                 </Grid>
-                <Grid item>
+                <Grid>
                   <LinkNoDecoration to={`/music/${music.id}`}>
                     <ContentTrans
                       contentKey={"music_name:" + music.id}
@@ -72,21 +72,21 @@ const VirtualLiveStepMusic: React.FC<{
                 </Grid>
               </Grid>
             </Grid>
-            <Grid item>
+            <Grid>
               <Grid container alignItems="center" spacing={1}>
-                <Grid item>
+                <Grid>
                   <Typography color="textSecondary">
                     {t("music:vocal", { count: musicVocal.characters.length })}
                   </Typography>
                 </Grid>
                 {musicVocal.characters.map((chara) => (
-                  <Grid item key={chara.characterId}>
+                  <Grid key={chara.characterId}>
                     <CharaNameTrans characterId={chara.characterId} />
                   </Grid>
                 ))}
               </Grid>
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <AudioPlayer src={musicVocalURL} offset={music.fillerSec} />
             </Grid>
           </Grid>

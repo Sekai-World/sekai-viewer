@@ -3,6 +3,7 @@ import AudioPlayButton from "./AudioPlayButton";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { IIngameCutinCharacters } from "../../types";
 import { Grid } from "@mui/material";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 export interface CutInVoicePlayButtonProps {
   id?: number;
@@ -60,9 +61,9 @@ const CutInVoicePlayer: React.FC<CutInVoicePlayButtonProps> = ({
   }, [filteredVoices]);
 
   return (
-    <Grid container columnGap={4} rowGap={2}>
+    <Grid className={LEGACY_GRID_NON_ITEM} container columnGap={4} rowGap={2}>
       {voiceUrls.map((url, index) => (
-        <Grid item key={index}>
+        <Grid key={index}>
           <AudioPlayButton url={url} />
         </Grid>
       ))}

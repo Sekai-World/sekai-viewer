@@ -69,7 +69,7 @@ const StoryReaderLive2DSettings: React.FC<{
     <PaperContainer>
       <Stack spacing={1} direction="column">
         <Grid container sx={{ p: 0 }}>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
               alignItems="center"
@@ -87,7 +87,7 @@ const StoryReaderLive2DSettings: React.FC<{
               />
             </Stack>
           </Grid>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
               alignItems="center"
@@ -105,7 +105,7 @@ const StoryReaderLive2DSettings: React.FC<{
               />
             </Stack>
           </Grid>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
               alignItems="center"
@@ -123,7 +123,7 @@ const StoryReaderLive2DSettings: React.FC<{
               />
             </Stack>
           </Grid>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack direction="column" sx={{ padding: 1 }}>
               <Typography>
                 {t("story_reader_live2d:settings.bgm_volume")}
@@ -138,7 +138,7 @@ const StoryReaderLive2DSettings: React.FC<{
               </Stack>
             </Stack>
           </Grid>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack direction="column" sx={{ padding: 1 }}>
               <Typography>
                 {t("story_reader_live2d:settings.voice_volume")}
@@ -153,7 +153,7 @@ const StoryReaderLive2DSettings: React.FC<{
               </Stack>
             </Stack>
           </Grid>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack direction="column" sx={{ padding: 1 }}>
               <Typography>
                 {t("story_reader_live2d:settings.se_volume")}
@@ -168,7 +168,7 @@ const StoryReaderLive2DSettings: React.FC<{
               </Stack>
             </Stack>
           </Grid>
-          <Grid item xs={12} sm={6} md={6} lg={4} xl={3}>
+          <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
               alignItems="center"

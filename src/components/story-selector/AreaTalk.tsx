@@ -49,7 +49,7 @@ const AreaCard: React.FC<{
   areaSubName?: string;
 }> = ({ img, to, areaId, areaName, areaSubName }) => {
   return (
-    <Grid item xs={12} sm={6} md={3}>
+    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
       <LinkNoDecorationAlsoNoHover to={to}>
         <CardSelect>
           <Stack
@@ -136,7 +136,7 @@ const CharacterFilter: React.FC<{
         </Typography>
         <Grid container spacing={1}>
           {(charas || []).map((chara) => (
-            <Grid key={"chara-filter-" + chara.id} item>
+            <Grid key={"chara-filter-" + chara.id}>
               <Tooltip title={getCharaName(chara.id)} placement="top">
                 <IconButton
                   size="small"
@@ -285,12 +285,8 @@ const AreaTalk: React.FC<{
                       )
                       .map((actionSet) => (
                         <Grid
-                          item
-                          xs={6}
-                          sm={4}
-                          md={3}
-                          lg={2}
                           key={actionSet.id}
+                          size={{ xs: 6, sm: 4, md: 3, lg: 2 }}
                         >
                           <LinkNoDecorationAlsoNoHover
                             to={`${match?.url}/${actionSet.id}`}
@@ -307,7 +303,7 @@ const AreaTalk: React.FC<{
                                         return null;
                                       }
                                       return (
-                                        <Grid item key={charaId}>
+                                        <Grid key={charaId}>
                                           <Avatar
                                             src={
                                               charaIcons[

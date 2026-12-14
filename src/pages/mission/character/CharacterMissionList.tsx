@@ -114,7 +114,7 @@ const CharacterMissionList: React.FC<unknown> = () => {
         <Grid container spacing={1} justifyContent="center">
           {characterProfiles && characterProfiles.length ? (
             <Fragment>
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <FormControl style={{ width: "100%" }}>
                   <InputLabel id="select-chara-name">
                     {t("mission:select.charaName")}
@@ -138,7 +138,7 @@ const CharacterMissionList: React.FC<unknown> = () => {
           ) : null}
           {Object.values(CharacterMissionType).length ? (
             <Fragment>
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, md: 4 }}>
                 <FormControl style={{ width: "100%" }}>
                   <InputLabel id="select-chara-name">
                     {t("mission:type.caption")}

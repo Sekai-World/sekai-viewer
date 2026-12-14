@@ -106,7 +106,7 @@ const StorySelector: React.FC<{
             {Object.entries(catagory).map(([key, c]) => {
               if (c.disabled) {
                 return (
-                  <Grid item xs={12} sm={6} md={3} key={key}>
+                  <Grid key={key} size={{ xs: 12, sm: 6, md: 3 }}>
                     <Card>
                       <CardContent>
                         <Typography color="textSecondary">
@@ -118,7 +118,7 @@ const StorySelector: React.FC<{
                 );
               } else {
                 return (
-                  <Grid item xs={12} sm={6} md={3} key={key}>
+                  <Grid key={key} size={{ xs: 12, sm: 6, md: 3 }}>
                     <LinkNoDecorationAlsoNoHover to={`${path}${c.path}`}>
                       <CardSelect>
                         <CardContent>

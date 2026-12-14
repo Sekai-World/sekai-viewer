@@ -81,7 +81,7 @@ const GridView: React.FC<{
         />
         <CardContent style={{ paddingBottom: "16px" }}>
           <Grid container direction="column" spacing={1}>
-            <Grid item>
+            <Grid>
               <Typography
                 variant="subtitle1"
                 component="h2"
@@ -96,13 +96,13 @@ const GridView: React.FC<{
                 {data.name}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography variant="body2" color="textSecondary">
                 {genreName}
               </Typography>
             </Grid>
             {tagNames.length > 0 && (
-              <Grid item>
+              <Grid>
                 <Grid
                   container
                   spacing={0.5}
@@ -114,7 +114,7 @@ const GridView: React.FC<{
                   }}
                 >
                   {tagNames.map((tagName, index) => (
-                    <Grid item key={index}>
+                    <Grid key={index}>
                       <Chip
                         label={tagName}
                         size="small"

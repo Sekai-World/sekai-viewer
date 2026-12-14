@@ -71,7 +71,7 @@ const StatusSelect: React.FC<{
   yesLabel: string;
   noLabel: string;
 }> = ({ value, onChange, label, yesLabel, noLabel }) => (
-  <Grid item xs={12} md={3}>
+  <Grid size={{ xs: 12, md: 3 }}>
     <FormControl size="small" fullWidth>
       <Select
         value={value}
@@ -166,7 +166,7 @@ const MysekaiFixtureFilter: React.FC<MysekaiFixtureFilterProps> = ({
           {/* Main Filters */}
           <FilterRow label={t("mysekai:fixture.genre")}>
             <Grid container spacing={1}>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Autocomplete
                   size="small"
                   fullWidth
@@ -190,7 +190,7 @@ const MysekaiFixtureFilter: React.FC<MysekaiFixtureFilterProps> = ({
                   }
                 />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Autocomplete
                   size="small"
                   fullWidth

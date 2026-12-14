@@ -7,7 +7,6 @@ import {
   DialogTitle,
   Typography,
 } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
 import { IndexingProgress } from "../../../utils/graphRag/types";
 import { GraphRAGExport } from "../../../utils/graphRag/storage";
@@ -86,14 +85,14 @@ export function GraphRAGConfirmDialogs(p: Props) {
           <Button onClick={p.onCancelImport} disabled={p.isImportingGraph}>
             Cancel
           </Button>
-          <LoadingButton
+          <Button
             variant="contained"
             color="warning"
             loading={p.isImportingGraph}
             onClick={p.onConfirmImport}
           >
             Replace Graph
-          </LoadingButton>
+          </Button>
         </DialogActions>
       </Dialog>
       <Dialog
@@ -118,14 +117,14 @@ export function GraphRAGConfirmDialogs(p: Props) {
           <Button onClick={p.onCancelClear} disabled={p.isClearing}>
             Cancel
           </Button>
-          <LoadingButton
+          <Button
             variant="contained"
             color="error"
             loading={p.isClearing}
             onClick={p.onConfirmClear}
           >
             Clear Graph
-          </LoadingButton>
+          </Button>
         </DialogActions>
       </Dialog>
     </>

@@ -396,7 +396,7 @@ const EventTackerChapters: React.FC<{
                 (isMobile ? (
                   <Grid container spacing={1}>
                     {(isFullRank ? fullRank : critialRank).map((rank) => (
-                      <Grid key={rank} item xs={12}>
+                      <Grid key={rank} size={12}>
                         <LiveMobileRow
                           rankingData={
                             rtRanking.find((elem) => elem.rank === rank) || {
@@ -473,7 +473,7 @@ const EventTackerChapters: React.FC<{
                 (isMobile ? (
                   <Grid container spacing={1}>
                     {(isFullRank ? fullRank : critialRank).map((rank) => (
-                      <Grid key={rank} item xs={12}>
+                      <Grid key={rank} size={12}>
                         <HistoryMobileRow
                           rankingData={
                             historyRanking.find(
@@ -551,7 +551,7 @@ const EventTackerChapters: React.FC<{
                 (isMobile ? (
                   <Grid container spacing={1}>
                     {(isFullRank ? fullRank : critialRank).map((rank) => (
-                      <Grid key={rank} item xs={12}>
+                      <Grid key={rank} size={12}>
                         <LiveMobileRow
                           rankingData={
                             sliderTimeRanking.find(

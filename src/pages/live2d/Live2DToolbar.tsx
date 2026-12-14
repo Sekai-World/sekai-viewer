@@ -72,7 +72,7 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
 }) => (
   <Toolbar component={Paper} sx={{ width: "100%" }}>
     <Grid container spacing={1} alignItems="center">
-      <Grid item>
+      <Grid>
         <Tooltip title={t("live2d:tooltip.download")}>
           <IconButton onClick={onDownload} size="medium">
             <CloudDownload fontSize="inherit" />
@@ -108,9 +108,9 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
           </IconButton>
         </Tooltip>
       </Grid>
-      <Grid item>
+      <Grid>
         <Grid container spacing={1} alignItems="center">
-          <Grid item>
+          <Grid>
             <Autocomplete
               value={selectedMotion}
               onChange={(e, value) => onSelectedMotionChange(value)}
@@ -123,7 +123,7 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
               size="small"
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <Button
               disabled={!selectedMotion}
               variant="contained"
@@ -134,9 +134,9 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
           </Grid>
         </Grid>
       </Grid>
-      <Grid item>
+      <Grid>
         <Grid container spacing={1} alignItems="center">
-          <Grid item>
+          <Grid>
             <Autocomplete
               value={selectedExpression}
               onChange={(e, value) => onSelectedExpressionChange(value)}
@@ -149,7 +149,7 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
               size="small"
             />
           </Grid>
-          <Grid item>
+          <Grid>
             <Button
               disabled={!selectedExpression}
               variant="contained"
@@ -161,9 +161,9 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
         </Grid>
       </Grid>
       {!!coreModel && (
-        <Grid item>
+        <Grid>
           <Grid container spacing={1} alignItems="center">
-            <Grid item>
+            <Grid>
               <Autocomplete
                 value={selectedParameter}
                 onChange={(e, value) => onSelectedParameterChange(value)}
@@ -177,7 +177,7 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
               />
             </Grid>
           </Grid>
-          <Grid item>
+          <Grid>
             {!!selectedParameter && (
               <Slider
                 min={coreModel.getParameterMinimumValue(
@@ -202,9 +202,9 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
           </Grid>
         </Grid>
       )}
-      <Grid item>
+      <Grid>
         <Grid container spacing={1} alignItems="center">
-          <Grid item>
+          <Grid>
             <FormControlLabel
               control={
                 <Switch

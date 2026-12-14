@@ -172,7 +172,7 @@ const EventTrackerGraph: React.FC<{
             marginBottom: theme.spacing(2),
           })}
         >
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Paper variant={mobileTable ? "elevation" : "outlined"}>
               <ResponsiveContainer height={500}>
                 <LineChart data={chartData}>

@@ -12,7 +12,6 @@ import {
   OutlinedInput,
   InputAdornment,
 } from "@mui/material";
-import { LoadingButton } from "@mui/lab";
 import { Camera, RadioButtonChecked, FileDownload } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 
@@ -80,7 +79,11 @@ export const ChibiCaptureSetting: React.FC<{
   return (
     <Card variant="outlined" sx={{ marginTop: 1 }}>
       <Grid container alignItems="stretch" padding={1} spacing={1}>
-        <Grid item xs={12} sm={6} md="auto" display="flex" alignItems="stretch">
+        <Grid
+          display="flex"
+          alignItems="stretch"
+          size={{ xs: 12, sm: 6, md: "auto" }}
+        >
           <Button
             startIcon={<Camera />}
             variant="contained"
@@ -93,14 +96,11 @@ export const ChibiCaptureSetting: React.FC<{
         </Grid>
         {recordingLibStatus !== LibStatus.Loaded && (
           <Grid
-            item
-            xs={12}
-            sm={6}
-            md="auto"
             display="flex"
             alignItems="stretch"
+            size={{ xs: 12, sm: 6, md: "auto" }}
           >
-            <LoadingButton
+            <Button
               loading={recordingLibStatus === LibStatus.Loading}
               loadingPosition="start"
               startIcon={<FileDownload />}
@@ -109,17 +109,14 @@ export const ChibiCaptureSetting: React.FC<{
               fullWidth
             >
               <span>{t("chibi:init_lib")}</span>
-            </LoadingButton>
+            </Button>
           </Grid>
         )}
         {recordingLibStatus === LibStatus.Loaded && (
           <Grid
-            item
-            xs={12}
-            sm={6}
-            md="auto"
             display="flex"
             alignItems="stretch"
+            size={{ xs: 12, sm: 6, md: "auto" }}
           >
             <Button
               startIcon={<RadioButtonChecked />}
@@ -145,7 +142,7 @@ export const ChibiCaptureSetting: React.FC<{
       <Divider orientation="horizontal" />
       <Grid container alignItems="center" padding={1} spacing={1}>
         {recordingLibStatus !== LibStatus.Loaded && (
-          <Grid item xs>
+          <Grid size="grow">
             <Typography variant="body2" color="text.secondary">
               {t("chibi:init_lib_to_record")}
             </Typography>
@@ -153,13 +150,13 @@ export const ChibiCaptureSetting: React.FC<{
         )}
         {recordingLibStatus === LibStatus.Loaded && (
           <>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Typography>{t("chibi:record_settings")}</Typography>
             </Grid>
-            <Grid item xs>
+            <Grid size="grow">
               <Grid container spacing={1}>
                 {spineListLength >= 2 && (
-                  <Grid item xs sm="auto">
+                  <Grid size={{ xs: "grow", sm: "auto" }}>
                     <FormControl fullWidth size="small">
                       <InputLabel htmlFor="chibi-recording-length-input">
                         {t("chibi:input.length")}
@@ -186,7 +183,7 @@ export const ChibiCaptureSetting: React.FC<{
                     </FormControl>
                   </Grid>
                 )}
-                <Grid item xs="auto">
+                <Grid size="auto">
                   <FormControl fullWidth size="small">
                     <InputLabel id="chibi-recording-fps-select-label">
                       FPS
@@ -207,7 +204,7 @@ export const ChibiCaptureSetting: React.FC<{
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid item xs="auto">
+                <Grid size="auto">
                   <FormControl fullWidth size="small">
                     <InputLabel id="chibi-recording-dimension-select-label">
                       {t("chibi:input.dimension")}
@@ -228,7 +225,7 @@ export const ChibiCaptureSetting: React.FC<{
                     </Select>
                   </FormControl>
                 </Grid>
-                <Grid item xs="auto">
+                <Grid size="auto">
                   <FormControl fullWidth size="small">
                     <InputLabel id="chibi-recording-type-select-label">
                       {t("chibi:input.recording_type")}

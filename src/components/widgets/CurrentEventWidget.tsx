@@ -11,6 +11,7 @@ import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
 import TypographyHeader from "../styled/TypographyHeader";
 import ContainerContent from "../styled/ContainerContent";
+import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
 const CurrentEventWidget: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
@@ -31,12 +32,12 @@ const CurrentEventWidget: React.FC<unknown> = observer(() => {
   }, [currEvent, region]);
 
   return (
-    <Grid container>
+    <Grid className={LEGACY_GRID_NON_ITEM} container>
       <TypographyHeader>{t("common:ongoing_event")}</TypographyHeader>
       <ContainerContent>
         <Grid container spacing={2} justifyContent="center">
           {eventBanner ? (
-            <Grid item xs={12} sm={7}>
+            <Grid size={{ xs: 12, sm: 7 }}>
               <Link to={`/event/${currEvent?.eventId}`}>
                 <Image
                   src={eventBanner}
@@ -49,12 +50,12 @@ const CurrentEventWidget: React.FC<unknown> = observer(() => {
               </Link>
             </Grid>
           ) : error ? null : (
-            <Grid item xs={12} container justifyContent="center">
+            <Grid container justifyContent="center" size={12}>
               <Skeleton variant="rectangular" height={100} width={250} />
             </Grid>
           )}
           {currEvent && (
-            <Grid item xs={12} container justifyContent="center">
+            <Grid container justifyContent="center" size={12}>
               <Countdown endDate={new Date(currEvent.eventJson.aggregateAt)}>
                 <Typography variant="h4">{t("event:alreadyEnded")}</Typography>
               </Countdown>

@@ -65,7 +65,7 @@ const StarIcon: React.FC<{
   trained?: boolean;
 }> = ({ num, right = false, trained = false }) => (
   <Grid container justifyContent={right ? "flex-end" : "inherit"}>
-    <Grid item>
+    <Grid>
       {Array.from({ length: num }).map((_, idx) => (
         <img
           key={idx}
@@ -101,27 +101,27 @@ const RateSection: React.FC<{
   rates: number[];
 }> = ({ title, gachaRarityRates, rates }) => (
   <Fragment>
-    <Grid item xs={12}>
+    <Grid size={12}>
       <Grid
         container
         direction="row"
         justifyContent="space-between"
         alignItems="center"
       >
-        <Grid item xs={2} md={4}>
+        <Grid size={{ xs: 2, md: 4 }}>
           <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
             {title}
           </Typography>
         </Grid>
-        <Grid item xs={9} md={4}>
+        <Grid size={{ xs: 9, md: 4 }}>
           <Grid container direction="row" alignItems="flex-end" spacing={1}>
             {gachaRarityRates.map((rate, idx) => (
-              <Grid item xs={12} key={idx}>
+              <Grid key={idx} size={12}>
                 <Grid container alignItems="center">
-                  <Grid item xs={7}>
+                  <Grid size={7}>
                     {rate.cardRarityType === "rarity_birthday" ? (
                       <Grid container justifyContent="flex-end">
-                        <Grid item>
+                        <Grid>
                           <BirthdayIcon />
                         </Grid>
                       </Grid>
@@ -135,9 +135,9 @@ const RateSection: React.FC<{
                       />
                     )}
                   </Grid>
-                  <Grid item xs={5}>
+                  <Grid size={5}>
                     <Grid container justifyContent="flex-end">
-                      <Grid item>{rates[idx].toPrecision(3)} %</Grid>
+                      <Grid>{rates[idx].toPrecision(3)} %</Grid>
                     </Grid>
                   </Grid>
                 </Grid>
@@ -147,7 +147,7 @@ const RateSection: React.FC<{
         </Grid>
       </Grid>
     </Grid>
-    <Grid item xs={12}>
+    <Grid size={12}>
       <Divider style={{ margin: "1% 0" }} />
     </Grid>
   </Fragment>
@@ -624,10 +624,10 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
               </TabPanelPadding>
               <TabPanelPadding value="2">
                 <Grid container direction="row" spacing={1} alignItems="center">
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: 6 }}>
                     <Image src={gachaIcon} alt="logo" bgColor="" />
                   </Grid>
-                  <Grid item xs={12} md={6}>
+                  <Grid size={{ xs: 12, md: 6 }}>
                     <Image src={gachaBanner} alt="banner" bgColor="" />
                   </Grid>
                 </Grid>
@@ -637,7 +637,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
           {/* <Container style={{marginTop: '2%'}} maxWidth="md"> */}
           <Grid container direction="column">
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -650,7 +649,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -668,7 +666,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -683,7 +680,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -696,7 +692,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -713,7 +708,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             {gacha.gachaType === "ceil" && (
               <Fragment>
                 <Grid
-                  item
                   container
                   direction="row"
                   justifyContent="space-between"
@@ -728,7 +722,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
               </Fragment>
             )}
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -746,7 +739,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
             <Grid
-              item
               container
               direction="row"
               justifyContent="space-between"
@@ -786,7 +778,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
           <Grid container direction="row">
             {gacha.gachaPickups.length > 0 && (
               <Fragment>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Grid
                     container
                     wrap="nowrap"
@@ -811,24 +803,24 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
                     </Button>
                   </Grid>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Divider style={{ margin: "1% 0" }} />
                 </Grid>
               </Fragment>
             )}
             {gachaRarityRates.map((rate, idx) => (
               <Fragment key={idx}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Grid
                     container
                     wrap="nowrap"
                     justifyContent="space-between"
                     alignItems="center"
                   >
-                    <Grid item>
+                    <Grid>
                       {rate.cardRarityType === "rarity_birthday" ? (
                         <Grid container justifyContent="flex-end">
-                          <Grid item>
+                          <Grid>
                             <BirthdayIcon />
                           </Grid>
                         </Grid>
@@ -861,7 +853,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
                     </Button>
                   </Grid>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Divider style={{ margin: "1% 0" }} />
                 </Grid>
               </Fragment>
@@ -873,14 +865,14 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
           <Grid container direction="row">
             {gacha.gachaBehaviors.map((behavior) => (
               <Fragment key={behavior.id}>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Grid
                     container
                     wrap="nowrap"
                     justifyContent="space-between"
                     alignItems="center"
                   >
-                    <Grid item>
+                    <Grid>
                       <Typography
                         variant="subtitle1"
                         style={{ fontWeight: 600 }}
@@ -890,7 +882,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
                           : t("gacha:behavior." + behavior.gachaBehaviorType)}
                       </Typography>
                     </Grid>
-                    <Grid item>
+                    <Grid>
                       {!!behavior.costResourceType && (
                         <CommonMaterialIcon
                           materialName={behavior.costResourceType}
@@ -907,7 +899,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
                     </Grid>
                   </Grid>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <Divider style={{ margin: "1% 0" }} />
                 </Grid>
               </Fragment>
@@ -929,11 +921,11 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             alignItems="center"
           >
             {gacha.gachaBehaviors.map((behavior, idx) => (
-              <Grid item key={idx}>
+              <Grid key={idx}>
                 <Grid container spacing={1}>
-                  <Grid item xs={12}>
+                  <Grid size={12}>
                     <Grid container justifyContent="center">
-                      <Grid item>
+                      <Grid>
                         <Button
                           variant="contained"
                           color="primary"
@@ -960,7 +952,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
                 </Grid>
               </Grid>
             ))}
-            <Grid item>
+            <Grid>
               <Button
                 variant="contained"
                 color="secondary"
@@ -973,17 +965,17 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
           </Grid>
           <br />
           <Grid container spacing={1} justifyContent="center">
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("gacha:simulator.total")}: {statistic.spinCount}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("gacha:simulator.jewel")}: {statistic.cost.jewel}
               </Typography>
             </Grid>
-            <Grid item>
+            <Grid>
               <Typography>
                 {t("gacha:simulator.ticket")}: {statistic.cost.ticket}
               </Typography>
@@ -991,9 +983,9 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
           </Grid>
           <br />
           <Grid container spacing={1}>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <Grid container>
-                <Grid item xs={12}>
+                <Grid size={12}>
                   <TableContainer component={Paper}>
                     <Table size="small">
                       <TableHead>
@@ -1012,7 +1004,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
                               <TableCell>
                                 {rate.cardRarityType === "rarity_birthday" ? (
                                   <Grid container>
-                                    <Grid item>
+                                    <Grid>
                                       <BirthdayIcon />
                                     </Grid>
                                   </Grid>
@@ -1090,7 +1082,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
           <DialogContent>
             <Grid container spacing={1}>
               {gachaCards.map((cardId) => (
-                <Grid key={cardId} item xs={4} md={2}>
+                <Grid key={cardId} size={{ xs: 4, md: 2 }}>
                   <LinkNoDecoration to={"/card/" + cardId} target="_blank">
                     <Grid container direction="column">
                       <CardThumb cardId={cardId} />
