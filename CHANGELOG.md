@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.21.11](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.10...v1.21.11) (2026-12-14)
+
+### Bug Fixes
+
+* card import crashes on unmatched cards ([#736](https://github.com/Sekai-World/sekai-viewer/issues/736)) ([321278e](https://github.com/Sekai-World/sekai-viewer/commits/321278e0df2f5dd182460a370e323d194beb4d4b))
+* **live2d:** save screenshots as Blob for iOS Safari ([#742](https://github.com/Sekai-World/sekai-viewer/issues/742)) ([fda3c86](https://github.com/Sekai-World/sekai-viewer/commits/fda3c86f2408bfc2615dd3691a1a8a1eefe32606))
+* strip copy suffix from card story scenario ids ([#735](https://github.com/Sekai-World/sekai-viewer/issues/735)) ([3359007](https://github.com/Sekai-World/sekai-viewer/commits/3359007db06b027a0e7f943e6818e9ea1f7b3db5))
+
+### Refactors
+
+* **deps:** upgrade react-window to v2 and drop react-virtualized-auto-sizer ([#730](https://github.com/Sekai-World/sekai-viewer/issues/730)) ([0bff052](https://github.com/Sekai-World/sekai-viewer/commits/0bff052c77fe8c4b270efcfa45edd2b61fe4ecce))
+* extract shared detail rows and node detail blocks ([#740](https://github.com/Sekai-World/sekai-viewer/issues/740)) ([0933ec3](https://github.com/Sekai-World/sekai-viewer/commits/0933ec386dfab2c8f853abeded96610059852ad2))
+* extract shared filter components and dedupe repeated blocks ([#738](https://github.com/Sekai-World/sekai-viewer/issues/738)) ([924581d](https://github.com/Sekai-World/sekai-viewer/commits/924581d7ac0cd6039f9a1de846e16636b1da7414))
+
 ## [1.21.10](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.9...v1.21.10) (2026-12-13)
 
 ### Features
