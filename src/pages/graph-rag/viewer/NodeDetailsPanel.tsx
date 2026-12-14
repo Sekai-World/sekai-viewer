@@ -16,6 +16,8 @@ import {
   TextField,
   Tooltip,
   Typography,
+  type SxProps,
+  type Theme,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
@@ -23,7 +25,11 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import SearchIcon from "@mui/icons-material/Search";
 import SwapVertIcon from "@mui/icons-material/SwapVert";
 import TuneIcon from "@mui/icons-material/Tune";
-import { GraphEdge, GraphNode } from "../../../utils/graphRag/types";
+import {
+  EpisodeTag,
+  GraphEdge,
+  GraphNode,
+} from "../../../utils/graphRag/types";
 
 export interface NodeDetailsState {
   node: GraphNode;
@@ -74,6 +80,36 @@ const TranslatedNames: React.FC<{
     </Box>
   );
 };
+
+/** A bold label on its own line, then the text indented below it. */
+const LabeledText: React.FC<{ label: string; text: string }> = ({
+  label,
+  text,
+}) => (
+  <>
+    <Typography variant="body2" color="text.secondary" gutterBottom>
+      <strong>{label}:</strong>
+    </Typography>
+    <Typography
+      variant="caption"
+      display="block"
+      color="text.secondary"
+      sx={{ pl: 2, mb: 1 }}
+    >
+      {text}
+    </Typography>
+  </>
+);
+
+const EpisodeTags: React.FC<{ tags: EpisodeTag[]; sx?: SxProps<Theme> }> = ({
+  tags,
+  sx,
+}) =>
+  tags.length > 0 && (
+    <Typography variant="body2" color="text.secondary" gutterBottom sx={sx}>
+      <strong>Episodes:</strong> {tags.join(", ")}
+    </Typography>
+  );
 
 const OriginalNameVariants: React.FC<{ variants: string[] }> = ({
   variants,
@@ -286,22 +322,8 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
 
           {node.type === "event" && (
             <>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
-                <strong>Description:</strong>
-              </Typography>
-              <Typography
-                variant="caption"
-                display="block"
-                color="text.secondary"
-                sx={{ pl: 2, mb: 1 }}
-              >
-                {node.description}
-              </Typography>
-              {node.episodeTags.length > 0 && (
-                <Typography variant="body2" color="text.secondary" gutterBottom>
-                  <strong>Episodes:</strong> {node.episodeTags.join(", ")}
-                </Typography>
-              )}
+              <LabeledText label="Description" text={node.description} />
+              <EpisodeTags tags={node.episodeTags} />
             </>
           )}
 
@@ -313,61 +335,18 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
               <Typography variant="body2" color="text.secondary" gutterBottom>
                 <strong>Original Name:</strong> {node.originalName}
               </Typography>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
-                <strong>Description:</strong>
-              </Typography>
-              <Typography
-                variant="caption"
-                display="block"
-                color="text.secondary"
-                sx={{ pl: 2, mb: 1 }}
-              >
-                {node.description}
-              </Typography>
+              <LabeledText label="Description" text={node.description} />
               <TranslatedNames translatedNames={node.translatedNames} />
               <OriginalNameVariants variants={node.originalTextVariants} />
-              {node.episodeTags.length > 0 && (
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  gutterBottom
-                  sx={{ mt: 1 }}
-                >
-                  <strong>Episodes:</strong> {node.episodeTags.join(", ")}
-                </Typography>
-              )}
+              <EpisodeTags tags={node.episodeTags} sx={{ mt: 1 }} />
             </>
           )}
 
           {node.type === "fact" && (
             <>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
-                <strong>Statement:</strong>
-              </Typography>
-              <Typography
-                variant="caption"
-                display="block"
-                color="text.secondary"
-                sx={{ pl: 2, mb: 1 }}
-              >
-                {node.statement}
-              </Typography>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
-                <strong>Description:</strong>
-              </Typography>
-              <Typography
-                variant="caption"
-                display="block"
-                color="text.secondary"
-                sx={{ pl: 2, mb: 1 }}
-              >
-                {node.description}
-              </Typography>
-              {node.episodeTags.length > 0 && (
-                <Typography variant="body2" color="text.secondary" gutterBottom>
-                  <strong>Episodes:</strong> {node.episodeTags.join(", ")}
-                </Typography>
-              )}
+              <LabeledText label="Statement" text={node.statement} />
+              <LabeledText label="Description" text={node.description} />
+              <EpisodeTags tags={node.episodeTags} />
             </>
           )}
 
