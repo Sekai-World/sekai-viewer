@@ -122,6 +122,33 @@ describe("PixiStage", () => {
     expect(getByTestId("child").textContent).toBe("app");
   });
 
+  it("keeps its application when a Suspense boundary shows it again", async () => {
+    let suspend = false;
+    const pending = new Promise<void>(() => {});
+    function MaySuspend() {
+      if (suspend) throw pending;
+      return null;
+    }
+    const tree = () => (
+      <React.Suspense fallback={null}>
+        <PixiStage width={1} height={1}>
+          <Child />
+        </PixiStage>
+        <MaySuspend />
+      </React.Suspense>
+    );
+    const { rerender, getByTestId } = render(tree());
+    suspend = true;
+    rerender(tree());
+    suspend = false;
+    rerender(tree());
+    await Promise.resolve();
+
+    expect(pixiMocks.apps).toHaveLength(1);
+    expect(pixiMocks.log).not.toContain("destroy");
+    expect(getByTestId("child").textContent).toBe("app");
+  });
+
   it("runs children's layout cleanups before destroying the application", async () => {
     const { unmount } = render(
       <PixiStage width={1} height={1}>

@@ -43,9 +43,14 @@ const Live2dModel = forwardRef<
 >(({ modelData, onReady, x, y, scaleX, scaleY }, ref) => {
   const app = usePixiApp();
   const [model, setModel] = useState<Live2DModel<InternalModel>>();
-  useImperativeHandle(ref, () => model!, [model]);
+  useImperativeHandle(
+    ref,
+    () => (model ?? null) as Live2DModel<InternalModel>,
+    [model]
+  );
   useEffect(() => {
     let cancelled = false;
+    let loaded: Live2DModel<InternalModel> | undefined;
     const func = async () => {
       if (!modelData) {
         return;
@@ -60,6 +65,7 @@ const Live2dModel = forwardRef<
         _model.destroy(destroyOptions);
         return;
       }
+      loaded = _model;
       const internalModel = _model.internalModel;
       if (internalModel instanceof Cubism4InternalModel) {
         internalModel.coreModel.setOverwriteFlagForModelCullings(true);
@@ -75,13 +81,17 @@ const Live2dModel = forwardRef<
     return () => {
       cancelled = true;
       setModel(undefined);
+      // This load owns its model. On unmount this passive cleanup runs
+      // before the stage destroys its application.
+      loaded?.destroy(destroyOptions);
     };
   }, [modelData, onReady]);
 
-  // Layout effects, so the model is gone before the stage destroys its
-  // application. They live here and not in a child that mounts with the
-  // model: React Strict Mode replays the effects of newly mounted components,
-  // which would destroy a model that is still shown.
+  // Layout effects, as @pixi/react applied props and attached the model when
+  // it committed. They live here and not in a child that mounts with the
+  // model, whose effects React Strict Mode would replay. They only attach and
+  // detach the model, so a Suspense boundary hiding and showing the stage
+  // again puts the same model back.
   useLayoutEffect(() => {
     if (!model) return;
     model.x = x ?? 0;
@@ -93,7 +103,6 @@ const Live2dModel = forwardRef<
     app.stage.addChild(model);
     return () => {
       app.stage.removeChild(model);
-      model.destroy(destroyOptions);
     };
   }, [app, model]);
 

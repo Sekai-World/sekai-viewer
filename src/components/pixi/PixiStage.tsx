@@ -22,7 +22,8 @@ export function usePixiApp(): Application {
 /**
  * Logs an error thrown by the stage's children and stops rendering them,
  * leaving the rest of the page alone. `@pixi/react` rendered them in a React
- * root of their own, where an error had the same effect.
+ * root of their own: an error in their effects only unmounted that root,
+ * while a render error reached the page's error handling.
  */
 class PixiChildrenBoundary extends React.Component<
   { children?: React.ReactNode },
@@ -86,8 +87,10 @@ const PixiStage = forwardRef<PixiStageHandle, PixiStageProps>(
 
     // Created in a layout effect, as `@pixi/react` did in componentDidMount.
     useLayoutEffect(() => {
-      if (pendingDestroy.current) {
-        // React Strict Mode's simulated remount: keep the application.
+      if (appRef.current) {
+        // Mounted again without being destroyed, by React Strict Mode's
+        // simulated remount or by a Suspense boundary showing the stage
+        // again: keep the application.
         pendingDestroy.current = false;
         return;
       }

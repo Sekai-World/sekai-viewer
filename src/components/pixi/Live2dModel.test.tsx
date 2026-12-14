@@ -23,8 +23,11 @@ class FakeModel {
   };
   internalModel = {};
   destroyed = false;
+  parent: typeof l2dMocks.stage | null = null;
   constructor(readonly name: string) {}
   destroy(options: object) {
+    // As in PIXI, destroying detaches the object from its parent.
+    this.parent?.removeChild(this);
     this.destroyed = true;
     l2dMocks.log.push(`destroy ${this.name} ${JSON.stringify(options)}`);
   }
@@ -35,12 +38,16 @@ const l2dMocks = vi.hoisted(() => ({
   loads: [] as Array<{ data: unknown; resolve: (model: unknown) => void }>,
   stage: {
     children: [] as unknown[],
-    addChild(child: { name: string }) {
+    addChild(child: { name: string; parent: unknown }) {
       this.children.push(child);
+      child.parent = this;
       l2dMocks.log.push(`add ${child.name}`);
     },
-    removeChild(child: { name: string }) {
+    removeChild(child: { name: string; parent: unknown }) {
+      // As in PIXI, removing an object that is not a child does nothing.
+      if (!this.children.includes(child)) return;
       this.children = this.children.filter((c) => c !== child);
+      child.parent = null;
       l2dMocks.log.push(`remove ${child.name}`);
     },
   },
@@ -150,6 +157,35 @@ describe("Live2dModel", () => {
       "remove second",
       `destroy second ${destroyOptions}`,
     ]);
+  });
+
+  it("puts the same model back when a Suspense boundary shows it again", async () => {
+    let suspend = false;
+    const pending = new Promise<void>(() => {});
+    function MaySuspend() {
+      if (suspend) throw pending;
+      return null;
+    }
+    const tree = () => (
+      <React.Suspense fallback={null}>
+        <Live2dModel modelData={modelA} x={5} />
+        <MaySuspend />
+      </React.Suspense>
+    );
+    const { rerender } = render(tree());
+    const model = new FakeModel("m");
+    await finishLoad(0, model);
+
+    suspend = true;
+    rerender(tree());
+    expect(l2dMocks.stage.children).toEqual([]);
+    suspend = false;
+    rerender(tree());
+
+    expect(l2dMocks.stage.children).toEqual([model]);
+    expect(model.destroyed).toBe(false);
+    expect(model.x).toBe(5);
+    expect(l2dMocks.loads).toHaveLength(1);
   });
 
   it("sets the ref before it calls onReady", async () => {
