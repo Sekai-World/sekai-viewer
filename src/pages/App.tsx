@@ -80,10 +80,11 @@ import {
   Link,
   // LinkProps,
   Route,
-  Switch,
-  useHistory,
-  useRouteMatch,
-} from "react-router-dom";
+  Routes,
+  useMatch,
+  useNavigate,
+} from "react-router";
+import NumericParam from "../components/helpers/NumericParam";
 import ScrollTop from "../components/widgets/ScrollTop";
 // import Settings from "../components/Settings";
 import { SnackbarProvider } from "notistack";
@@ -181,10 +182,7 @@ function ListItemLink(
 ): React.ReactElement<IListItemLinkProps> {
   const { icon, text, to, isRedirection } = props;
   const { user } = useRootStore();
-  const match = useRouteMatch({
-    exact: to === "/",
-    path: to,
-  });
+  const match = useMatch({ path: to, end: to === "/" });
 
   const Root = useMemo(
     () =>
@@ -250,10 +248,7 @@ function ListItemWithChildren(props: {
   const { item } = props;
   const { user } = useRootStore();
 
-  const match = useRouteMatch({
-    exact: item.to === "/",
-    path: item.to,
-  });
+  const match = useMatch({ path: item.to, end: item.to === "/" });
 
   const [expansionState, setExpansionState] = useState(Boolean(match));
 
@@ -809,8 +804,7 @@ const DrawerContent: React.FC<{
 
 const AppInner = observer((props: { theme: Theme }) => {
   const { t } = useTranslation();
-  const history = useHistory();
-  const { goBack } = useHistory();
+  const navigate = useNavigate();
   const {
     user: { userinfo, setUserInfo, setMetadata },
     jwtToken,
@@ -970,7 +964,7 @@ const AppInner = observer((props: { theme: Theme }) => {
             </Typography>
             <IconButton
               color="inherit"
-              onClick={() => goBack()}
+              onClick={() => navigate(-1)}
               disableRipple
               style={{ padding: ".6rem" }}
               size="medium"
@@ -1020,7 +1014,7 @@ const AppInner = observer((props: { theme: Theme }) => {
             </Typography>
             <IconButton
               color="inherit"
-              onClick={() => goBack()}
+              onClick={() => navigate(-1)}
               disableRipple
               style={{ padding: ".6rem" }}
               size="medium"
@@ -1051,7 +1045,7 @@ const AppInner = observer((props: { theme: Theme }) => {
           <MenuItem
             onClick={() => {
               // setIsSettingsOpen(true);
-              history.push("/settings");
+              navigate("/settings");
               setMobileMenuOpen(false);
               setMobileMenuAnchorEl(null);
             }}
@@ -1063,7 +1057,7 @@ const AppInner = observer((props: { theme: Theme }) => {
           </MenuItem>
           <MenuItem
             onClick={() => {
-              history.push("/user");
+              navigate("/user");
               setMobileMenuOpen(false);
               setMobileMenuAnchorEl(null);
             }}
@@ -1113,158 +1107,112 @@ const AppInner = observer((props: { theme: Theme }) => {
             className="app-inner-drawer-toolbar"
             id="back-to-top-anchor"
           ></div>
-          <Switch>
-            <Suspense
-              fallback={
-                <ColumnGrid container spacing={3}>
-                  <Grid>
-                    <Skeleton variant="rectangular" width="30%" height={30} />
-                  </Grid>
-                  <Grid>
-                    <Skeleton variant="rectangular" width="90%" height={200} />
-                  </Grid>
-                  <Grid>
-                    <Skeleton variant="rectangular" width="90%" height={200} />
-                  </Grid>
-                </ColumnGrid>
-              }
-            >
-              <Route path="/" exact>
-                <HomeView />
-              </Route>
-              <Route path="/card" exact>
-                <CardList />
-              </Route>
-              <Route path="/card/:cardId(\d+)">
-                <CardDetail />
-              </Route>
-              <Route path="/music" exact>
-                <MusicList />
-              </Route>
-              <Route path="/music/:musicId(\d+)">
-                <MusicDetail />
-              </Route>
-              <Route path="/gacha" exact>
-                <GachaList />
-              </Route>
-              <Route path="/gacha/:gachaId">
-                <GachaDetail />
-              </Route>
-              <Route path="/event" exact>
-                <EventList />
-              </Route>
-              <Route path="/event/:eventId">
-                <EventDetail />
-              </Route>
-              <Route path="/stamp">
-                <StampList />
-              </Route>
-              <Route path="/comic">
-                <ComicList />
-              </Route>
-              <Route path="/chara" exact>
-                <MemberList />
-              </Route>
-              <Route path="/chara/:charaId">
-                <MemberDetail />
-              </Route>
-              <Route path="/unit/:unitId">
-                <UnitDetail />
-              </Route>
-              <Route path="/about" exact>
-                <About />
-              </Route>
-              <Route path="/support" exact>
-                <Support />
-              </Route>
-              <Route path="/music_recommend" exact>
-                <MusicRecommend />
-              </Route>
-              <Route path="/mysekai/fixture" exact>
-                <MysekaiFixtureList />
-              </Route>
-              <Route path="/mysekai/fixture/:id(\d+)">
-                <MysekaiFixtureDetail />
-              </Route>
-              <Route path="/event_calc" exact>
-                <EventPointCalc />
-              </Route>
-              <Route path="/storyreader">
-                <StoryReader />
-              </Route>
-              <Route path="/storyreader-live2d">
-                <StoryReaderLive2D />
-              </Route>
+          <Suspense
+            fallback={
+              <ColumnGrid container spacing={3}>
+                <Grid>
+                  <Skeleton variant="rectangular" width="30%" height={30} />
+                </Grid>
+                <Grid>
+                  <Skeleton variant="rectangular" width="90%" height={200} />
+                </Grid>
+                <Grid>
+                  <Skeleton variant="rectangular" width="90%" height={200} />
+                </Grid>
+              </ColumnGrid>
+            }
+          >
+            <Routes>
+              <Route path="/" element={<HomeView />} />
+              <Route path="/card" element={<CardList />} />
+              <Route
+                path="/card/:cardId/*"
+                element={
+                  <NumericParam name="cardId">
+                    <CardDetail />
+                  </NumericParam>
+                }
+              />
+              <Route path="/music" element={<MusicList />} />
+              <Route
+                path="/music/:musicId/*"
+                element={
+                  <NumericParam name="musicId">
+                    <MusicDetail />
+                  </NumericParam>
+                }
+              />
+              <Route path="/gacha" element={<GachaList />} />
+              <Route path="/gacha/:gachaId/*" element={<GachaDetail />} />
+              <Route path="/event" element={<EventList />} />
+              <Route path="/event/:eventId/*" element={<EventDetail />} />
+              <Route path="/stamp/*" element={<StampList />} />
+              <Route path="/comic/*" element={<ComicList />} />
+              <Route path="/chara" element={<MemberList />} />
+              <Route path="/chara/:charaId/*" element={<MemberDetail />} />
+              <Route path="/unit/:unitId/*" element={<UnitDetail />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/support" element={<Support />} />
+              <Route path="/music_recommend" element={<MusicRecommend />} />
+              <Route path="/mysekai/fixture" element={<MysekaiFixtureList />} />
+              <Route
+                path="/mysekai/fixture/:id/*"
+                element={
+                  <NumericParam name="id">
+                    <MysekaiFixtureDetail />
+                  </NumericParam>
+                }
+              />
+              <Route path="/event_calc" element={<EventPointCalc />} />
+              <Route path="/storyreader/*" element={<StoryReader />} />
+              <Route
+                path="/storyreader-live2d/*"
+                element={<StoryReaderLive2D />}
+              />
               {import.meta.env.DEV && (
-                <Route path="/asset-test">
-                  <AssetTest />
-                </Route>
+                <Route path="/asset-test/*" element={<AssetTest />} />
               )}
-              <Route path="/mission/title">
-                <TitleMissionList />
-              </Route>
-              <Route path="/mission/normal">
-                <NormalMissionList />
-              </Route>
-              <Route path="/mission/beginner">
-                <BeginnerMissionList />
-              </Route>
-              <Route path="/mission/character">
-                <CharacterMissionList />
-              </Route>
-              <Route path="/user">
-                <User />
-              </Route>
-              <Route path="/connect/:provider/redirect">
-                <Connect />
-              </Route>
-              <Route path="/eventtracker">
-                <EventTracker />
-              </Route>
-              <Route path="/announcement" exact>
-                <AnnouncementList />
-              </Route>
-              <Route path="/announcement/:id">
-                <AnnouncementDetail />
-              </Route>
-              <Route path="/l2d">
-                <Live2D />
-              </Route>
-              <Route path="/chibi">
-                <Chibi />
-              </Route>
-              <Route path="/virtual_live" exact>
-                <VirtualLiveList />
-              </Route>
-              <Route path="/virtual_live/:id">
-                <VirtualLiveDetail />
-              </Route>
-              <Route path="/translation" exact>
-                <TranslationPage />
-              </Route>
-              <Route path="/translation/:slug">
-                <TranslationEditor />
-              </Route>
-              <Route path="/honor/others">
-                <HonorList />
-              </Route>
-              <Route path="/honor/bonds">
-                <BondsHonorList />
-              </Route>
-              <Route path="/eventanalyzer">
-                <EventAnalyzer />
-              </Route>
-              <Route path="/music_meta">
-                <MusicMeta />
-              </Route>
-              <Route path="/settings">
-                <Settings />
-              </Route>
-              <Route path="/asset_viewer">
-                <AssetViewer />
-              </Route>
-            </Suspense>
-          </Switch>
+              <Route path="/mission/title/*" element={<TitleMissionList />} />
+              <Route path="/mission/normal/*" element={<NormalMissionList />} />
+              <Route
+                path="/mission/beginner/*"
+                element={<BeginnerMissionList />}
+              />
+              <Route
+                path="/mission/character/*"
+                element={<CharacterMissionList />}
+              />
+              <Route path="/user/*" element={<User />} />
+              <Route
+                path="/connect/:provider/redirect/*"
+                element={<Connect />}
+              />
+              <Route path="/eventtracker/*" element={<EventTracker />} />
+              <Route path="/announcement" element={<AnnouncementList />} />
+              <Route
+                path="/announcement/:id/*"
+                element={<AnnouncementDetail />}
+              />
+              <Route path="/l2d/*" element={<Live2D />} />
+              <Route path="/chibi/*" element={<Chibi />} />
+              <Route path="/virtual_live" element={<VirtualLiveList />} />
+              <Route
+                path="/virtual_live/:id/*"
+                element={<VirtualLiveDetail />}
+              />
+              <Route path="/translation" element={<TranslationPage />} />
+              <Route
+                path="/translation/:slug/*"
+                element={<TranslationEditor />}
+              />
+              <Route path="/honor/others/*" element={<HonorList />} />
+              <Route path="/honor/bonds/*" element={<BondsHonorList />} />
+              <Route path="/eventanalyzer/*" element={<EventAnalyzer />} />
+              <Route path="/music_meta/*" element={<MusicMeta />} />
+              <Route path="/settings/*" element={<Settings />} />
+              <Route path="/asset_viewer/*" element={<AssetViewer />} />
+            </Routes>
+          </Suspense>
         </Container>
         <ScrollTop>
           <Fab color="secondary" size="small" aria-label="scroll back to top">

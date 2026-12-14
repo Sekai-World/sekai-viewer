@@ -1,7 +1,7 @@
 import { Avatar, Divider, Grid, Paper, Typography } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useParams } from "react-router-dom";
+import { useParams } from "react-router";
 import Image from "../../components/helpers/Image";
 import { IGameCharaUnit, IVirtualLiveInfo } from "../../types.d";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
@@ -24,7 +24,7 @@ import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
 
 const VirtualLiveDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
-  const { id: virtualLiveId } = useParams<{ id: string }>();
+  const { id: virtualLiveId } = useParams() as { id: string };
   const { getTranslated } = useAssetI18n();
   const {
     settings: { contentTransMode },

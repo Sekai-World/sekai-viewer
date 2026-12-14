@@ -21,7 +21,7 @@ import {
 import { TabContext } from "@mui/lab";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import Viewer from "react-viewer";
 import {
   IGameChara,
@@ -449,7 +449,7 @@ const MemberHeadAccordion: React.FC<{
 };
 
 const MemberDetail: React.FC<unknown> = observer(() => {
-  const { charaId } = useParams<{ charaId: string }>();
+  const { charaId } = useParams() as { charaId: string };
   const { t } = useTranslation();
   const getCharaName = useCharaName();
   const { region } = useRootStore();

@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import React from "react";
-import { Link, LinkProps } from "react-router-dom";
+import { Link, LinkProps } from "react-router";
 
 const LinkNoDecoration = (props: LinkProps) => {
   return (

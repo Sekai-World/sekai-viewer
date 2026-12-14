@@ -5,7 +5,8 @@ import React, {
   useMemo,
   Fragment,
 } from "react";
-import { Route, Switch, useRouteMatch, Link } from "react-router-dom";
+import { Link, Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import Axios from "axios";
 
 import { useCachedData, getRemoteAssetURL, useLocalStorage } from "../../utils";
@@ -255,7 +256,7 @@ const MysekaiTalk: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { path } = useRouteMatch();
+  const path = useRouteBase();
   const [talks] = useCachedData<IMysekaiTalk>("mysekaiCharacterTalks");
   const [charas] = useCachedData<IGameChara>("gameCharacters");
   const [characterGroups] = useCachedData<IMysekaiGameCharacterUnitGroups>(
@@ -470,9 +471,9 @@ const MysekaiTalk: React.FC<{
     });
   }, [paginatedTalks, processedTalks]);
 
-  const leafMatch = useRouteMatch({
+  const leafMatch = useMatch({
     path: `${path}/:talkId`,
-    strict: true,
+    end: false,
   });
 
   useEffect(() => {
@@ -488,99 +489,102 @@ const MysekaiTalk: React.FC<{
   }, [leafMatch, onSetStory, region]);
 
   return (
-    <Switch>
-      <Route path={`${path}`} exact>
-        <Stack>
-          <CharacterFilter
-            selected={characterSelected}
-            onFilter={setCharacterSelected}
-            supportingUnitSelected={supportingUnitSelected}
-            onSupportingUnitFilter={setSupportingUnitSelected}
-          />
+    <Routes>
+      <Route
+        index
+        element={
+          <Stack>
+            <CharacterFilter
+              selected={characterSelected}
+              onFilter={setCharacterSelected}
+              supportingUnitSelected={supportingUnitSelected}
+              onSupportingUnitFilter={setSupportingUnitSelected}
+            />
 
-          <FixtureFilter value={fixtureFilter} onChange={setFixtureFilter} />
+            <FixtureFilter value={fixtureFilter} onChange={setFixtureFilter} />
 
-          {!talks || !characterGroups ? (
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent: "center",
-                py: 4,
-              }}
-            >
-              <CircularProgress />
-            </Box>
-          ) : (
-            <Fragment>
-              {totalPages > 1 && (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    mb: 2,
-                  }}
-                >
-                  <Pagination
-                    count={totalPages}
-                    page={currentPage}
-                    onChange={handlePageChange}
-                    color="primary"
-                    size="medium"
-                    hidePrevButton={true}
-                    hideNextButton={true}
-                    showFirstButton={false}
-                    showLastButton={false}
-                  />
-                </Box>
-              )}
+            {!talks || !characterGroups ? (
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  py: 4,
+                }}
+              >
+                <CircularProgress />
+              </Box>
+            ) : (
+              <Fragment>
+                {totalPages > 1 && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      mb: 2,
+                    }}
+                  >
+                    <Pagination
+                      count={totalPages}
+                      page={currentPage}
+                      onChange={handlePageChange}
+                      color="primary"
+                      size="medium"
+                      hidePrevButton={true}
+                      hideNextButton={true}
+                      showFirstButton={false}
+                      showLastButton={false}
+                    />
+                  </Box>
+                )}
 
-              <Grid className={LEGACY_GRID_NON_ITEM} container spacing={1}>
-                {currentPageProcessedTalks.map((talk) => (
-                  <TalkCard
-                    key={talk.id}
-                    talk={talk}
-                    to={`${path}/${talk.id}`}
-                  />
-                ))}
-
-                {/* Show loading cards while processing */}
-                {isLoadingTalks &&
-                  Array.from({
-                    length: Math.min(
-                      ITEMS_PER_PAGE - currentPageProcessedTalks.length,
-                      6
-                    ),
-                  }).map((_, index) => (
-                    <LoadingCard key={`loading-${index}`} />
+                <Grid className={LEGACY_GRID_NON_ITEM} container spacing={1}>
+                  {currentPageProcessedTalks.map((talk) => (
+                    <TalkCard
+                      key={talk.id}
+                      talk={talk}
+                      to={`${path}/${talk.id}`}
+                    />
                   ))}
-              </Grid>
 
-              {totalPages > 1 && (
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "center",
-                    mt: 3,
-                  }}
-                >
-                  <Pagination
-                    count={totalPages}
-                    page={currentPage}
-                    onChange={handlePageChange}
-                    color="primary"
-                    size="medium"
-                    hidePrevButton={true}
-                    hideNextButton={true}
-                    showFirstButton={false}
-                    showLastButton={false}
-                  />
-                </Box>
-              )}
-            </Fragment>
-          )}
-        </Stack>
-      </Route>
-    </Switch>
+                  {/* Show loading cards while processing */}
+                  {isLoadingTalks &&
+                    Array.from({
+                      length: Math.min(
+                        ITEMS_PER_PAGE - currentPageProcessedTalks.length,
+                        6
+                      ),
+                    }).map((_, index) => (
+                      <LoadingCard key={`loading-${index}`} />
+                    ))}
+                </Grid>
+
+                {totalPages > 1 && (
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "center",
+                      mt: 3,
+                    }}
+                  >
+                    <Pagination
+                      count={totalPages}
+                      page={currentPage}
+                      onChange={handlePageChange}
+                      color="primary"
+                      size="medium"
+                      hidePrevButton={true}
+                      hideNextButton={true}
+                      showFirstButton={false}
+                      showLastButton={false}
+                    />
+                  </Box>
+                )}
+              </Fragment>
+            )}
+          </Stack>
+        }
+      />
+    </Routes>
   );
 };
 

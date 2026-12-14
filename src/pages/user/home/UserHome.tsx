@@ -17,7 +17,7 @@ import { Field, Form, Formik } from "formik";
 import { Select, TextField } from "../../../components/helpers/FormikFields";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useHistory } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { useAlertSnackbar } from "../../../utils";
 import { useStrapi } from "../../../utils/apiClient";
 import { useRootStore } from "../../../stores/root";
@@ -29,7 +29,7 @@ const SekaiProfile = React.lazy(() => import("../sekai_profile/SekaiProfile"));
 
 const UserHome: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const {
     user: { userinfo, metadata, setMetadata },
     jwtToken,
@@ -180,7 +180,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                 <Button
                   onClick={() => {
                     logout();
-                    history.replace("/user/login");
+                    navigate("/user/login", { replace: true });
                   }}
                   variant="outlined"
                   color="secondary"

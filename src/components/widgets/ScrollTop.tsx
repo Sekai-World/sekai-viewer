@@ -1,6 +1,6 @@
 import { Box, useScrollTrigger, Zoom } from "@mui/material";
 import React, { useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 
 const ScrollTop: React.FC<
   React.PropsWithChildren<{

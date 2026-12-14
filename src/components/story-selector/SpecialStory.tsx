@@ -1,5 +1,7 @@
 import React, { useEffect } from "react";
-import { Route, Switch, useRouteMatch } from "react-router-dom";
+import { Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
+import WithRouteMatch from "./WithRouteMatch";
 
 import { useCachedData } from "../../utils";
 import { useRootStore } from "../../stores/root";
@@ -22,19 +24,19 @@ const SpecialStory: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { path } = useRouteMatch();
+  const path = useRouteBase();
   const [specialStories] = useCachedData<ISpecialStory>("specialStories");
   const { region } = useRootStore();
 
-  const leafMatch = useRouteMatch({
+  const leafMatch = useMatch({
     path: `${path}/:storyId/:episodeNo`,
-    strict: true,
+    end: false,
   });
   useEffect(() => {
     if (leafMatch) {
       onSetStory({
         storyType: "specialStory",
-        storyId: leafMatch.url,
+        storyId: leafMatch.pathname,
         region,
       });
     } else {
@@ -43,77 +45,85 @@ const SpecialStory: React.FC<{
   }, [leafMatch, onSetStory, region]);
 
   return (
-    <Switch>
-      <Route path={`${path}`} exact>
-        <Grid container spacing={1}>
-          {!!specialStories &&
-            specialStories
-              .slice()
-              .reverse()
-              .map((sp) => (
-                <Grid key={sp.id} size={{ xs: 12, sm: 6, md: 3 }}>
-                  <LinkNoDecorationAlsoNoHover to={`${path}/${sp.id}`}>
-                    <CardSelect>
-                      <CardContent>
-                        {/* <ContentTrans
-                        contentKey={`event_name:${ev.id}`}
-                        original={ev.name}
-                        originalProps={{ style: { overflow: "hidden" } }}
-                        translatedProps={{ style: { overflow: "hidden" } }}
-                      /> */}
-                        <Typography style={{ overflow: "hidden" }}>
-                          {sp.title}
-                        </Typography>
-                      </CardContent>
-                    </CardSelect>
-                  </LinkNoDecorationAlsoNoHover>
-                </Grid>
-              ))}
-        </Grid>
-      </Route>
-      <Route path={`${path}/:storyId`} exact>
-        {({ match }) => {
-          const storyId = match?.params.storyId;
-          if (storyId && specialStories) {
-            const chapter = specialStories.find(
-              (sp) => sp.id === Number(storyId)
-            );
-            if (chapter) {
-              return (
-                <Grid container spacing={1}>
-                  {chapter.episodes.map((episode) => (
-                    <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
-                      <LinkNoDecorationAlsoNoHover
-                        to={`${match?.url}/${episode.episodeNo}`}
-                      >
-                        <CardSelect>
-                          <CardContent>
-                            {/* <ContentTrans
-                            contentKey={`event_story_episode_title:${episode.eventStoryId}-${episode.episodeNo}`}
-                            original={episode.title}
-                            originalProps={{
-                              style: { overflow: "hidden" },
-                            }}
-                            translatedProps={{
-                              style: { overflow: "hidden" },
-                            }}
-                          /> */}
-                            <Typography style={{ overflow: "hidden" }}>
-                              {episode.title}
-                            </Typography>
-                          </CardContent>
-                        </CardSelect>
-                      </LinkNoDecorationAlsoNoHover>
+    <Routes>
+      <Route
+        index
+        element={
+          <Grid container spacing={1}>
+            {!!specialStories &&
+              specialStories
+                .slice()
+                .reverse()
+                .map((sp) => (
+                  <Grid key={sp.id} size={{ xs: 12, sm: 6, md: 3 }}>
+                    <LinkNoDecorationAlsoNoHover to={`${path}/${sp.id}`}>
+                      <CardSelect>
+                        <CardContent>
+                          {/* <ContentTrans
+                      contentKey={`event_name:${ev.id}`}
+                      original={ev.name}
+                      originalProps={{ style: { overflow: "hidden" } }}
+                      translatedProps={{ style: { overflow: "hidden" } }}
+                    /> */}
+                          <Typography style={{ overflow: "hidden" }}>
+                            {sp.title}
+                          </Typography>
+                        </CardContent>
+                      </CardSelect>
+                    </LinkNoDecorationAlsoNoHover>
+                  </Grid>
+                ))}
+          </Grid>
+        }
+      />
+      <Route
+        path=":storyId"
+        element={
+          <WithRouteMatch>
+            {(match) => {
+              const storyId = match?.params.storyId;
+              if (storyId && specialStories) {
+                const chapter = specialStories.find(
+                  (sp) => sp.id === Number(storyId)
+                );
+                if (chapter) {
+                  return (
+                    <Grid container spacing={1}>
+                      {chapter.episodes.map((episode) => (
+                        <Grid key={episode.id} size={{ xs: 12, sm: 6, md: 3 }}>
+                          <LinkNoDecorationAlsoNoHover
+                            to={`${match?.url}/${episode.episodeNo}`}
+                          >
+                            <CardSelect>
+                              <CardContent>
+                                {/* <ContentTrans
+                          contentKey={`event_story_episode_title:${episode.eventStoryId}-${episode.episodeNo}`}
+                          original={episode.title}
+                          originalProps={{
+                            style: { overflow: "hidden" },
+                          }}
+                          translatedProps={{
+                            style: { overflow: "hidden" },
+                          }}
+                        /> */}
+                                <Typography style={{ overflow: "hidden" }}>
+                                  {episode.title}
+                                </Typography>
+                              </CardContent>
+                            </CardSelect>
+                          </LinkNoDecorationAlsoNoHover>
+                        </Grid>
+                      ))}
                     </Grid>
-                  ))}
-                </Grid>
-              );
-            }
-          }
-          return null;
-        }}
-      </Route>
-    </Switch>
+                  );
+                }
+              }
+              return null;
+            }}
+          </WithRouteMatch>
+        }
+      />
+    </Routes>
   );
 };
 export default SpecialStory;

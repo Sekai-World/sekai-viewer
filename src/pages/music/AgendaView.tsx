@@ -2,7 +2,7 @@ import { Typography, Grid, Chip } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useRouteMatch } from "react-router-dom";
+import { useRouteBase } from "../../utils/useRouteBase";
 import {
   IMusicDifficultyInfo,
   IMusicInfo,
@@ -24,7 +24,7 @@ import SpoilerCard from "../../components/helpers/SpoilerCard";
 import ColumnGrid from "../../components/styled/ColumnGrid";
 
 const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
-  const { path } = useRouteMatch();
+  const path = useRouteBase();
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
   const { region } = useRootStore();

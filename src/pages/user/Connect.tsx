@@ -2,7 +2,7 @@ import { Grid, LinearProgress, Typography } from "@mui/material";
 import Axios from "axios";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useHistory, useLocation, useParams } from "react-router-dom";
+import { useNavigate, useLocation, useParams } from "react-router";
 import { useRootStore } from "../../stores/root";
 import { useStrapi } from "../../utils/apiClient";
 import { observer } from "mobx-react-lite";
@@ -12,12 +12,12 @@ import TypographyHeader from "../../components/styled/TypographyHeader";
 
 const Connect: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
-  const { provider } = useParams<{ provider: string }>();
+  const { provider } = useParams() as { provider: string };
   const {
     user: { setUserInfo, setToken, setMetadata },
   } = useRootStore();
   const location = useLocation();
-  const history = useHistory();
+  const navigate = useNavigate();
   const { getConnectCallback, getUserMetadataMe, postUpload } = useStrapi();
 
   const [progress, setProgress] = useState(0);
@@ -69,11 +69,13 @@ const Connect: React.FC<unknown> = observer(() => {
         // updateSekaiCardTeam(await getSekaiCardTeamMe(data.jwt));
         setProgress(100);
 
-        history.push("/user");
+        navigate("/user");
         localStorage.setItem("lastUserCheck", String(new Date().getTime()));
       } catch (error: unknown) {
         if ((error as { id: string }).id === "Auth.form.error.email.taken") {
-          history.replace(`/user/login?error=${t("auth:error.email_taken")}`);
+          navigate(`/user/login?error=${t("auth:error.email_taken")}`, {
+            replace: true,
+          });
         }
       }
     };

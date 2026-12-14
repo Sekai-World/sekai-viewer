@@ -1,7 +1,7 @@
 import { Typography, Grid } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React from "react";
-import { useRouteMatch } from "react-router-dom";
+import { useRouteBase } from "../../utils/useRouteBase";
 import { ICardInfo } from "../../types.d";
 import { useCharaName } from "../../utils/i18n";
 import { CardThumb } from "../../components/widgets/CardThumb";
@@ -15,7 +15,7 @@ import SpoilerCard from "../../components/helpers/SpoilerCard";
 import ColumnGrid from "../../components/styled/ColumnGrid";
 
 const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
-  const { path } = useRouteMatch();
+  const path = useRouteBase();
   const getCharaName = useCharaName();
 
   const { isTrainableCard, isTrainedOnlyCard } = useCardType(data);

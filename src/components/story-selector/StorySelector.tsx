@@ -1,6 +1,7 @@
 import React, { useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Route, Switch, useRouteMatch } from "react-router-dom";
+import { Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 
 import type { ServerRegion } from "../../types.d";
 
@@ -30,14 +31,13 @@ const StorySelector: React.FC<{
   }) => void;
 }> = ({ onSetStory }) => {
   const { t } = useTranslation();
-  const { path } = useRouteMatch();
+  const path = useRouteBase();
 
   const handleSetStory = onSetStory;
 
-  const rootMatch = useRouteMatch({
+  const rootMatch = useMatch({
     path: `${path}`,
-    strict: true,
-    exact: true,
+    end: true,
   });
   useEffect(() => {
     if (rootMatch) {
@@ -100,60 +100,70 @@ const StorySelector: React.FC<{
   return (
     <>
       <Path catagory={catagory} />
-      <Switch>
-        <Route path={`${path}`} exact>
-          <Grid container spacing={1}>
-            {Object.entries(catagory).map(([key, c]) => {
-              if (c.disabled) {
-                return (
-                  <Grid key={key} size={{ xs: 12, sm: 6, md: 3 }}>
-                    <Card>
-                      <CardContent>
-                        <Typography color="textSecondary">
-                          {c.breadcrumbName}
-                        </Typography>
-                      </CardContent>
-                    </Card>
-                  </Grid>
-                );
-              } else {
-                return (
-                  <Grid key={key} size={{ xs: 12, sm: 6, md: 3 }}>
-                    <LinkNoDecorationAlsoNoHover to={`${path}${c.path}`}>
-                      <CardSelect>
+      <Routes>
+        <Route
+          index
+          element={
+            <Grid container spacing={1}>
+              {Object.entries(catagory).map(([key, c]) => {
+                if (c.disabled) {
+                  return (
+                    <Grid key={key} size={{ xs: 12, sm: 6, md: 3 }}>
+                      <Card>
                         <CardContent>
-                          <Typography>{c.breadcrumbName}</Typography>
+                          <Typography color="textSecondary">
+                            {c.breadcrumbName}
+                          </Typography>
                         </CardContent>
-                      </CardSelect>
-                    </LinkNoDecorationAlsoNoHover>
-                  </Grid>
-                );
-              }
-            })}
-          </Grid>
-        </Route>
-        <Route path={`${path}/eventStory`}>
-          <EventStory onSetStory={handleSetStory} />
-        </Route>
-        <Route path={`${path}/unitStory`}>
-          <UnitStory onSetStory={handleSetStory} />
-        </Route>
-        <Route path={`${path}/charaStory`}>
-          <CharaStory onSetStory={handleSetStory} />
-        </Route>
-        <Route path={`${path}/cardStory`}>
-          <CardStory onSetStory={handleSetStory} />
-        </Route>
-        <Route path={`${path}/areaTalk`}>
-          <AreaTalk onSetStory={handleSetStory} />
-        </Route>
-        <Route path={`${path}/specialStory`}>
-          <SpecialStory onSetStory={handleSetStory} />
-        </Route>
-        <Route path={`${path}/mysekaiTalk`}>
-          <MysekaiTalk onSetStory={handleSetStory} />
-        </Route>
-      </Switch>
+                      </Card>
+                    </Grid>
+                  );
+                } else {
+                  return (
+                    <Grid key={key} size={{ xs: 12, sm: 6, md: 3 }}>
+                      <LinkNoDecorationAlsoNoHover to={`${path}${c.path}`}>
+                        <CardSelect>
+                          <CardContent>
+                            <Typography>{c.breadcrumbName}</Typography>
+                          </CardContent>
+                        </CardSelect>
+                      </LinkNoDecorationAlsoNoHover>
+                    </Grid>
+                  );
+                }
+              })}
+            </Grid>
+          }
+        />
+        <Route
+          path="eventStory/*"
+          element={<EventStory onSetStory={handleSetStory} />}
+        />
+        <Route
+          path="unitStory/*"
+          element={<UnitStory onSetStory={handleSetStory} />}
+        />
+        <Route
+          path="charaStory/*"
+          element={<CharaStory onSetStory={handleSetStory} />}
+        />
+        <Route
+          path="cardStory/*"
+          element={<CardStory onSetStory={handleSetStory} />}
+        />
+        <Route
+          path="areaTalk/*"
+          element={<AreaTalk onSetStory={handleSetStory} />}
+        />
+        <Route
+          path="specialStory/*"
+          element={<SpecialStory onSetStory={handleSetStory} />}
+        />
+        <Route
+          path="mysekaiTalk/*"
+          element={<MysekaiTalk onSetStory={handleSetStory} />}
+        />
+      </Routes>
     </>
   );
 };

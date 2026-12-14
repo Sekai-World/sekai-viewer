@@ -99,7 +99,7 @@ import {
 } from "./../types.d";
 import { fetchMusicCategories, mergeMusicCategories } from "./musicCategories";
 import { useAssetI18n } from "./i18n";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "react-router";
 import useSWR from "swr";
 import {
   OptionsObject,

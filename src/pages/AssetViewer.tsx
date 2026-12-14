@@ -38,7 +38,7 @@ import FileImage from "~icons/mdi/file-image";
 import FileVideo from "~icons/mdi/file-video";
 import FileMusic from "~icons/mdi/file-music";
 import DotsHorizontal from "~icons/mdi/dots-horizontal";
-import { useLocation, Link as RouterLink } from "react-router-dom";
+import { useLocation, Link as RouterLink } from "react-router";
 import { useToggle } from "../utils";
 import Image from "../components/helpers/Image";
 import {
@@ -334,7 +334,8 @@ const AssetListRow = ({
 const AssetViewer = () => {
   const { region } = useRootStore();
   const { t } = useTranslation();
-  const { pathname } = useLocation();
+  // React Router v5 decoded the pathname (decodeURI); v7 keeps it encoded.
+  const pathname = decodeURI(useLocation().pathname);
   const parser = useMemo(
     () =>
       new XMLParser({

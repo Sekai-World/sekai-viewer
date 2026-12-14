@@ -20,7 +20,7 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import Viewer from "react-viewer";
 import { ImageDecorator } from "react-viewer/lib/ViewerProps";
 
@@ -293,7 +293,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
   const [musics] = useMusics();
   const [cardSupplies] = useCachedData<ICardSupply>("cardSupplies");
 
-  const { cardId } = useParams<{ cardId: string }>();
+  const { cardId } = useParams() as { cardId: string };
 
   const [visible, setVisible] = useState<boolean>(false);
   const [activeIdx, setActiveIdx] = useState<number>(0);

@@ -2,7 +2,7 @@ import { Grid, Typography } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Image from "../helpers/Image";
 import { getRemoteAssetURL } from "../../utils";
 import { useCurrentEvent } from "../../utils/apiClient";

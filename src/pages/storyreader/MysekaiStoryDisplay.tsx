@@ -1,7 +1,7 @@
 import { LinearProgress, Box, Typography, Paper } from "@mui/material";
 import React, { useEffect, useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import Axios from "axios";
 import {
   useAlertSnackbar,

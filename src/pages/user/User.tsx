@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import React, { Fragment, lazy } from "react";
-import { Redirect, Route, Switch, useRouteMatch } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router";
 import { useRootStore } from "../../stores/root";
 // import useJwtAuth from "../../utils/jwt";
 // import { UserProvider } from "../../context";
@@ -17,35 +17,34 @@ const User: React.FC<unknown> = observer(() => {
     decodedToken,
     user: { userinfo },
   } = useRootStore();
-  const { path } = useRouteMatch();
 
   return (
     <Fragment>
-      <Switch>
-        <Route exact path={path}>
-          {!decodedToken || !jwtToken || !userinfo ? (
-            <Redirect to={`${path}/login`}></Redirect>
-          ) : (
-            !!userinfo && <UserHome />
-          )}
-        </Route>
-        <Route path={`${path}/login`}>
-          {!!decodedToken && !!userinfo && !!jwtToken ? (
-            <Redirect to="/user"></Redirect>
-          ) : (
-            <Login />
-          )}
-        </Route>
-        <Route exact path={`${path}/forgot`}>
-          <ResetPassword />
-        </Route>
-        <Route path={`${path}/forgot/callback`}>
-          <ResetPasswordCallback />
-        </Route>
-        <Route path={`${path}/confirmation`}>
-          <Confirmation />
-        </Route>
-      </Switch>
+      <Routes>
+        <Route
+          index
+          element={
+            !decodedToken || !jwtToken || !userinfo ? (
+              <Navigate to="/user/login" replace />
+            ) : (
+              !!userinfo && <UserHome />
+            )
+          }
+        />
+        <Route
+          path="login/*"
+          element={
+            !!decodedToken && !!userinfo && !!jwtToken ? (
+              <Navigate to="/user" replace />
+            ) : (
+              <Login />
+            )
+          }
+        />
+        <Route path="forgot" element={<ResetPassword />} />
+        <Route path="forgot/callback/*" element={<ResetPasswordCallback />} />
+        <Route path="confirmation/*" element={<Confirmation />} />
+      </Routes>
     </Fragment>
   );
 });

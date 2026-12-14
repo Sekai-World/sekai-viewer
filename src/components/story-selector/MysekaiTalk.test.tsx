@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter, Route } from "react-router-dom";
+import { MemoryRouter, Route, Routes } from "react-router";
 import Axios from "axios";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type {
@@ -90,16 +90,25 @@ function TalkHarness() {
 
   return (
     <MemoryRouter initialEntries={["/storyreader"]}>
-      <Route path="/storyreader">
-        <button
-          type="button"
-          onClick={() => setRevision((current) => current + 1)}
-          data-testid="parent-rerender"
-        >
-          rerender {revision}
-        </button>
-        <MysekaiTalk onSetStory={() => setStableValue((current) => current)} />
-      </Route>
+      <Routes>
+        <Route
+          path="/storyreader/*"
+          element={
+            <>
+              <button
+                type="button"
+                onClick={() => setRevision((current) => current + 1)}
+                data-testid="parent-rerender"
+              >
+                rerender {revision}
+              </button>
+              <MysekaiTalk
+                onSetStory={() => setStableValue((current) => current)}
+              />
+            </>
+          }
+        />
+      </Routes>
     </MemoryRouter>
   );
 }
@@ -148,5 +157,31 @@ describe("MysekaiTalk pagination", () => {
       document.querySelectorAll(".MuiPaginationItem-page.Mui-selected")
     ).toHaveLength(2);
     expect(Axios.get).toHaveBeenCalled();
+  });
+});
+
+describe("MysekaiTalk routing", () => {
+  it("reports the talk of a leaf URL, as with React Router v5", async () => {
+    // Inside a splat route, the level's base path must be the route's own
+    // path, not the whole URL; otherwise no leaf URL ever matches.
+    const onSetStory = vi.fn();
+    render(
+      <MemoryRouter initialEntries={["/storyreader/mysekaiTalk/55"]}>
+        <Routes>
+          <Route
+            path="/storyreader/mysekaiTalk/*"
+            element={<MysekaiTalk onSetStory={onSetStory} />}
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(onSetStory).toHaveBeenLastCalledWith({
+        storyType: "mysekaiTalk",
+        storyId: "55",
+        region: "jp",
+      });
+    });
   });
 });

@@ -12,7 +12,7 @@ import {
 import { TabContext } from "@mui/lab";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import Viewer from "react-viewer";
 import { ImageDecorator } from "react-viewer/lib/ViewerProps";
 import {
@@ -60,7 +60,7 @@ import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
 
 const EventDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
-  const { eventId } = useParams<{ eventId: string }>();
+  const { eventId } = useParams() as { eventId: string };
   const { getTranslated } = useAssetI18n();
   const {
     settings: { contentTransMode },
