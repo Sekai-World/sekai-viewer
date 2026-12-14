@@ -239,14 +239,16 @@ const Live2DView: React.FC<unknown> = () => {
         region,
         resolution: 4,
       });
-      app.renderer.extract
-        .image(imageThis, "image/png", 1.0)
-        .then((image: HTMLImageElement) => {
+      // Save a Blob, not a data: URL: iOS Safari silently drops downloads of
+      // large data: URLs, and a 4x render is large.
+      const canvas = app.renderer.extract.canvas(imageThis);
+      canvas.toBlob?.((blob: Blob | null) => {
+        if (blob)
           void saveFile(
-            image.src,
+            blob,
             `${modelName}-${new Date().toISOString().split("T", 1)[0]}.png`
           );
-        });
+      }, "image/png");
     }
   }, [live2dX, live2dY, modelName]);
 
