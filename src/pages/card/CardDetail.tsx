@@ -83,6 +83,7 @@ import CardMediaCardImg from "../../components/styled/CardMediaCardImg";
 import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import PaperContainer from "../../components/styled/PaperContainer";
 import TypographyCaption from "../../components/styled/TypographyCaption";
+import DetailRow from "../../components/blocks/DetailRow";
 
 const ImgRarityStar = styled("img")(({ theme }) => ({
   margin: theme.spacing(0, 0.25),
@@ -155,18 +156,7 @@ const CardEpisodePanel: React.FC<{
           </Grid>
         </Grid>
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Grid size={2}>
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:releaseCosts")}
-            </Typography>
-          </Grid>
+        <DetailRow label={t("common:releaseCosts")} labelSize={2}>
           <Grid size={10}>
             <Grid container spacing={1} justifyContent="flex-end">
               {episode.costs.map((c, idx) => (
@@ -180,20 +170,9 @@ const CardEpisodePanel: React.FC<{
               ))}
             </Grid>
           </Grid>
-        </Grid>
+        </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Grid size={2}>
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:rewards")}
-            </Typography>
-          </Grid>
+        <DetailRow label={t("common:rewards")} labelSize={2}>
           <Grid size={10}>
             <Grid container spacing={1} justifyContent="flex-end">
               {(
@@ -210,20 +189,9 @@ const CardEpisodePanel: React.FC<{
               ))}
             </Grid>
           </Grid>
-        </Grid>
+        </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
-        <Grid
-          container
-          direction="row"
-          wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
-        >
-          <Grid size={8}>
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:storyReader")}
-            </Typography>
-          </Grid>
+        <DetailRow label={t("common:storyReader")} labelSize={8}>
           <Grid container justifyContent="flex-end">
             <LinkNoDecoration
               to={`/storyreader/cardStory/${characterId}/${cardId}/${episode.id}`}
@@ -243,7 +211,7 @@ const CardEpisodePanel: React.FC<{
               </Grid>
             </LinkNoDecoration>
           </Grid>
-        </Grid>
+        </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
       </Grid>
     </TabPanelPadding>
@@ -321,6 +289,27 @@ const CardDetail: React.FC<unknown> = observer(() => {
     useCardType(card);
 
   const masterRankRewards = [0, 50, 100, 150, 200];
+
+  /** The card's value of one parameter at the chosen level, with bonuses. */
+  const paramPower = (card: IExtendCardInfo, param: 1 | 2 | 3) =>
+    (Array.isArray(card.cardParameters)
+      ? (card.cardParameters.find(
+          (elem) =>
+            elem.cardParameterType === `param${param}` &&
+            elem.cardLevel === cardLevel
+        )?.power ?? 0)
+      : card.cardParameters[`param${param}`][cardLevel - 1]) +
+    (cardLevel > card.maxNormalLevel
+      ? card[`specialTrainingPower${param}BonusFixed`]
+      : 0) +
+    (sideStory1Unlocked && cardEpisode[0]
+      ? cardEpisode[0][`power${param}BonusFixed`]
+      : 0) +
+    (sideStory2Unlocked && cardEpisode[1]
+      ? cardEpisode[1][`power${param}BonusFixed`]
+      : 0) +
+    masterRank *
+      masterRankRewards[cardRarityTypeToRarity[card.cardRarityType!]];
 
   const replaceSkillValue = useCallback(
     (skill: ISkillInfo, skillInfo: string, skillLevel: number) => {
@@ -1752,118 +1741,19 @@ const CardDetail: React.FC<unknown> = observer(() => {
           </Grid>
         </PaperContainer>
         <GridOut container direction="column">
-          <Grid
-            container
-            direction="row"
-            wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:performance")}
-            </Typography>
-            <Typography>
-              {(Array.isArray(card.cardParameters)
-                ? (card.cardParameters.find(
-                    (elem) =>
-                      elem.cardParameterType === "param1" &&
-                      elem.cardLevel === cardLevel
-                  )?.power ?? 0)
-                : card.cardParameters["param1"][cardLevel - 1]) +
-                (cardLevel > card.maxNormalLevel
-                  ? card.specialTrainingPower1BonusFixed
-                  : 0) +
-                (sideStory1Unlocked && cardEpisode[0]
-                  ? cardEpisode[0].power1BonusFixed
-                  : 0) +
-                (sideStory2Unlocked && cardEpisode[1]
-                  ? cardEpisode[1].power1BonusFixed
-                  : 0) +
-                masterRank *
-                  masterRankRewards[
-                    cardRarityTypeToRarity[card.cardRarityType!]
-                  ]}
-            </Typography>
-          </Grid>
+          <DetailRow label={t("common:performance")}>
+            <Typography>{paramPower(card, 1)}</Typography>
+          </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
-          <Grid
-            container
-            direction="row"
-            wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:technique")}
-            </Typography>
-            <Typography>
-              {(Array.isArray(card.cardParameters)
-                ? (card.cardParameters.find(
-                    (elem) =>
-                      elem.cardParameterType === "param2" &&
-                      elem.cardLevel === cardLevel
-                  )?.power ?? 0)
-                : card.cardParameters["param2"][cardLevel - 1]) +
-                (cardLevel > card.maxNormalLevel
-                  ? card.specialTrainingPower2BonusFixed
-                  : 0) +
-                (sideStory1Unlocked && cardEpisode[0]
-                  ? cardEpisode[0].power2BonusFixed
-                  : 0) +
-                (sideStory2Unlocked && cardEpisode[1]
-                  ? cardEpisode[1].power2BonusFixed
-                  : 0) +
-                masterRank *
-                  masterRankRewards[
-                    cardRarityTypeToRarity[card.cardRarityType!]
-                  ]}
-            </Typography>
-          </Grid>
+          <DetailRow label={t("common:technique")}>
+            <Typography>{paramPower(card, 2)}</Typography>
+          </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
-          <Grid
-            container
-            direction="row"
-            wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:stamina")}
-            </Typography>
-            <Typography>
-              {(Array.isArray(card.cardParameters)
-                ? (card.cardParameters.find(
-                    (elem) =>
-                      elem.cardParameterType === "param3" &&
-                      elem.cardLevel === cardLevel
-                  )?.power ?? 0)
-                : card.cardParameters["param3"][cardLevel - 1]) +
-                (cardLevel > card.maxNormalLevel
-                  ? card.specialTrainingPower3BonusFixed
-                  : 0) +
-                (sideStory1Unlocked && cardEpisode[0]
-                  ? cardEpisode[0].power3BonusFixed
-                  : 0) +
-                (sideStory2Unlocked && cardEpisode[1]
-                  ? cardEpisode[1].power3BonusFixed
-                  : 0) +
-                masterRank *
-                  masterRankRewards[
-                    cardRarityTypeToRarity[card.cardRarityType!]
-                  ]}
-            </Typography>
-          </Grid>
+          <DetailRow label={t("common:stamina")}>
+            <Typography>{paramPower(card, 3)}</Typography>
+          </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
-          <Grid
-            container
-            direction="row"
-            wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-              {t("common:power")}
-            </Typography>
+          <DetailRow label={t("common:power")}>
             <Typography>
               {(Array.isArray(card.cardParameters)
                 ? card.cardParameters
@@ -1893,7 +1783,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   ] *
                   3}
             </Typography>
-          </Grid>
+          </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
         </GridOut>
       </ContainerContent>

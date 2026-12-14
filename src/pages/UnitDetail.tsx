@@ -24,6 +24,7 @@ import TypographyHeader from "../components/styled/TypographyHeader";
 import ContainerContent from "../components/styled/ContainerContent";
 import GridOut from "../components/styled/GridOut";
 import LinkNoDecoration from "../components/styled/LinkNoDecoration";
+import DetailRow from "../components/blocks/DetailRow";
 
 const unitIdTagMap: { [key: string]: string } = {
   light_sound: "light_music_club",
@@ -157,18 +158,7 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             </Grid>
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
-          <Grid
-            container
-            direction="row"
-            wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
-          >
-            <Grid size={8}>
-              <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
-                {t("member:scenario")}
-              </Typography>
-            </Grid>
+          <DetailRow label={t("member:scenario")} labelSize={8}>
             <Grid container justifyContent="flex-end">
               <LinkNoDecoration to={`/storyreader/unitStory/${unit.unit}`}>
                 <Grid container alignItems="center">
@@ -176,7 +166,7 @@ const UnitDetail: React.FC<unknown> = observer(() => {
                 </Grid>
               </LinkNoDecoration>
             </Grid>
-          </Grid>
+          </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
         </GridOut>
       </ContainerContent>
