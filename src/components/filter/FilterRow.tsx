@@ -6,9 +6,9 @@ interface FilterRowProps {
   label: React.ReactNode;
   labelMd?: number;
   contentMd?: number;
-  /** Sets `alignItems="center"` on the row. */
+  /** Sets `alignItems: "center"` on the row. */
   alignCenter?: boolean;
-  /** Sets `justifyContent="space-between"` on the row. */
+  /** Sets `justifyContent: "space-between"` on the row. */
   spaceBetween?: boolean;
   labelSx?: SxProps<Theme>;
   /** Extra nodes rendered inside the row, after the content column. */

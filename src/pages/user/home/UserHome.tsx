@@ -262,6 +262,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                               component={TextField}
                               name="nickname"
                               type="text"
+                              // label={t("auth:profile.nickname")}
                               slotProps={{
                                 input: {
                                   endAdornment: (

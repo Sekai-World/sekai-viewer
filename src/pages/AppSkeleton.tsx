@@ -201,6 +201,10 @@ const AppSkeleton = () => {
   const theme = useMemo(
     () =>
       createTheme({
+        components: {
+          // MUI v9 narrowed the default from 56px to 36px.
+          MuiListItemIcon: { styleOverrides: { root: { minWidth: 56 } } },
+        },
         palette: {
           mode: preferDarkMode ? "dark" : "light",
           // primary: {

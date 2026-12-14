@@ -16,6 +16,7 @@ import { OpenInNew, Search } from "@mui/icons-material";
 import React, { Fragment, useEffect } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useStickyRowSelection } from "../../utils/useStickyRowSelection";
 import { IMusicDifficultyInfo, IMusicMeta } from "../../types.d";
 import {
   addDataToMusicMeta,
@@ -50,6 +51,7 @@ const MusicMeta = () => {
       sort: "asc",
     },
   ]);
+  const rowSelection = useStickyRowSelection();
   const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
     page: 1,
     pageSize: 20,
@@ -207,6 +209,7 @@ const MusicMeta = () => {
               onPaginationModelChange={(model) => setPaginationModel(model)}
               pageSizeOptions={[10, 20, 50, 100]}
               pagination
+              {...rowSelection}
             />
           </Grid>
         </ColumnGrid>

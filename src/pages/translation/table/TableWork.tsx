@@ -20,6 +20,7 @@ import { Link } from "react-router-dom";
 import { useRootStore } from "../../../stores/root";
 import { LanguageModel, TranslationModel } from "../../../strapi-model";
 import { useStrapi } from "../../../utils/apiClient";
+import { useStickyRowSelection } from "../../../utils/useStickyRowSelection";
 import { observer } from "mobx-react-lite";
 import LinkNoDecoration from "../../../components/styled/LinkNoDecoration";
 
@@ -46,6 +47,11 @@ const TableMe: React.FC<Props> = observer(() => {
   });
   const [loading, setLoading] = useState(false);
   const [selectedWork, setSelectedWork] = useState<TranslationModel>();
+  const rowSelection = useStickyRowSelection((param, { api }) =>
+    setSelectedWork(
+      api!.getCellValue([...param.ids][0], "data") as TranslationModel
+    )
+  );
   const [selectedSourceLanguage, setSelectedSourceLanguage] = useState(0);
   const [selectedTargetLanguage, setSelectedTargetLanguage] = useState(0);
 
@@ -227,11 +233,7 @@ const TableMe: React.FC<Props> = observer(() => {
           onPaginationModelChange={(model) => setPaginationModel(model)}
           loading={loading}
           rowHeight={45}
-          onRowSelectionModelChange={(param, { api }) =>
-            setSelectedWork(
-              api!.getCellValue([...param.ids][0], "data") as TranslationModel
-            )
-          }
+          {...rowSelection}
           disableColumnFilter
         />
       </div>
