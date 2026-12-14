@@ -27,7 +27,13 @@ const SnippetLayout: React.FC<{
   children?: React.ReactNode;
 }> = ({ icon, contentXs, label, audioUrl, children }) => (
   <CardStyled>
-    <Grid container alignItems="center" spacing={1}>
+    <Grid
+      container
+      spacing={1}
+      sx={{
+        alignItems: "center",
+      }}
+    >
       <Grid size={{ xs: 3, md: 2, lg: 1 }}>{icon}</Grid>
       <Grid size={{ xs: contentXs, md: 9, lg: 10 }}>
         <Grid container spacing={1}>
@@ -55,7 +61,12 @@ export const Talk: React.FC<{
   return (
     <SnippetLayout
       icon={
-        <Grid container justifyContent="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           <Avatar src={charaIcons[`CharaIcon${characterId}` as "CharaIcon1"]} />
         </Grid>
       }
@@ -191,7 +202,12 @@ export const MysekaiTalk: React.FC<{
   return (
     <SnippetLayout
       icon={
-        <Grid container justifyContent="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           <img
             src={chibiIcons[`ChibiIcon${characterId}` as "ChibiIcon1"]}
             alt={characterName}

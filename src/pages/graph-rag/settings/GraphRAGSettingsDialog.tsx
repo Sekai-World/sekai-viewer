@@ -361,10 +361,12 @@ export const GraphRAGSettingsDialog = observer(
           onClose={onClose}
           maxWidth="sm"
           fullWidth
-          PaperProps={{
-            sx: {
-              borderRadius: 3,
-              maxHeight: "90vh",
+          slotProps={{
+            paper: {
+              sx: {
+                borderRadius: 3,
+                maxHeight: "90vh",
+              },
             },
           }}
         >
@@ -390,7 +392,12 @@ export const GraphRAGSettingsDialog = observer(
               <Typography variant="h6" component="div" sx={{ lineHeight: 1.2 }}>
                 Knowledge Graph
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 Give translations context about characters and events
               </Typography>
             </Box>
@@ -419,15 +426,27 @@ export const GraphRAGSettingsDialog = observer(
                       checked={enableGraphRAG}
                       onChange={(_, v) => setEnableGraphRAG(v)}
                       sx={{ mt: -0.5 }}
-                      inputProps={{ "aria-label": "Enable Graph RAG" }}
+                      slotProps={{
+                        input: { "aria-label": "Enable Graph RAG" },
+                      }}
                     />
                   }
                   label={
                     <Box sx={{ pr: 2 }}>
-                      <Typography variant="subtitle2" fontWeight={600}>
+                      <Typography
+                        variant="subtitle2"
+                        sx={{
+                          fontWeight: 600,
+                        }}
+                      >
                         Enable Graph RAG
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: "text.secondary",
+                        }}
+                      >
                         Enhance translations with character relationships, past
                         events, and terminology.
                       </Typography>
@@ -463,23 +482,37 @@ export const GraphRAGSettingsDialog = observer(
                     <Stack
                       direction={{ xs: "column", sm: "row" }}
                       spacing={2}
-                      alignItems={{ xs: "stretch", sm: "center" }}
-                      justifyContent="space-between"
+                      sx={{
+                        alignItems: { xs: "stretch", sm: "center" },
+                        justifyContent: "space-between",
+                      }}
                     >
                       <Box>
-                        <Typography variant="subtitle2" fontWeight={600}>
+                        <Typography
+                          variant="subtitle2"
+                          sx={{
+                            fontWeight: 600,
+                          }}
+                        >
                           Retranslate Names, Groups & Terms
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                          variant="body2"
+                          sx={{
+                            color: "text.secondary",
+                          }}
+                        >
                           Refresh character, group, and term variants with the
                           configured LLM in {targetLanguage}.
                         </Typography>
                         {retranslationProgress && (
                           <Typography
                             variant="caption"
-                            color="text.secondary"
                             role="status"
                             aria-live="polite"
+                            sx={{
+                              color: "text.secondary",
+                            }}
                           >
                             {retranslationProgress.total > 0
                               ? `${retranslationProgress.current} / ${retranslationProgress.total} entities processed`

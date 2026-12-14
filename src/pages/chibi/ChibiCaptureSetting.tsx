@@ -78,11 +78,20 @@ export const ChibiCaptureSetting: React.FC<{
 
   return (
     <Card variant="outlined" sx={{ marginTop: 1 }}>
-      <Grid container alignItems="stretch" padding={1} spacing={1}>
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          alignItems: "stretch",
+          padding: 1,
+        }}
+      >
         <Grid
-          display="flex"
-          alignItems="stretch"
           size={{ xs: 12, sm: 6, md: "auto" }}
+          sx={{
+            display: "flex",
+            alignItems: "stretch",
+          }}
         >
           <Button
             startIcon={<Camera />}
@@ -96,9 +105,11 @@ export const ChibiCaptureSetting: React.FC<{
         </Grid>
         {recordingLibStatus !== LibStatus.Loaded && (
           <Grid
-            display="flex"
-            alignItems="stretch"
             size={{ xs: 12, sm: 6, md: "auto" }}
+            sx={{
+              display: "flex",
+              alignItems: "stretch",
+            }}
           >
             <Button
               loading={recordingLibStatus === LibStatus.Loading}
@@ -114,9 +125,11 @@ export const ChibiCaptureSetting: React.FC<{
         )}
         {recordingLibStatus === LibStatus.Loaded && (
           <Grid
-            display="flex"
-            alignItems="stretch"
             size={{ xs: 12, sm: 6, md: "auto" }}
+            sx={{
+              display: "flex",
+              alignItems: "stretch",
+            }}
           >
             <Button
               startIcon={<RadioButtonChecked />}
@@ -140,10 +153,22 @@ export const ChibiCaptureSetting: React.FC<{
         )}
       </Grid>
       <Divider orientation="horizontal" />
-      <Grid container alignItems="center" padding={1} spacing={1}>
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          alignItems: "center",
+          padding: 1,
+        }}
+      >
         {recordingLibStatus !== LibStatus.Loaded && (
           <Grid size="grow">
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               {t("chibi:init_lib_to_record")}
             </Typography>
           </Grid>

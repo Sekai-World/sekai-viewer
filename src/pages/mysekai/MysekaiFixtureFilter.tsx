@@ -22,6 +22,8 @@ import SortSelects from "../../components/filter/SortSelects";
 import CharaIconFilterGroup from "../../components/filter/CharaIconFilterGroup";
 import FilterButtonsRow from "../../components/filter/FilterButtonsRow";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 interface MysekaiFixtureFilterProps {
   // Filter state
   searchQuery: string;
@@ -142,7 +144,7 @@ const MysekaiFixtureFilter: React.FC<MysekaiFixtureFilterProps> = ({
   return (
     <Collapse in={filterOpen}>
       <PaperContainer>
-        <Grid container direction="column" spacing={2}>
+        <ColumnGrid container spacing={2}>
           {/* Search Field */}
           <FilterRow label={t("common:title")}>
             <FilterSearchField value={searchQuery} onChange={setSearchQuery} />
@@ -290,7 +292,7 @@ const MysekaiFixtureFilter: React.FC<MysekaiFixtureFilterProps> = ({
             onReset={onResetFilter}
             resetDisabled={!hasActiveFilters}
           />
-        </Grid>
+        </ColumnGrid>
       </PaperContainer>
     </Collapse>
   );

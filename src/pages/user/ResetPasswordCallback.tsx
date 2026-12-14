@@ -80,19 +80,26 @@ const ResetPassword: React.FC<unknown> = () => {
           }}
         >
           {({ submitForm, isSubmitting, values, dirty, isValid }) => (
-            <Grid container justifyContent="center">
+            <Grid
+              container
+              sx={{
+                justifyContent: "center",
+              }}
+            >
               <Form>
                 <Field
                   component={TextField}
                   name="password"
                   type="password"
                   label={t("auth:signup.label.password")}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <VpnKey />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <VpnKey />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 ></Field>
                 <br />
@@ -115,12 +122,14 @@ const ResetPassword: React.FC<unknown> = () => {
                   name="confirmPassword"
                   type="password"
                   label={t("auth:signup.label.confirm_password")}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <VpnKey />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <VpnKey />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 ></Field>
                 <br />

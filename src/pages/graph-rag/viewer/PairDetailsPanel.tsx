@@ -92,7 +92,12 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
             mb: 1,
           }}
         >
-          <Typography variant="subtitle2" fontWeight="bold">
+          <Typography
+            variant="subtitle2"
+            sx={{
+              fontWeight: "bold",
+            }}
+          >
             Character Pair
           </Typography>
           <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
@@ -137,21 +142,30 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
                 color="primary"
                 sx={{ mb: 0.5 }}
               />
-              <Typography variant="body2" fontWeight="bold">
+              <Typography
+                variant="body2"
+                sx={{
+                  fontWeight: "bold",
+                }}
+              >
                 {node.name}
               </Typography>
               <Typography
                 variant="caption"
-                color="text.secondary"
-                display="block"
+                sx={{
+                  color: "text.secondary",
+                  display: "block",
+                }}
               >
                 {node.gender}
               </Typography>
               {node.group && (
                 <Typography
                   variant="caption"
-                  color="text.secondary"
-                  display="block"
+                  sx={{
+                    color: "text.secondary",
+                    display: "block",
+                  }}
                 >
                   {node.group}
                 </Typography>
@@ -213,7 +227,12 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
               sx={{ pt: 1 }}
             >
               {directEdges.length === 0 ? (
-                <Typography variant="caption" color="text.secondary">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: "text.secondary",
+                  }}
+                >
                   No direct relations recorded
                 </Typography>
               ) : (
@@ -222,7 +241,12 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
                     <ListItem key={idx} disablePadding sx={{ py: 0.5 }}>
                       <ListItemText
                         primary={
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography
+                            variant="caption"
+                            sx={{
+                              color: "text.secondary",
+                            }}
+                          >
                             ↔ CHARACTER_RELATION
                           </Typography>
                         }
@@ -231,8 +255,10 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
                             {edge.context && (
                               <Typography
                                 variant="caption"
-                                display="block"
-                                sx={{ fontStyle: "italic" }}
+                                sx={{
+                                  display: "block",
+                                  fontStyle: "italic",
+                                }}
                               >
                                 {edge.context}
                               </Typography>
@@ -240,8 +266,10 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
                             {edge.episodeTags?.length > 0 && (
                               <Typography
                                 variant="caption"
-                                display="block"
-                                color="text.secondary"
+                                sx={{
+                                  display: "block",
+                                  color: "text.secondary",
+                                }}
                               >
                                 Episodes: {edge.episodeTags.join(", ")}
                               </Typography>
@@ -264,7 +292,12 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
               sx={{ pt: 1 }}
             >
               {sharedEvents.length === 0 ? (
-                <Typography variant="caption" color="text.secondary">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: "text.secondary",
+                  }}
+                >
                   No shared events recorded
                 </Typography>
               ) : (
@@ -285,26 +318,40 @@ export const PairDetailsPanel: React.FC<PairDetailsPanelProps> = ({
                           primary={event.name}
                           secondary={
                             <>
-                              <Typography variant="caption" display="block">
+                              <Typography
+                                variant="caption"
+                                sx={{
+                                  display: "block",
+                                }}
+                              >
                                 {nodeA.name}: {edgeToA.context}
                               </Typography>
-                              <Typography variant="caption" display="block">
+                              <Typography
+                                variant="caption"
+                                sx={{
+                                  display: "block",
+                                }}
+                              >
                                 {nodeB.name}: {edgeToB.context}
                               </Typography>
                               {event.episodeTags.length > 0 && (
                                 <Typography
                                   variant="caption"
-                                  display="block"
-                                  color="text.secondary"
+                                  sx={{
+                                    display: "block",
+                                    color: "text.secondary",
+                                  }}
                                 >
                                   Episodes: {event.episodeTags.join(", ")}
                                 </Typography>
                               )}
                             </>
                           }
-                          primaryTypographyProps={{
-                            variant: "body2",
-                            fontWeight: "medium",
+                          slotProps={{
+                            primary: {
+                              variant: "body2",
+                              sx: { fontWeight: "medium" },
+                            },
                           }}
                         />
                       </ListItem>

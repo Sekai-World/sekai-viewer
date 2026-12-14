@@ -68,7 +68,12 @@ const SortToggleBar: React.FC<SortToggleBarProps> = ({
   onFilterToggle,
   filterBadgeInvisible,
 }) => (
-  <Grid container justifyContent="space-between">
+  <Grid
+    container
+    sx={{
+      justifyContent: "space-between",
+    }}
+  >
     <Grid>
       <Grid container spacing={1} style={sortGroupStyle}>
         <Grid>

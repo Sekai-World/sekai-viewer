@@ -71,7 +71,13 @@ const StoryReaderContent: React.FC<{
     <ContainerContent>
       {storyType !== "areaTalk" && storyType !== "mysekaiTalk" && (
         <Paper sx={(theme) => ({ padding: theme.spacing(1.5, 0) })}>
-          <Grid container spacing={1} justifyContent="space-around">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              justifyContent: "space-around",
+            }}
+          >
             <Grid
               size={{
                 xs: storyType === "charaStory" ? 6 : 8,
@@ -85,9 +91,11 @@ const StoryReaderContent: React.FC<{
               <Grid
                 container
                 spacing={1}
-                alignItems="center"
-                justifyContent="center"
                 style={{ height: "100%" }}
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
               >
                 {chapterTitle ? (
                   <Grid size={12}>
@@ -101,9 +109,11 @@ const StoryReaderContent: React.FC<{
                   <Grid size={12}>
                     <Grid
                       container
-                      alignItems="center"
-                      justifyContent="center"
                       spacing={1}
+                      sx={{
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
                     >
                       <Grid>
                         <Chip label={t("common:releaseCondition")} />

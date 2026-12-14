@@ -54,9 +54,20 @@ export function GraphRAGAdvancedSettings(p: Props) {
       }}
     >
       <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <TuneIcon fontSize="small" color="action" />
-          <Typography variant="subtitle2" fontWeight={600}>
+          <Typography
+            variant="subtitle2"
+            sx={{
+              fontWeight: 600,
+            }}
+          >
             Advanced Settings
           </Typography>
         </Stack>
@@ -76,7 +87,12 @@ export function GraphRAGAdvancedSettings(p: Props) {
               marks
               valueLabelDisplay="auto"
             />
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               Maximum past events to retrieve per character (default: 10)
             </Typography>
           </FormControl>
@@ -96,7 +112,12 @@ export function GraphRAGAdvancedSettings(p: Props) {
               marks
               valueLabelDisplay="auto"
             />
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               Maximum direct relationships between characters in the current
               story, selected by similarity (default: 10)
             </Typography>
@@ -114,7 +135,12 @@ export function GraphRAGAdvancedSettings(p: Props) {
               marks
               valueLabelDisplay="auto"
             />
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               Higher values create more unique nodes; lower values merge similar
               events (default: 0.85)
             </Typography>
@@ -128,15 +154,27 @@ export function GraphRAGAdvancedSettings(p: Props) {
                 checked={p.graphRAGIncludeFutureContext}
                 onChange={(_, v) => p.onSetIncludeFutureContext(v)}
                 sx={{ mt: -0.5 }}
-                inputProps={{ "aria-label": "Include Future Context" }}
+                slotProps={{
+                  input: { "aria-label": "Include Future Context" },
+                }}
               />
             }
             label={
               <Box sx={{ pr: 2 }}>
-                <Typography variant="body2" fontWeight={600}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    fontWeight: 600,
+                  }}
+                >
                   Include Future Context
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: "text.secondary",
+                  }}
+                >
                   Include events from future episodes (helps with foreshadowing,
                   but may contain spoilers)
                 </Typography>
@@ -145,19 +183,33 @@ export function GraphRAGAdvancedSettings(p: Props) {
           />
           <Divider />
           <Box>
-            <Typography variant="subtitle2" fontWeight={600} gutterBottom>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{
+                fontWeight: 600,
+              }}
+            >
               Graph Backup
             </Typography>
             <Typography
               variant="caption"
-              color="text.secondary"
-              display="block"
-              sx={{ mb: 1.5 }}
+              sx={{
+                color: "text.secondary",
+                display: "block",
+                mb: 1.5,
+              }}
             >
               Export or replace the indexed graph, including embeddings and
               processed-story history.
             </Typography>
-            <Stack direction="row" spacing={1} flexWrap="wrap">
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                flexWrap: "wrap",
+              }}
+            >
               <Button
                 size="small"
                 variant="outlined"
@@ -186,14 +238,22 @@ export function GraphRAGAdvancedSettings(p: Props) {
           </Box>
           <Divider />
           <Box>
-            <Typography variant="subtitle2" fontWeight={600} gutterBottom>
+            <Typography
+              variant="subtitle2"
+              gutterBottom
+              sx={{
+                fontWeight: 600,
+              }}
+            >
               Embedding Model
             </Typography>
             <Typography
               variant="caption"
-              color="text.secondary"
-              display="block"
-              sx={{ mb: 1.5 }}
+              sx={{
+                color: "text.secondary",
+                display: "block",
+                mb: 1.5,
+              }}
             >
               Choose the model for generating embeddings (runs locally in
               browser)
@@ -209,7 +269,12 @@ export function GraphRAGAdvancedSettings(p: Props) {
                   <MenuItem key={model.id} value={model.id}>
                     <Box>
                       <Typography variant="body2">{model.name}</Typography>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          color: "text.secondary",
+                        }}
+                      >
                         {model.dims} dims · {model.speed}
                       </Typography>
                     </Box>
@@ -218,8 +283,10 @@ export function GraphRAGAdvancedSettings(p: Props) {
               </Select>
               <Typography
                 variant="caption"
-                color="text.secondary"
-                sx={{ mt: 0.5 }}
+                sx={{
+                  color: "text.secondary",
+                  mt: 0.5,
+                }}
               >
                 Changing the model will require clearing embeddings and
                 re-indexing
@@ -227,7 +294,13 @@ export function GraphRAGAdvancedSettings(p: Props) {
             </FormControl>
             {p.graphStats.nodes > 0 && (
               <Alert severity="warning" variant="outlined" sx={{ mt: 2 }}>
-                <Stack direction="row" spacing={1} alignItems="center">
+                <Stack
+                  direction="row"
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Box sx={{ flex: 1 }}>
                     <Typography variant="caption">
                       Model changed? Clear embeddings and re-index to update.

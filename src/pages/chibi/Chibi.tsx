@@ -335,7 +335,13 @@ const ChibiView: React.FC<unknown> = () => {
         {t("common:betaIndicator")}
       </Alert>
       {allSpineList && (
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={{ xs: 12, sm: 6, lg: 5, xl: 4 }}>
             <Autocomplete
               value={selectedSpine}
@@ -350,7 +356,11 @@ const ChibiView: React.FC<unknown> = () => {
             />
           </Grid>
           <Grid size={{ xs: "grow", sm: "auto" }}>
-            <Box display="flex">
+            <Box
+              sx={{
+                display: "flex",
+              }}
+            >
               <Button
                 disabled={!selectedSpine}
                 variant="contained"
@@ -389,7 +399,14 @@ const ChibiView: React.FC<unknown> = () => {
           />
         ))}
       </Stack>
-      <Box ref={canvas} marginTop={1} border={1} borderColor={"#cccccc"}>
+      <Box
+        ref={canvas}
+        sx={{
+          marginTop: 1,
+          border: 1,
+          borderColor: "#cccccc",
+        }}
+      >
         <Stage
           width={stageSize[0]}
           height={stageSize[1]}

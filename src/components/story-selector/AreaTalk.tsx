@@ -54,8 +54,10 @@ const AreaCard: React.FC<{
         <CardSelect>
           <Stack
             direction="column"
-            justifyContent="space-between"
-            height="100%"
+            sx={{
+              justifyContent: "space-between",
+              height: "100%",
+            }}
           >
             <CardContent>
               <ImageWrapper src={img} bgColor="" duration={0} />
@@ -206,7 +208,14 @@ const AreaTalk: React.FC<{
   return (
     <Switch>
       <Route path={`${path}`} exact>
-        <Grid container direction="row" spacing={1} alignItems="stretch">
+        <Grid
+          container
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: "stretch",
+          }}
+        >
           {!!areas &&
             areas
               .filter((area) => area.label)

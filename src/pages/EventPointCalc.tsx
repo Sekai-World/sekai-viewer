@@ -72,8 +72,12 @@ const ResultRow: React.FC<{
   <Grid size={12}>
     <Grid
       container
-      justifyContent="space-between"
-      sx={(theme) => ({ margin: theme.spacing(1, 0) })}
+      sx={[
+        {
+          justifyContent: "space-between",
+        },
+        (theme) => ({ margin: theme.spacing(1, 0) }),
+      ]}
     >
       <Grid size={4}>
         <Typography
@@ -658,18 +662,21 @@ const EventPointCalc: React.FC<unknown> = () => {
                   <TextField
                     label={t("event_calc:gameData.energyDrink")}
                     type="number"
-                    InputLabelProps={{
-                      shrink: true,
-                    }}
-                    inputProps={{
-                      max: "10",
-                      min: "0",
-                    }}
                     value={energyDrinkCount}
                     onChange={(e) =>
                       setEnergyDrinkCount(Number(e.target.value))
                     }
                     style={{ width: "100%" }}
+                    slotProps={{
+                      htmlInput: {
+                        max: "10",
+                        min: "0",
+                      },
+
+                      inputLabel: {
+                        shrink: true,
+                      },
+                    }}
                   />
                 </Grid>
                 {/* <Grid
@@ -699,17 +706,20 @@ const EventPointCalc: React.FC<unknown> = () => {
                   <TextField
                     label={t("event_calc:gameData.eventBonusRate")}
                     type="number"
-                    InputLabelProps={{
-                      shrink: true,
-                    }}
-                    inputProps={{
-                      max: "250",
-                      min: "0",
-                    }}
                     value={eventBonusRate}
                     onChange={(e) => setEventBonusRate(Number(e.target.value))}
                     style={{ width: "100%" }}
                     disabled={selectedEventMode === "existed"}
+                    slotProps={{
+                      htmlInput: {
+                        max: "250",
+                        min: "0",
+                      },
+
+                      inputLabel: {
+                        shrink: true,
+                      },
+                    }}
                   />
                 </Grid>
                 <Grid size={12}>
@@ -745,17 +755,20 @@ const EventPointCalc: React.FC<unknown> = () => {
                         <TextField
                           label={t("event_calc:gameData.teamAvgPower")}
                           type="number"
-                          InputLabelProps={{
-                            shrink: true,
-                          }}
-                          inputProps={{
-                            min: "0",
-                          }}
                           value={teamAvgPower}
                           onChange={(e) =>
                             setTeamAvgPower(Number(e.target.value))
                           }
                           style={{ width: "100%" }}
+                          slotProps={{
+                            htmlInput: {
+                              min: "0",
+                            },
+
+                            inputLabel: {
+                              shrink: true,
+                            },
+                          }}
                         />
                       </Grid>
                     </Grid>
@@ -860,15 +873,18 @@ const EventPointCalc: React.FC<unknown> = () => {
                     <TextField
                       label={t("event_calc:gameData.currentPoint")}
                       type="number"
-                      InputLabelProps={{
-                        shrink: true,
-                      }}
-                      inputProps={{
-                        min: "0",
-                      }}
                       value={currentPoint}
                       onChange={(e) => setCurrentPoint(Number(e.target.value))}
                       style={{ width: "100%" }}
+                      slotProps={{
+                        htmlInput: {
+                          min: "0",
+                        },
+
+                        inputLabel: {
+                          shrink: true,
+                        },
+                      }}
                     />
                   </Grid>
                 )}
@@ -877,15 +893,18 @@ const EventPointCalc: React.FC<unknown> = () => {
                     <TextField
                       label={t("event_calc:gameData.targetPoint")}
                       type="number"
-                      InputLabelProps={{
-                        shrink: true,
-                      }}
-                      inputProps={{
-                        min: "0",
-                      }}
                       value={targetPoint}
                       onChange={(e) => setTargetPoint(Number(e.target.value))}
                       style={{ width: "100%" }}
+                      slotProps={{
+                        htmlInput: {
+                          min: "0",
+                        },
+
+                        inputLabel: {
+                          shrink: true,
+                        },
+                      }}
                     />
                   </Grid>
                 )}

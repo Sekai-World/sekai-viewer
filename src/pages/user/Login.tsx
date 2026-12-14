@@ -31,6 +31,8 @@ import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import { getErrorId } from "../../utils/errors";
 import SubmitButtonRow from "./SubmitButtonRow";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const Login: React.FC<unknown> = observer(() => {
   const theme = useTheme();
   const { t } = useTranslation();
@@ -106,20 +108,33 @@ const Login: React.FC<unknown> = observer(() => {
           }}
         >
           {({ submitForm, isSubmitting, dirty, isValid }) => (
-            <Grid container justifyContent="center">
-              <Grid container justifyContent="center" size={{ xs: 12, md: 6 }}>
+            <Grid
+              container
+              sx={{
+                justifyContent: "center",
+              }}
+            >
+              <Grid
+                container
+                size={{ xs: 12, md: 6 }}
+                sx={{
+                  justifyContent: "center",
+                }}
+              >
                 <Form>
                   <Field
                     component={TextField}
                     name="identifier"
                     type="text"
                     label={t("auth:login.label.identifier")}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <AccountCircle />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <AccountCircle />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   ></Field>
                   <br />
@@ -129,17 +144,19 @@ const Login: React.FC<unknown> = observer(() => {
                     name="password"
                     type="password"
                     label={t("auth:login.label.password")}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <VpnKey />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <VpnKey />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   ></Field>
                   <br />
                   <br />
-                  <Grid container direction="column" spacing={1}>
+                  <ColumnGrid container spacing={1}>
                     <Grid>
                       <LinkNoDecoration to="/user/forgot">
                         <Typography variant="caption" color="textPrimary">
@@ -147,7 +164,7 @@ const Login: React.FC<unknown> = observer(() => {
                         </Typography>
                       </LinkNoDecoration>
                     </Grid>
-                  </Grid>
+                  </ColumnGrid>
                   <br />
                   <SubmitButtonRow
                     label={t("auth:common.loginButton")}
@@ -165,9 +182,8 @@ const Login: React.FC<unknown> = observer(() => {
                 />
               </Grid>
               <Grid size={{ xs: 12, md: 4 }}>
-                <Grid
+                <ColumnGrid
                   container
-                  direction="column"
                   // alignItems="center"
                   spacing={1}
                 >
@@ -194,7 +210,7 @@ const Login: React.FC<unknown> = observer(() => {
                       {t("auth:login.connect.twitter")}
                     </Button>
                   </Grid>
-                </Grid>
+                </ColumnGrid>
               </Grid>
             </Grid>
           )}

@@ -10,6 +10,8 @@ import { useRootStore } from "../../stores/root";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const MemberSelectImg = styled("img")`
   width: 100%;
   cursor: pointer;
@@ -84,13 +86,15 @@ const MemberList: React.FC<unknown> = observer(() => {
     <Fragment>
       <TypographyHeader>{t("common:character")}</TypographyHeader>
       <ContainerContent>
-        <Grid container spacing={1} direction="column">
+        <ColumnGrid container spacing={1}>
           {Object.keys(charaUnitMap).map((unit) => (
             <Fragment key={`unit-${unit}`}>
               <Grid
                 container
-                justifyContent="center"
                 style={{ margin: "0.3em 0" }}
+                sx={{
+                  justifyContent: "center",
+                }}
               >
                 <Link to={"/unit/" + unit}>
                   <UnitIconImg
@@ -101,9 +105,11 @@ const MemberList: React.FC<unknown> = observer(() => {
               </Grid>
               <Grid
                 container
-                justifyContent="center"
                 spacing={2}
                 style={{ marginBottom: "1em" }}
+                sx={{
+                  justifyContent: "center",
+                }}
               >
                 {charaUnitMap[unit].map((chara) => (
                   <MemberImage id={chara.id} key={chara.id} />
@@ -111,7 +117,7 @@ const MemberList: React.FC<unknown> = observer(() => {
               </Grid>
             </Fragment>
           ))}
-        </Grid>
+        </ColumnGrid>
       </ContainerContent>
     </Fragment>
   );

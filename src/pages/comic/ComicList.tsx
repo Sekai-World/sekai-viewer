@@ -159,7 +159,12 @@ const ComicList: React.FC<unknown> = observer(() => {
     <Fragment>
       <TypographyHeader>{t("common:comic")}</TypographyHeader>
       <ContainerContent>
-        <Grid container justifyContent="space-between">
+        <Grid
+          container
+          sx={{
+            justifyContent: "space-between",
+          }}
+        >
           <ToggleButtonGroup
             value={resourceLang}
             exclusive

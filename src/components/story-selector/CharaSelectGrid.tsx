@@ -28,7 +28,12 @@ const CharaSelectGrid: React.FC<{
           <LinkNoDecorationAlsoNoHover to={`${path}/${character.characterId}`}>
             <CardSelect>
               <CardContent>
-                <Grid container justifyContent="center">
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "center",
+                  }}
+                >
                   <Grid size={4}>
                     <ImageWrapper
                       src={

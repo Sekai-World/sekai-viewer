@@ -1,4 +1,4 @@
-import { Grid, Typography, TypographyProps } from "@mui/material";
+import { Typography, TypographyProps } from "@mui/material";
 import { TOptions } from "i18next";
 import React, { useEffect, useState } from "react";
 import { useRootStore } from "../../stores/root";
@@ -6,6 +6,8 @@ import { IGameChara, IReleaseCondition } from "../../types.d";
 import { useCachedData } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
 import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
+
+import ColumnGrid from "../styled/ColumnGrid";
 
 export const ContentTrans: React.FC<{
   contentKey: string;
@@ -36,14 +38,14 @@ export const ContentTrans: React.FC<{
       );
     case "both":
       return (
-        <Grid className={LEGACY_GRID_NON_ITEM} container direction="column">
+        <ColumnGrid className={LEGACY_GRID_NON_ITEM} container>
           <Typography {...originalProps} color="textPrimary">
             {original}
           </Typography>
           <Typography {...translatedProps} color="textSecondary">
             {assetT(contentKey, original, assetTOptions)}
           </Typography>
-        </Grid>
+        </ColumnGrid>
       );
   }
 };
@@ -80,7 +82,7 @@ export const ContentListTrans: React.FC<{
       );
     case "both":
       return (
-        <Grid className={LEGACY_GRID_NON_ITEM} container direction="column">
+        <ColumnGrid className={LEGACY_GRID_NON_ITEM} container>
           <Typography {...originalProps} color="textPrimary">
             {format(content.map((c) => c.original))}
           </Typography>
@@ -91,7 +93,7 @@ export const ContentListTrans: React.FC<{
               )
             )}
           </Typography>
-        </Grid>
+        </ColumnGrid>
       );
   }
 };
@@ -159,7 +161,7 @@ export const CharaNameTrans: React.FC<{
         );
       case "both":
         return (
-          <Grid className={LEGACY_GRID_NON_ITEM} container direction="column">
+          <ColumnGrid className={LEGACY_GRID_NON_ITEM} container>
             <Typography {...originalProps}>
               {chara.firstName} {chara.givenName}
             </Typography>
@@ -194,7 +196,7 @@ export const CharaNameTrans: React.FC<{
                   : ""}
               </Typography>
             )}
-          </Grid>
+          </ColumnGrid>
         );
     }
   } else {

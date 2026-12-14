@@ -31,11 +31,18 @@ const MaterialIcon: React.FC<{
       className={LEGACY_GRID_NON_ITEM}
       container
       direction="row"
-      alignItems="center"
       spacing={1}
+      sx={{
+        alignItems: "center",
+      }}
     >
       <Grid size={mini ? 4 : 12}>
-        <Grid container justifyContent={justify}>
+        <Grid
+          container
+          sx={{
+            justifyContent: justify,
+          }}
+        >
           <Grid>
             <Image
               src={materialImage}
@@ -49,7 +56,12 @@ const MaterialIcon: React.FC<{
         </Grid>
       </Grid>
       <Grid size={mini ? 8 : 12}>
-        <Grid container justifyContent={justify}>
+        <Grid
+          container
+          sx={{
+            justifyContent: justify,
+          }}
+        >
           <Grid>
             {!Number.isNaN(Number(quantity)) ? (
               <Typography variant="body2">{quantity}</Typography>

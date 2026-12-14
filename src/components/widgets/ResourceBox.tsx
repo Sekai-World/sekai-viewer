@@ -101,8 +101,10 @@ const ResourceBox: React.FC<{
         className={LEGACY_GRID_NON_ITEM}
         container
         spacing={1}
-        justifyContent={justifyContent}
-        alignItems="center"
+        sx={{
+          justifyContent: justifyContent,
+          alignItems: "center",
+        }}
       >
         {resourceDetails.map((detail) => (
           <Grid key={`${detail.resourceType}-${detail.resourceId}`}>

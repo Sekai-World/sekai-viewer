@@ -407,8 +407,10 @@ const MysekaiFixtureList: React.FC<unknown> = observer(() => {
       <ContainerContent>
         <Grid
           container
-          justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            justifyContent: "space-between",
+          }}
         >
           <Grid>
             <ToggleButtonGroup

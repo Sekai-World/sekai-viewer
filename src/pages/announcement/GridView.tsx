@@ -27,7 +27,13 @@ const GridView: React.FC<{ data?: AnnouncementModel }> = ({ data }) => {
             <Typography>{data.description}</Typography>
           </CardContent>
           <CardContent>
-            <Grid container spacing={1} alignItems="center">
+            <Grid
+              container
+              spacing={1}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Grid>
                 <Typography variant="subtitle2" color="textSecondary">
                   {t("announcement:category")}:{" "}

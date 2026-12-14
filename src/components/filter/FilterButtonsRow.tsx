@@ -24,7 +24,14 @@ const FilterButtonsRow: React.FC<FilterButtonsRowProps> = ({
   const { t } = useTranslation();
 
   return (
-    <Grid container alignItems="center" spacing={1} size={12}>
+    <Grid
+      container
+      spacing={1}
+      size={12}
+      sx={{
+        alignItems: "center",
+      }}
+    >
       <Grid size={{ xs: false, md: 1 }}></Grid>
       {onApply && (
         <Grid>

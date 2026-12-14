@@ -20,6 +20,8 @@ import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import GridOut from "../../components/styled/GridOut";
 
+import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
+
 const VirtualLiveDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
   const { id: virtualLiveId } = useParams<{ id: string }>();
@@ -98,7 +100,14 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
         {getTranslated(`virtualLive_name:${virtualLiveId}`, virtualLive.name)}
       </TypographyHeader>
       <ContainerContent maxWidth="md">
-        <Grid container direction="row" spacing={1} alignItems="center">
+        <Grid
+          container
+          direction="row"
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={{ xs: 12, md: 6 }}>
             <Image
               src={vrLiveLogo}
@@ -116,13 +125,15 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             ></Image>
           </Grid>
         </Grid>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:id")}
@@ -134,8 +145,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -143,14 +156,14 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
               </Typography>
             </Grid>
             <Grid>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <ContentTrans
                   contentKey={`virtualLive_name:${virtualLiveId}`}
                   original={virtualLive.name}
                   originalProps={{ align: "right" }}
                   translatedProps={{ align: "right" }}
                 />
-              </Grid>
+              </ColumnGrid>
             </Grid>
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
@@ -158,8 +171,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:type")}
@@ -173,8 +188,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:startAt")}
@@ -188,8 +205,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:endAt")}
@@ -203,8 +222,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={2}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -212,7 +233,13 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
               </Typography>
             </Grid>
             <Grid size={{ xs: 6, md: 4 }}>
-              <Grid container spacing={1} justifyContent="flex-end">
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  justifyContent: "flex-end",
+                }}
+              >
                 {virtualLive.virtualLiveCharacters.map((chara) => (
                   <Grid key={chara.id} size={{ xs: 4, md: 3, lg: 2 }}>
                     <Avatar
@@ -236,8 +263,10 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={2}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -254,7 +283,13 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
                 />
               </Grid>
             ) : (
-              <Grid container spacing={1} justifyContent="flex-end">
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  justifyContent: "flex-end",
+                }}
+              >
                 <Grid>
                   <ResourceBox
                     resourceBoxId={
@@ -268,7 +303,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
             )}
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>{t("virtual_live:title.schedules")}</TypographyHeader>
       <ContainerContent maxWidth="md">
@@ -276,7 +311,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           {virtualLive.virtualLiveSchedules.map((schedule) => (
             <Grid key={schedule.id} size={{ xs: 12, md: 4, lg: 3 }}>
               <Paper style={{ padding: "2%" }}>
-                <Grid container direction="column" spacing={1}>
+                <ColumnGrid container spacing={1}>
                   <Grid>
                     <Typography variant="body2" color="textSecondary">
                       {t("virtual_live:schedule.start")}
@@ -293,7 +328,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
                       {new Date(schedule.endAt).toLocaleString()}
                     </Typography>
                   </Grid>
-                </Grid>
+                </ColumnGrid>
               </Paper>
             </Grid>
           ))}

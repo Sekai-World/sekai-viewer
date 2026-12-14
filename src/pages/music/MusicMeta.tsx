@@ -13,9 +13,10 @@ import {
   GridPaginationModel,
 } from "@mui/x-data-grid";
 import { OpenInNew, Search } from "@mui/icons-material";
-import React, { Fragment, useEffect } from "react";
+import React, { Fragment, useEffect, useMemo } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useStickyRowSelection } from "../../utils/useStickyRowSelection";
 import { IMusicDifficultyInfo, IMusicMeta } from "../../types.d";
 import {
   addDataToMusicMeta,
@@ -30,6 +31,8 @@ import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import ChipDifficulty from "../../components/styled/ChipDifficulty";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
+
+import ColumnGrid from "../../components/styled/ColumnGrid";
 
 const MusicMeta = () => {
   const { t } = useTranslation();
@@ -48,96 +51,106 @@ const MusicMeta = () => {
       sort: "asc",
     },
   ]);
+  const rowSelection = useStickyRowSelection();
   const [paginationModel, setPaginationModel] = useState<GridPaginationModel>({
     page: 1,
     pageSize: 20,
   });
 
-  const columns: GridColDef[] = [
-    {
-      field: "music_id",
-      headerName: t("common:id"),
-      width: 100,
-      renderCell(params) {
-        return (
-          <LinkNoDecoration to={`/music/${params.value}`} target="_blank">
-            {params.value}
-            <IconButton color="primary" size="large">
-              <OpenInNew></OpenInNew>
-            </IconButton>
-          </LinkNoDecoration>
-        );
+  const rows = useMemo(
+    () => validMetas.map((elem, idx) => Object.assign({}, elem, { id: idx })),
+    [validMetas]
+  );
+  // Memoized: a new columns array resets user-resized column widths, and row
+  // selection re-renders the page.
+  const columns = useMemo<GridColDef[]>(
+    () => [
+      {
+        field: "music_id",
+        headerName: t("common:id"),
+        width: 100,
+        renderCell(params) {
+          return (
+            <LinkNoDecoration to={`/music/${params.value}`} target="_blank">
+              {params.value}
+              <IconButton color="primary" size="large">
+                <OpenInNew></OpenInNew>
+              </IconButton>
+            </LinkNoDecoration>
+          );
+        },
       },
-    },
-    {
-      field: "music_name",
-      headerName: t("music_recommend:result.musicName"),
-      width: 300,
-      sortable: false,
-      renderCell(params) {
-        return (
-          <ContentTrans
-            contentKey={`music_titles:${params.row["music_id"]}`}
-            original={
-              musics
-                ? musics.find((music) => music.id === params.row["music_id"])!
-                    .title
-                : String(params.row["music_id"])
-            }
-          />
-        );
+      {
+        field: "music_name",
+        headerName: t("music_recommend:result.musicName"),
+        width: 300,
+        sortable: false,
+        renderCell(params) {
+          return (
+            <ContentTrans
+              contentKey={`music_titles:${params.row["music_id"]}`}
+              original={
+                musics
+                  ? musics.find((music) => music.id === params.row["music_id"])!
+                      .title
+                  : String(params.row["music_id"])
+              }
+            />
+          );
+        },
       },
-    },
-    {
-      field: "level",
-      headerName: t("music:difficulty"),
-      width: 100,
-      renderCell(params) {
-        return (
-          <ChipDifficulty
-            difficulty={params.row["difficulty"]}
-            value={params.value}
-          ></ChipDifficulty>
-        );
+      {
+        field: "level",
+        headerName: t("music:difficulty"),
+        width: 100,
+        renderCell(params) {
+          return (
+            <ChipDifficulty
+              difficulty={params.row["difficulty"]}
+              value={params.value}
+            ></ChipDifficulty>
+          );
+        },
       },
-    },
-    {
-      field: "music_time",
-      headerName: t("music:actualPlaybackTime"),
-      width: 150,
-      align: "center",
-    },
-    {
-      field: "note_count",
-      headerName: t("music:noteCount"),
-      width: 110,
-      align: "center",
-    },
-    {
-      field: "base_score",
-      headerName: t("music:baseScore"),
-      width: 120,
-      align: "center",
-      valueFormatter(value: number) {
-        return value.toFixed(3);
+      {
+        field: "music_time",
+        headerName: t("music:actualPlaybackTime"),
+        width: 150,
+        align: "center",
       },
-    },
-    {
-      field: "fever_score",
-      headerName: t("music:feverScore"),
-      width: 120,
-      align: "center",
-      valueFormatter(value: number) {
-        return value.toFixed(3);
+      {
+        field: "note_count",
+        headerName: t("music:noteCount"),
+        width: 110,
+        align: "center",
       },
-    },
-    {
-      field: "event_rate",
-      headerName: t("music:eventRate"),
-      width: 120,
-      align: "center",
-    },
-  ];
+      {
+        field: "base_score",
+        headerName: t("music:baseScore"),
+        width: 120,
+        align: "center",
+        valueFormatter(value: number) {
+          return value.toFixed(3);
+        },
+      },
+      {
+        field: "fever_score",
+        headerName: t("music:feverScore"),
+        width: 120,
+        align: "center",
+        valueFormatter(value: number) {
+          return value.toFixed(3);
+        },
+      },
+      {
+        field: "event_rate",
+        headerName: t("music:eventRate"),
+        width: 120,
+        align: "center",
+      },
+    ],
+    [t, musics]
+  );
 
   useEffect(() => {
     if (metas && musicDifficulties) {
@@ -166,7 +179,7 @@ const MusicMeta = () => {
     <Fragment>
       <TypographyHeader>{t("common:musicMeta")}</TypographyHeader>
       <ContainerContent>
-        <Grid container direction="column" spacing={1}>
+        <ColumnGrid container spacing={1}>
           <Grid>
             <FormControl variant="standard" size="small">
               <InputLabel htmlFor="search-song-name">Song Name</InputLabel>
@@ -192,9 +205,7 @@ const MusicMeta = () => {
           </Grid>
           <Grid>
             <DataGrid
-              rows={validMetas.map((elem, idx) =>
-                Object.assign({}, elem, { id: idx })
-              )}
+              rows={rows}
               columns={columns}
               disableColumnMenu
               loading={!validMetas.length}
@@ -205,9 +216,10 @@ const MusicMeta = () => {
               onPaginationModelChange={(model) => setPaginationModel(model)}
               pageSizeOptions={[10, 20, 50, 100]}
               pagination
+              {...rowSelection}
             />
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </ContainerContent>
       {/* <AdSense
         client="ca-pub-7767752375383260"

@@ -27,8 +27,10 @@ const DetailRow: React.FC<DetailRowProps> = ({
       container
       direction="row"
       wrap="nowrap"
-      justifyContent="space-between"
-      alignItems="center"
+      sx={{
+        justifyContent: "space-between",
+        alignItems: "center",
+      }}
     >
       {labelSize === undefined ? (
         labelText

@@ -196,7 +196,12 @@ export const CharacterFilter: React.FC<{
   if (!charas || !unitProfiles) {
     return (
       <PaperContainer>
-        <Box display="flex" justifyContent="center">
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
           <CircularProgress size={24} />
         </Box>
       </PaperContainer>

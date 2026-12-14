@@ -30,7 +30,12 @@ const LevelNumberInput: React.FC<LevelNumberInputProps> = ({
   };
 
   return (
-    <Box display="flex" alignItems="center">
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+      }}
+    >
       <IconButton size="small" onClick={handleDecrement}>
         <Remove />
       </IconButton>
@@ -38,9 +43,11 @@ const LevelNumberInput: React.FC<LevelNumberInputProps> = ({
         type="number"
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        inputProps={{ min, max, step }}
         size="small"
         variant="standard"
+        slotProps={{
+          htmlInput: { min, max, step },
+        }}
       />
       <IconButton size="small" onClick={handleIncrement}>
         <Add />

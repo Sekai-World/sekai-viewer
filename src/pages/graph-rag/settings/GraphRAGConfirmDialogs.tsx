@@ -36,14 +36,21 @@ export function GraphRAGConfirmDialogs(p: Props) {
         onClose={p.onCloseCancel}
         maxWidth="xs"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 3 } }}
+        slotProps={{
+          paper: { sx: { borderRadius: 3 } },
+        }}
       >
         <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           <WarningAmberIcon color="warning" />
           Cancel indexing?
         </DialogTitle>
         <DialogContent>
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+            }}
+          >
             The story currently being processed has already started its LLM call
             and will finish before indexing stops. Stories already completed (
             {p.indexingProgress.current} of {p.indexingProgress.total}) are
@@ -68,14 +75,21 @@ export function GraphRAGConfirmDialogs(p: Props) {
         onClose={p.onCloseImport}
         maxWidth="xs"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 3 } }}
+        slotProps={{
+          paper: { sx: { borderRadius: 3 } },
+        }}
       >
         <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           <WarningAmberIcon color="warning" />
           Replace knowledge graph?
         </DialogTitle>
         <DialogContent>
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+            }}
+          >
             Importing will replace the current graph with the selected archive,
             including its indexed-story history. The current graph will be lost
             unless it has been exported.
@@ -100,14 +114,21 @@ export function GraphRAGConfirmDialogs(p: Props) {
         onClose={p.onCloseClear}
         maxWidth="xs"
         fullWidth
-        PaperProps={{ sx: { borderRadius: 3 } }}
+        slotProps={{
+          paper: { sx: { borderRadius: 3 } },
+        }}
       >
         <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           <WarningAmberIcon color="error" />
           Clear knowledge graph?
         </DialogTitle>
         <DialogContent>
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+            }}
+          >
             This will permanently delete all {p.graphStats.nodes} nodes and{" "}
             {p.graphStats.edges} edges from the knowledge graph. This action
             cannot be undone.

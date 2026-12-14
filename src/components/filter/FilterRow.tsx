@@ -6,9 +6,9 @@ interface FilterRowProps {
   label: React.ReactNode;
   labelMd?: number;
   contentMd?: number;
-  /** Sets `alignItems="center"` on the row. */
+  /** Sets `alignItems: "center"` on the row. */
   alignCenter?: boolean;
-  /** Sets `justifyContent="space-between"` on the row. */
+  /** Sets `justifyContent: "space-between"` on the row. */
   spaceBetween?: boolean;
   labelSx?: SxProps<Theme>;
   /** Extra nodes rendered inside the row, after the content column. */
@@ -32,10 +32,12 @@ const FilterRow: React.FC<FilterRowProps> = ({
 }) => (
   <Grid
     container
-    alignItems={alignCenter ? "center" : undefined}
-    justifyContent={spaceBetween ? "space-between" : undefined}
     spacing={1}
     size={12}
+    sx={{
+      alignItems: alignCenter ? "center" : undefined,
+      justifyContent: spaceBetween ? "space-between" : undefined,
+    }}
   >
     <Grid size={{ xs: 12, md: labelMd }}>
       <TypographyCaption sx={labelSx}>{label}</TypographyCaption>

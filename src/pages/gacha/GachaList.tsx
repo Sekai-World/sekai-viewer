@@ -5,7 +5,7 @@ import InfiniteScroll from "../../components/helpers/InfiniteScroll";
 import { useTranslation } from "react-i18next";
 import { IGachaInfo } from "../../types.d";
 import GridView from "./GridView";
-import { Collapse, Grid } from "@mui/material";
+import { Collapse } from "@mui/material";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
 import TypographyHeader from "../../components/styled/TypographyHeader";
@@ -15,6 +15,8 @@ import FilterRow from "../../components/filter/FilterRow";
 import FilterSearchField from "../../components/filter/FilterSearchField";
 import SortToggleBar from "../../components/filter/SortToggleBar";
 import { useDebounce } from "use-debounce";
+
+import ColumnGrid from "../../components/styled/ColumnGrid";
 
 type GachaSortType = "asc" | "desc";
 type GachaSortBy = "id" | "startAt";
@@ -142,14 +144,14 @@ const GachaList: React.FC<unknown> = observer(() => {
         />
         <Collapse in={filterOpened}>
           <PaperContainer>
-            <Grid container direction="column" spacing={2}>
+            <ColumnGrid container spacing={2}>
               <FilterRow label={t("common:title")}>
                 <FilterSearchField
                   value={searchTitle}
                   onChange={setSearchTitle}
                 />
               </FilterRow>
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<IGachaInfo>

@@ -75,7 +75,6 @@ import Comment from "../comment/Comment";
 import { useStrapi } from "../../utils/apiClient";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
-import GridOut from "../../components/styled/GridOut";
 import ContainerContent from "../../components/styled/ContainerContent";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import TabPanelPadding from "../../components/styled/TabPanelPadding";
@@ -84,6 +83,8 @@ import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import PaperContainer from "../../components/styled/PaperContainer";
 import TypographyCaption from "../../components/styled/TypographyCaption";
 import DetailRow from "../../components/blocks/DetailRow";
+
+import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
 
 const ImgRarityStar = styled("img")(({ theme }) => ({
   margin: theme.spacing(0, 0.25),
@@ -103,7 +104,14 @@ const SliderRow: React.FC<{
   max?: number;
   marks?: SliderProps["marks"];
 }> = ({ label, value, onChange, min, max, marks }) => (
-  <Grid container alignItems="center" justifyContent="space-between" size={12}>
+  <Grid
+    container
+    size={12}
+    sx={{
+      alignItems: "center",
+      justifyContent: "space-between",
+    }}
+  >
     <Grid size={{ xs: 12, md: 2 }}>
       <TypographyCaption>{label}</TypographyCaption>
     </Grid>
@@ -134,20 +142,28 @@ const CardEpisodePanel: React.FC<{
 
   return (
     <TabPanelPadding value={value}>
-      <Grid container direction="column">
+      <ColumnGrid container>
         <Grid
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Grid size={2}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:releaseCondition")}
             </Typography>
           </Grid>
-          <Grid container justifyContent="flex-end" size={8}>
+          <Grid
+            container
+            size={8}
+            sx={{
+              justifyContent: "flex-end",
+            }}
+          >
             <ReleaseCondTrans
               releaseCondId={episode.releaseConditionId}
               originalProps={{ align: "right" }}
@@ -158,7 +174,13 @@ const CardEpisodePanel: React.FC<{
         <Divider style={{ margin: "1% 0" }} />
         <DetailRow label={t("common:releaseCosts")} labelSize={2}>
           <Grid size={10}>
-            <Grid container spacing={1} justifyContent="flex-end">
+            <Grid
+              container
+              spacing={1}
+              sx={{
+                justifyContent: "flex-end",
+              }}
+            >
               {episode.costs.map((c, idx) => (
                 <Grid key={`episode-cost-${idx}`}>
                   <MaterialIcon
@@ -174,7 +196,13 @@ const CardEpisodePanel: React.FC<{
         <Divider style={{ margin: "1% 0" }} />
         <DetailRow label={t("common:rewards")} labelSize={2}>
           <Grid size={10}>
-            <Grid container spacing={1} justifyContent="flex-end">
+            <Grid
+              container
+              spacing={1}
+              sx={{
+                justifyContent: "flex-end",
+              }}
+            >
               {(
                 episode.rewardResourceBoxIds || [defaultRewardResourceBoxId]
               ).map((id) => (
@@ -192,11 +220,21 @@ const CardEpisodePanel: React.FC<{
         </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
         <DetailRow label={t("common:storyReader")} labelSize={8}>
-          <Grid container justifyContent="flex-end">
+          <Grid
+            container
+            sx={{
+              justifyContent: "flex-end",
+            }}
+          >
             <LinkNoDecoration
               to={`/storyreader/cardStory/${characterId}/${cardId}/${episode.id}`}
             >
-              <Grid container alignItems="center">
+              <Grid
+                container
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Typography variant="subtitle1">{t("common:text")}</Typography>
                 <OpenInNew />
               </Grid>
@@ -205,7 +243,12 @@ const CardEpisodePanel: React.FC<{
             <LinkNoDecoration
               to={`/storyreader-live2d/cardStory/${characterId}/${cardId}/${episode.id}`}
             >
-              <Grid container alignItems="center">
+              <Grid
+                container
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Typography variant="subtitle1">Live2D</Typography>
                 <OpenInNew />
               </Grid>
@@ -213,7 +256,7 @@ const CardEpisodePanel: React.FC<{
           </Grid>
         </DetailRow>
         <Divider style={{ margin: "1% 0" }} />
-      </Grid>
+      </ColumnGrid>
     </TabPanelPadding>
   );
 };
@@ -597,14 +640,14 @@ const CardDetail: React.FC<unknown> = observer(() => {
         return <Typography align="right">{translatedSkillInfo}</Typography>;
       case "both":
         return (
-          <Grid container direction="column">
+          <ColumnGrid container>
             <Typography color="textPrimary" align="right">
               {originalSkillInfo}
             </Typography>
             <Typography color="textSecondary" align="right">
               {translatedSkillInfo}
             </Typography>
-          </Grid>
+          </ColumnGrid>
         );
     }
   }, [contentTransMode, originalSkillInfo, translatedSkillInfo]);
@@ -1002,13 +1045,15 @@ const CardDetail: React.FC<unknown> = observer(() => {
             )}
           </Paper>
         </TabContext>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:id")}
@@ -1020,8 +1065,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1044,8 +1091,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1056,8 +1105,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   <Grid
                     container
                     spacing={1}
-                    alignItems="center"
-                    justifyContent="flex-end"
+                    sx={{
+                      alignItems: "center",
+                      justifyContent: "flex-end",
+                    }}
                   >
                     <Grid>
                       <ContentTrans
@@ -1080,8 +1131,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1092,8 +1145,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
               <Grid
                 container
                 spacing={1}
-                alignItems="center"
-                justifyContent="flex-end"
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "flex-end",
+                }}
               >
                 <Grid>
                   {t(`filter:card_supply.${cardSupplyType || "unknown"}`)}
@@ -1106,8 +1161,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1119,8 +1176,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   spacing={1}
-                  alignItems="center"
-                  justifyContent="flex-end"
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                  }}
                 >
                   <Grid>
                     <CharaNameTrans
@@ -1144,8 +1203,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1159,8 +1220,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   spacing={1}
-                  alignItems="center"
-                  justifyContent="flex-end"
+                  sx={{
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                  }}
                 >
                   <Grid>
                     <ContentTrans
@@ -1193,8 +1256,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={3}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1209,8 +1274,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       spacing={1}
-                      alignItems="center"
-                      justifyContent="flex-end"
+                      sx={{
+                        alignItems: "center",
+                        justifyContent: "flex-end",
+                      }}
                     >
                       <Grid>
                         <ContentTrans
@@ -1244,8 +1311,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1256,8 +1325,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
               <Grid
                 container
                 spacing={1}
-                alignItems="center"
-                justifyContent="flex-end"
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "flex-end",
+                }}
               >
                 <Grid>
                   <Typography style={{ textTransform: "capitalize" }}>
@@ -1291,8 +1362,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1317,8 +1390,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:startAt")}
@@ -1334,8 +1409,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:rarity")}
@@ -1365,8 +1442,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1377,8 +1456,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
               <Grid
                 container
                 direction="row"
-                justifyContent="flex-end"
                 spacing={2}
+                sx={{
+                  justifyContent: "flex-end",
+                }}
               >
                 {!isTrainedOnlyCard && (
                   <Grid size={{ xs: 12, sm: 6, md: 5, lg: 4 }}>
@@ -1400,8 +1481,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={8}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1412,8 +1495,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   <Grid
                     container
                     direction="row"
-                    justifyContent="flex-end"
                     spacing={2}
+                    sx={{
+                      justifyContent: "flex-end",
+                    }}
                   >
                     <Grid>
                       <LinkNoDecoration to={`/music/${cardCutInMusic.id}`}>
@@ -1431,14 +1516,14 @@ const CardDetail: React.FC<unknown> = observer(() => {
               <Divider style={{ margin: "1% 0" }} />
             </Fragment>
           )}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       {!!skill && (
         <Fragment>
           <TypographyHeader>{t("common:skill")}</TypographyHeader>
           <ContainerContent maxWidth="md">
             <PaperContainer>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <SliderRow
                   label={t("card:skillLevel")}
                   value={skillLevel}
@@ -1475,15 +1560,17 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     max={unitCountMax}
                   />
                 )}
-              </Grid>
+              </ColumnGrid>
             </PaperContainer>
-            <GridOut container direction="column">
+            <ColumnGridOut container>
               <Grid
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={2}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1505,8 +1592,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={2}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1522,8 +1611,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     container
                     direction="row"
                     wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
+                    sx={{
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
                   >
                     <Grid size={2}>
                       <Typography
@@ -1544,8 +1635,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                     container
                     direction="row"
                     wrap="nowrap"
-                    justifyContent="space-between"
-                    alignItems="center"
+                    sx={{
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                    }}
                   >
                     <Grid size={2}>
                       <Typography
@@ -1562,14 +1655,14 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   <Divider style={{ margin: "1% 0" }} />
                 </Fragment>
               )}
-            </GridOut>
+            </ColumnGridOut>
           </ContainerContent>
         </Fragment>
       )}
       <TypographyHeader>{t("card:masterRank")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         <PaperContainer>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <SliderRow
               label={t("card:masterRankLevel")}
               value={masterRank}
@@ -1577,24 +1670,32 @@ const CardDetail: React.FC<unknown> = observer(() => {
               min={0}
               max={masterLessons.slice(-1)[0].masterRank}
             />
-          </Grid>
+          </ColumnGrid>
         </PaperContainer>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           {masterRank > 0 && (
             <Fragment>
               <Grid
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={2}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:cost")}
                   </Typography>
                 </Grid>
-                <Grid container justifyContent="flex-end" size={9}>
+                <Grid
+                  container
+                  size={9}
+                  sx={{
+                    justifyContent: "flex-end",
+                  }}
+                >
                   {(() => {
                     const masterLesson = masterLessons.find(
                       (ml) => ml.masterRank === masterRank
@@ -1640,8 +1741,10 @@ const CardDetail: React.FC<unknown> = observer(() => {
                   container
                   direction="row"
                   wrap="nowrap"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Grid size={2}>
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1668,12 +1771,12 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 <Divider style={{ margin: "1% 0" }} />
               </Fragment>
             )}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>{t("card:stats")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         <PaperContainer>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <SliderRow
               label={t("card:cardLevel")}
               value={cardLevel}
@@ -1707,9 +1810,11 @@ const CardDetail: React.FC<unknown> = observer(() => {
             {!!cardEpisode.length && (
               <Grid
                 container
-                alignItems="center"
-                justifyContent="space-between"
                 size={12}
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
               >
                 <Grid size={{ xs: 12, md: 2 }}>
                   <TypographyCaption>{t("card:sideStory")}</TypographyCaption>
@@ -1738,9 +1843,9 @@ const CardDetail: React.FC<unknown> = observer(() => {
                 </Grid>
               </Grid>
             )}
-          </Grid>
+          </ColumnGrid>
         </PaperContainer>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <DetailRow label={t("common:performance")}>
             <Typography>{paramPower(card, 1)}</Typography>
           </DetailRow>
@@ -1785,7 +1890,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
             </Typography>
           </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       {/* <AdSense
         client="ca-pub-7767752375383260"

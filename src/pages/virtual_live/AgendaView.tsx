@@ -13,6 +13,8 @@ import SpoilerCard from "../../components/helpers/SpoilerCard";
 import AgendaBox from "../../components/styled/AgendaBox";
 import AgendaPaper from "../../components/styled/AgendaPaper";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
   ({ data }) => {
     const { t } = useTranslation();
@@ -42,7 +44,13 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
             component={Paper}
             sx={(theme) => ({ margin: theme.spacing("1%", 0) })}
           >
-            <Grid container alignItems="center" size={{ xs: 12, md: 4 }}>
+            <Grid
+              container
+              size={{ xs: 12, md: 4 }}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Skeleton
                 variant="rectangular"
                 sx={() => ({
@@ -53,14 +61,14 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
               />
             </Grid>
             <Grid size={{ xs: 12, md: 8 }}>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <Typography variant="subtitle1">
                   <Skeleton variant="text" width="90%"></Skeleton>
                 </Typography>
                 <Typography variant="body2">
                   <Skeleton variant="text" width="40%"></Skeleton>
                 </Typography>
-              </Grid>
+              </ColumnGrid>
             </Grid>
           </Grid>
         </Container>
@@ -75,9 +83,11 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
         <AgendaPaper>
           <Grid
             container
-            alignItems="center"
             spacing={2}
-            justifyContent="space-between"
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 4 }}>
               <Image
@@ -88,7 +98,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
               ></Image>
             </Grid>
             <Grid size={{ xs: 12, md: 8 }}>
-              <Grid container direction="column" columnSpacing={1}>
+              <ColumnGrid container columnSpacing={1}>
                 <Grid>
                   <ContentTrans
                     contentKey={`virtualLive_name:${data.id}`}
@@ -132,7 +142,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
                     </Typography>
                   </Grid>
                 </Grid>
-              </Grid>
+              </ColumnGrid>
             </Grid>
           </Grid>
         </AgendaPaper>

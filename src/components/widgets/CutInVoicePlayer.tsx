@@ -61,7 +61,14 @@ const CutInVoicePlayer: React.FC<CutInVoicePlayButtonProps> = ({
   }, [filteredVoices]);
 
   return (
-    <Grid className={LEGACY_GRID_NON_ITEM} container columnGap={4} rowGap={2}>
+    <Grid
+      className={LEGACY_GRID_NON_ITEM}
+      container
+      sx={{
+        columnGap: 4,
+        rowGap: 2,
+      }}
+    >
       {voiceUrls.map((url, index) => (
         <Grid key={index}>
           <AudioPlayButton url={url} />

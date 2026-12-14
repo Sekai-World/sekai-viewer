@@ -5,6 +5,8 @@ import { IBondsHonor, IBondsHonorWord } from "../../types";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import BondsDegreeImage from "../../components/widgets/BondsDegreeImage";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 export interface BondsHonorData {
   id: number;
   bond: IBondsHonor;
@@ -45,7 +47,7 @@ const BondsHonorGridView = ({ data }: Props) => {
           />
         </CardContent>
         <CardContent>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <Grid>
               <ContentTrans
                 contentKey={`honor_name:${data.bond.name}`}
@@ -58,7 +60,7 @@ const BondsHonorGridView = ({ data }: Props) => {
                 }}
               />
             </Grid>
-          </Grid>
+          </ColumnGrid>
         </CardContent>
       </Card>
     </Fragment>

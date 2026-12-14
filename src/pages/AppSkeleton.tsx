@@ -30,6 +30,7 @@ import {
 import { Skeleton } from "@mui/material";
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { listItemIconCompat } from "../utils/listItemIconCompat";
 
 const drawerWidth = 240;
 
@@ -201,6 +202,9 @@ const AppSkeleton = () => {
   const theme = useMemo(
     () =>
       createTheme({
+        components: {
+          MuiListItemIcon: listItemIconCompat,
+        },
         palette: {
           mode: preferDarkMode ? "dark" : "light",
           // primary: {

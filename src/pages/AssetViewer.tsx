@@ -264,13 +264,24 @@ const Breadcrumb: React.FC<{ paths: string[] } & BreadcrumbsProps> = ({
           {t("asset_viewer:root")}
         </LinkNoDecoration>
       ) : (
-        <Typography color="text.primary">{t("asset_viewer:root")}</Typography>
+        <Typography
+          sx={{
+            color: "text.primary",
+          }}
+        >
+          {t("asset_viewer:root")}
+        </Typography>
       )}
       {paths
         .filter((path) => path !== "")
         .map((path, idx, arr) =>
           idx === arr.length - 1 ? (
-            <Typography color="text.primary" key={path}>
+            <Typography
+              key={path}
+              sx={{
+                color: "text.primary",
+              }}
+            >
               {path}
             </Typography>
           ) : (

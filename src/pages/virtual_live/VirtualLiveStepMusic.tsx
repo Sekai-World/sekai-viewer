@@ -51,12 +51,20 @@ const VirtualLiveStepMusic: React.FC<{
         <Fragment>
           <Grid
             container
-            alignItems="center"
             spacing={1}
-            justifyContent="space-around"
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-around",
+            }}
           >
             <Grid>
-              <Grid container alignItems="center" spacing={1}>
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>
                   <Typography color="textSecondary">
                     {t("common:title")}
@@ -73,7 +81,13 @@ const VirtualLiveStepMusic: React.FC<{
               </Grid>
             </Grid>
             <Grid>
-              <Grid container alignItems="center" spacing={1}>
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>
                   <Typography color="textSecondary">
                     {t("music:vocal", { count: musicVocal.characters.length })}

@@ -53,6 +53,8 @@ import SortSelects from "../../components/filter/SortSelects";
 import ToggleChipGroup from "../../components/filter/ToggleChipGroup";
 import ViewTypeToggleGroup from "../../components/filter/ViewTypeToggleGroup";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 type ViewGridType = "grid" | "agenda" | "comfy";
 
 function getPaginatedMusics(musics: IMusicInfo[], page: number, limit: number) {
@@ -410,8 +412,10 @@ const MusicList: React.FC<unknown> = observer(() => {
       <ContainerContent>
         <Grid
           container
-          justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            justifyContent: "space-between",
+          }}
         >
           <Grid>
             <ViewTypeToggleGroup
@@ -433,9 +437,15 @@ const MusicList: React.FC<unknown> = observer(() => {
         </Grid>
         <Collapse in={filterOpened}>
           <PaperContainer>
-            <Grid container direction="column" spacing={2}>
+            <ColumnGrid container spacing={2}>
               <FilterRow label={t("filter:music_tag.caption")}>
-                <Grid container spacing={1} alignItems="center">
+                <Grid
+                  container
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   {[
                     "all",
                     "vocaloid",
@@ -482,7 +492,13 @@ const MusicList: React.FC<unknown> = observer(() => {
                 alignCenter={false}
                 labelSx={{ paddingTop: "0.5em" }}
               >
-                <Grid container spacing={1} alignItems="center">
+                <Grid
+                  container
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   {Array.from({ length: 26 }).map((_, idx) => (
                     <Grid key={"chara-filter-" + idx}>
                       {charaIcons[`CharaIcon${idx + 1}` as "CharaIcon1"] ? (
@@ -615,7 +631,7 @@ const MusicList: React.FC<unknown> = observer(() => {
                 onReset={() => resetFilter()}
                 resetDisabled={isFilterEmpty}
               />
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<IMusicInfo>

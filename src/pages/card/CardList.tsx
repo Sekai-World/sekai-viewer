@@ -82,6 +82,8 @@ import CharaIconFilterGroup from "../../components/filter/CharaIconFilterGroup";
 import SortSelects from "../../components/filter/SortSelects";
 import ViewTypeToggleGroup from "../../components/filter/ViewTypeToggleGroup";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 // LocalStorage 键名常量
 const STORAGE_KEYS = {
   CHARACTERS: "card-list-filter-charas",
@@ -670,8 +672,10 @@ const CardList: React.FC<unknown> = observer(() => {
       <ContainerContent>
         <Grid
           container
-          justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            justifyContent: "space-between",
+          }}
         >
           <Grid>
             <ViewTypeToggleGroup
@@ -693,7 +697,7 @@ const CardList: React.FC<unknown> = observer(() => {
         </Grid>
         <Collapse in={filterOpened}>
           <PaperContainer>
-            <Grid container direction="column" spacing={2}>
+            <ColumnGrid container spacing={2}>
               <FilterRow label={t("common:unit")}>
                 <Grid container spacing={1}>
                   {(unitProfiles || [])
@@ -821,7 +825,12 @@ const CardList: React.FC<unknown> = observer(() => {
                             : "default"
                         }
                         label={
-                          <Grid container alignItems="center">
+                          <Grid
+                            container
+                            sx={{
+                              alignItems: "center",
+                            }}
+                          >
                             {Array.from({
                               length: rarity === 5 ? 1 : rarity,
                             }).map((_, idx) => (
@@ -934,7 +943,7 @@ const CardList: React.FC<unknown> = observer(() => {
                   </Button>
                 </Grid>
               </FilterButtonsRow>
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<ICardInfo>
@@ -979,7 +988,12 @@ const CardList: React.FC<unknown> = observer(() => {
           }}
         >
           <Container style={{ paddingBottom: "1em", paddingTop: "1em" }}>
-            <Grid container alignItems="center">
+            <Grid
+              container
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Grid>
                 <TextField
                   select

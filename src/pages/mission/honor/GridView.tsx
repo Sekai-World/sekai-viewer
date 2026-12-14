@@ -6,6 +6,8 @@ import { useAssetI18n } from "../../../utils/i18n";
 import { ContentTrans } from "../../../components/helpers/ContentTrans";
 import DegreeImage from "../../../components/widgets/DegreeImage";
 
+import ColumnGrid from "../../../components/styled/ColumnGrid";
+
 const GridView: React.FC<{ data?: IHonorMission }> = ({ data }) => {
   const { getTranslated } = useAssetI18n();
 
@@ -47,7 +49,7 @@ const GridView: React.FC<{ data?: IHonorMission }> = ({ data }) => {
           />
         </CardMedia>
         <CardContent style={{ paddingBottom: "16px" }}>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <Grid>
               <ContentTrans
                 contentKey={`honor_mission:${data.id}`}
@@ -60,7 +62,7 @@ const GridView: React.FC<{ data?: IHonorMission }> = ({ data }) => {
                 }}
               />
             </Grid>
-          </Grid>
+          </ColumnGrid>
         </CardContent>
       </Card>
     </Fragment>

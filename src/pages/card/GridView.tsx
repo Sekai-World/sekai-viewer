@@ -8,6 +8,8 @@ import { CardSmallImage } from "../../components/widgets/CardImage";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const GridView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
   const { path } = useRouteMatch();
   const { getTranslated } = useAssetI18n();
@@ -48,7 +50,7 @@ const GridView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
         <CardSmallImage card={data}></CardSmallImage>
       </CardMedia>
       <CardContent style={{ paddingBottom: "16px" }}>
-        <Grid container direction="column" spacing={1}>
+        <ColumnGrid container spacing={1}>
           <Grid>
             <ContentTrans
               contentKey={`card_prefix:${data.id}`}
@@ -66,7 +68,7 @@ const GridView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
               {getCharaName(data.characterId)}
             </Typography>
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </CardContent>
     </SpoilerCard>
   );

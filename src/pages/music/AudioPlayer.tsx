@@ -111,7 +111,13 @@ const AudioPlayer: React.FC<{
   return (
     <Paper style={style}>
       <Container>
-        <Grid container justifyContent="space-between" alignItems="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           <Grid size={{ xs: 2, md: 1 }}>{formatTime(playbackTime)}</Grid>
           <Grid size={{ xs: 7, md: 9 }}>
             <Slider
@@ -124,7 +130,13 @@ const AudioPlayer: React.FC<{
           </Grid>
           <Grid size={{ xs: 2, md: 1 }}>{formatTime(totalTime)}</Grid>
         </Grid>
-        <Grid container justifyContent="space-between" alignItems="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
+        >
           {/* <Grid item xs={2} md={1}>
             <IconButton
               onClick={() => {
@@ -165,9 +177,11 @@ const AudioPlayer: React.FC<{
           </Grid>
           <Grid
             container
-            justifyContent="space-between"
-            alignItems="center"
             size={{ xs: 4, md: 3 }}
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={2}>
               <IconButton

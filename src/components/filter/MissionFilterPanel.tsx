@@ -8,6 +8,8 @@ import FilterToggleButton from "./FilterToggleButton";
 import SortSelects from "./SortSelects";
 import ToggleChipGroup from "./ToggleChipGroup";
 
+import ColumnGrid from "../styled/ColumnGrid";
+
 interface MissionFilterPanelProps {
   filterOpen: boolean;
   onToggleFilterOpen: () => void;
@@ -79,8 +81,10 @@ const MissionFilterPanel: React.FC<MissionFilterPanelProps> = ({
     <Fragment>
       <Grid
         container
-        justifyContent="flex-end"
         style={{ marginBottom: "0.5rem" }}
+        sx={{
+          justifyContent: "flex-end",
+        }}
       >
         <FilterToggleButton
           showSortIcon
@@ -91,7 +95,7 @@ const MissionFilterPanel: React.FC<MissionFilterPanelProps> = ({
       </Grid>
       <Collapse in={filterOpen}>
         <PaperContainer>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <FilterRow
               label={t("filter:missionType.caption")}
               after={nestRowsInTypeRow ? sortAndResetRows : undefined}
@@ -106,7 +110,7 @@ const MissionFilterPanel: React.FC<MissionFilterPanelProps> = ({
               />
             </FilterRow>
             {!nestRowsInTypeRow && sortAndResetRows}
-          </Grid>
+          </ColumnGrid>
         </PaperContainer>
       </Collapse>
     </Fragment>

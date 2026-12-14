@@ -84,7 +84,12 @@ export const ChibiListItem: React.FC<{
           <CircularProgress />
         </Box>
       )}
-      <Grid container alignItems="center">
+      <Grid
+        container
+        sx={{
+          alignItems: "center",
+        }}
+      >
         <Grid size="auto">
           <Tooltip title={t("common:show")}>
             <span>
@@ -98,11 +103,27 @@ export const ChibiListItem: React.FC<{
             </span>
           </Tooltip>
         </Grid>
-        <Grid alignSelf="stretch" size="auto">
+        <Grid
+          size="auto"
+          sx={{
+            alignSelf: "stretch",
+          }}
+        >
           <Divider orientation="vertical" />
         </Grid>
-        <Grid margin={1} size="grow">
-          <Grid container alignItems="center" spacing={1}>
+        <Grid
+          size="grow"
+          sx={{
+            margin: 1,
+          }}
+        >
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid size={{ xs: 12, sm: 12, md: 12, lg: "auto", xl: "auto" }}>
               <Typography>
                 {state.id}. {state.spine}
@@ -124,7 +145,11 @@ export const ChibiListItem: React.FC<{
               />
             </Grid>
             <Grid size={{ xs: "grow", sm: "auto" }}>
-              <Box display="flex">
+              <Box
+                sx={{
+                  display: "flex",
+                }}
+              >
                 <Button
                   disabled={!state.selectedAnimation}
                   onClick={() => {
@@ -138,7 +163,12 @@ export const ChibiListItem: React.FC<{
                 </Button>
               </Box>
             </Grid>
-            <Grid alignSelf="stretch" size="auto">
+            <Grid
+              size="auto"
+              sx={{
+                alignSelf: "stretch",
+              }}
+            >
               <Divider orientation="vertical" />
             </Grid>
             <Grid size="auto">
@@ -168,7 +198,14 @@ export const ChibiListItem: React.FC<{
       </Grid>
       <Collapse in={expand} timeout="auto">
         <Divider orientation="horizontal" />
-        <Grid container alignItems="center" spacing={1} padding={1}>
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+            padding: 1,
+          }}
+        >
           <Grid size="auto">
             <Tooltip title={t("chibi:tooltip.flip")}>
               <ToggleButton
@@ -195,15 +232,22 @@ export const ChibiListItem: React.FC<{
               </ToggleButton>
             </Tooltip>
           </Grid>
-          <Grid alignSelf="stretch" size="auto">
+          <Grid
+            size="auto"
+            sx={{
+              alignSelf: "stretch",
+            }}
+          >
             <Divider orientation="vertical" />
           </Grid>
           <Grid size="grow">
             <Stack
               spacing={2}
-              paddingRight={2}
               direction="row"
-              sx={{ alignItems: "center" }}
+              sx={{
+                paddingRight: 2,
+                alignItems: "center",
+              }}
             >
               <RotateRight color="primary" />
               <Slider
@@ -222,15 +266,22 @@ export const ChibiListItem: React.FC<{
               />
             </Stack>
           </Grid>
-          <Grid alignSelf="stretch" size="auto">
+          <Grid
+            size="auto"
+            sx={{
+              alignSelf: "stretch",
+            }}
+          >
             <Divider orientation="vertical" />
           </Grid>
           <Grid size="grow">
             <Stack
               spacing={2}
-              paddingRight={2}
               direction="row"
-              sx={{ alignItems: "center" }}
+              sx={{
+                paddingRight: 2,
+                alignItems: "center",
+              }}
             >
               <ZoomIn color="primary" />
               <Slider

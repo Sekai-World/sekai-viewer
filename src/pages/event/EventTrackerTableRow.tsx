@@ -88,7 +88,13 @@ const RankingCells: React.FC<{
       )}
     </TableCell>
     <TableCell>
-      <Grid container alignItems="center" spacing={1}>
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          alignItems: "center",
+        }}
+      >
         {rankingData.userCheerfulCarnival &&
           rankingData.userCheerfulCarnival.eventId && (
             <Grid size={{ md: 3, lg: 2, xl: 1 }}>
@@ -128,7 +134,12 @@ const ProfileDetail: React.FC<{ rankingData: EventRankingResponse }> = ({
   <Grid size={{ xs: 9, sm: 10, md: 11 }}>
     <Grid container>
       <Grid size={12}>
-        <Typography variant="subtitle1" fontWeight="bold">
+        <Typography
+          variant="subtitle1"
+          sx={{
+            fontWeight: "bold",
+          }}
+        >
           {rankingData.userName}
         </Typography>
         {rankingData.userProfile && (
@@ -223,7 +234,13 @@ export const HistoryRow: React.FC<{
       <TableRow>
         <TableCell colSpan={5} style={{ paddingTop: 0, paddingBottom: 0 }}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Grid container alignItems="center" spacing={2}>
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Grid size={{ xs: 2, md: 1 }}>
                 {rankingData.userCard && (
                   <CardThumb
@@ -317,7 +334,13 @@ export const LiveRow: React.FC<{
       <TableRow>
         <TableCell colSpan={6} style={{ paddingTop: 0, paddingBottom: 0 }}>
           <Collapse in={open} timeout="auto" unmountOnExit>
-            <Grid container alignItems="center" spacing={2}>
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               {rankingData.userCard && (
                 <Grid size={{ xs: 2, md: 1 }}>
                   <CardThumb

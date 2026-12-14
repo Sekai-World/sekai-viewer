@@ -6,6 +6,8 @@ import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { IBoostItem, IGachaTicket, ISkillPracticeTicket } from "../../types";
 import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
+import ColumnGrid from "../styled/ColumnGrid";
+
 const BoostItemIcon: React.FC<{
   id: number;
   height?: number;
@@ -219,12 +221,19 @@ const CommonMaterialIcon: React.FC<{
       className={LEGACY_GRID_NON_ITEM}
       container
       direction="row"
-      alignItems="center"
       spacing={spacing}
-      sx={{ maxWidth }}
+      sx={{
+        alignItems: "center",
+        maxWidth,
+      }}
     >
       <Grid size={mini ? 4 : 12}>
-        <Grid container justifyContent={justify}>
+        <Grid
+          container
+          sx={{
+            justifyContent: justify,
+          }}
+        >
           <Grid>
             {!!materialImage && (
               <Image
@@ -262,7 +271,12 @@ const CommonMaterialIcon: React.FC<{
       </Grid>
       {(typeof quantity === "string" || !Number.isNaN(Number(quantity))) && (
         <Grid size={mini ? 8 : 12}>
-          <Grid container direction="column" alignItems={justify}>
+          <ColumnGrid
+            container
+            sx={{
+              alignItems: justify,
+            }}
+          >
             <Grid>
               <Typography variant="body2">{quantity}</Typography>
             </Grid>
@@ -271,7 +285,7 @@ const CommonMaterialIcon: React.FC<{
                 <Typography variant="body2">(paid)</Typography>
               </Grid>
             )}
-          </Grid>
+          </ColumnGrid>
         </Grid>
       )}
     </Grid>

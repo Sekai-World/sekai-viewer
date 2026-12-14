@@ -9,7 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import { IndexingProgress } from "../../../utils/graphRag/types";
 
 type GraphStats = { nodes: number; edges: number };
@@ -46,10 +46,21 @@ export function GraphRAGIndexingPanel(p: Props) {
     >
       <Stack spacing={2}>
         <Box>
-          <Typography variant="subtitle1" fontWeight={600} gutterBottom>
+          <Typography
+            variant="subtitle1"
+            gutterBottom
+            sx={{
+              fontWeight: 600,
+            }}
+          >
             Build Knowledge Graph
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography
+            variant="body2"
+            sx={{
+              color: "text.secondary",
+            }}
+          >
             Index all Unit Stories and Event Stories to build the knowledge
             graph. Each story is processed in a single LLM call (all episodes
             combined).
@@ -60,7 +71,14 @@ export function GraphRAGIndexingPanel(p: Props) {
             Waiting for story and character data to finish loading.
           </Alert>
         )}
-        <Stack direction="row" spacing={1.5} flexWrap="wrap" useFlexGap>
+        <Stack
+          direction="row"
+          spacing={1.5}
+          useFlexGap
+          sx={{
+            flexWrap: "wrap",
+          }}
+        >
           <Button
             variant="contained"
             color="primary"
@@ -108,14 +126,21 @@ export function GraphRAGIndexingPanel(p: Props) {
             <Box
               sx={{ display: "flex", justifyContent: "space-between", mb: 0.5 }}
             >
-              <Typography variant="body2" fontWeight={500}>
+              <Typography
+                variant="body2"
+                sx={{
+                  fontWeight: 500,
+                }}
+              >
                 Processing story {p.indexingProgress.current} of{" "}
                 {p.indexingProgress.total}
               </Typography>
               <Typography
                 variant="body2"
-                color="text.secondary"
-                fontWeight={600}
+                sx={{
+                  color: "text.secondary",
+                  fontWeight: 600,
+                }}
               >
                 {progressPercent}%
               </Typography>
@@ -129,8 +154,11 @@ export function GraphRAGIndexingPanel(p: Props) {
             {p.isCancelling && (
               <Typography
                 variant="caption"
-                color="warning.main"
-                sx={{ mt: 0.5, display: "block" }}
+                sx={{
+                  color: "warning.main",
+                  mt: 0.5,
+                  display: "block",
+                }}
               >
                 Cancelling—the story currently in progress will finish its LLM
                 call first, then indexing will stop.
@@ -139,9 +167,12 @@ export function GraphRAGIndexingPanel(p: Props) {
             {p.indexingProgress.currentEpisode && (
               <Typography
                 variant="caption"
-                color="text.secondary"
-                sx={{ mt: 0.5, display: "block" }}
                 noWrap
+                sx={{
+                  color: "text.secondary",
+                  mt: 0.5,
+                  display: "block",
+                }}
               >
                 {p.indexingProgress.currentEpisode}
               </Typography>
@@ -169,7 +200,13 @@ export function GraphRAGIndexingPanel(p: Props) {
               </Button>
             }
           >
-            <Typography variant="body2" fontWeight={600} gutterBottom>
+            <Typography
+              variant="body2"
+              gutterBottom
+              sx={{
+                fontWeight: 600,
+              }}
+            >
               Indexing failed
             </Typography>
             <Typography variant="body2">

@@ -303,9 +303,9 @@ const StoryReaderLive2DCanvas: React.FC<{
         </Stage>
         {finished && (
           <Stack
-            alignItems="center"
-            justifyContent="center"
             sx={{
+              alignItems: "center",
+              justifyContent: "center",
               height: "100%",
               width: "100%",
               position: "absolute",

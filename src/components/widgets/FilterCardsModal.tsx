@@ -116,7 +116,13 @@ const FilterCardsModal: React.FC<
       <Dialog {...props}>
         <DialogTitle>{t("music_recommend:addCardDialog.title")}</DialogTitle>
         <DialogContent>
-          <Grid container spacing={1} alignItems="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <FormControl style={{ minWidth: 200 }}>
                 <InputLabel id="add-card-dialog-select-chara-label">

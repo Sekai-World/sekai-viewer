@@ -28,9 +28,11 @@ export function GraphRAGGraphStatus({
       <Box sx={{ mr: "auto" }}>
         <Typography
           variant="caption"
-          color="text.secondary"
-          display="block"
           gutterBottom
+          sx={{
+            color: "text.secondary",
+            display: "block",
+          }}
         >
           Current Graph Status
         </Typography>

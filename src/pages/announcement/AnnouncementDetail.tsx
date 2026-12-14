@@ -66,7 +66,13 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
   return !!announcement ? (
     <Fragment>
       <TypographyHeader>{announcement.title}</TypographyHeader>
-      <Grid container spacing={1} alignItems="center">
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          alignItems: "center",
+        }}
+      >
         <Grid>
           <Typography variant="subtitle2" color="textSecondary">
             {t("announcement:category")}:{" "}
@@ -95,7 +101,13 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
       <Divider style={{ margin: "1% 0" }} />
       <ContainerContent>
         {!!contributors.length && (
-          <Grid container spacing={1} alignItems="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <Typography color="textSecondary">
                 {t("announcement:translators")}

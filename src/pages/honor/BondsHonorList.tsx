@@ -28,6 +28,8 @@ import { characterSelectReducer } from "../../stores/reducers";
 import BondsHonorGridView, { type BondsHonorData } from "./BondsHonorGridView";
 import BondsHonorDetailDialog from "./BondsHonorDetailDialog";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 type ViewGridType = "grid";
 
 const ListCard: { [key: string]: React.FC<{ data?: BondsHonorData }> } = {
@@ -233,8 +235,10 @@ const BondsHonorList = () => {
       <ContainerContent>
         <Grid
           container
-          justifyContent="flex-end"
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            justifyContent: "flex-end",
+          }}
         >
           <FilterToggleButton
             showSortIcon
@@ -249,7 +253,7 @@ const BondsHonorList = () => {
         </Grid>
         <Collapse in={filterOpen}>
           <PaperContainer>
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <FilterRow
                 label={<>{t("filter:character.caption")} 1</>}
                 alignCenter={false}
@@ -284,7 +288,7 @@ const BondsHonorList = () => {
                   setIsHonorGroupOnce((state) => !state)
                 }
               />
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<BondsHonorData>

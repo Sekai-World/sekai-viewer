@@ -49,6 +49,8 @@ import { autorun } from "mobx";
 import FilterCardsModal from "../widgets/FilterCardsModal";
 import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
 
+import ColumnGrid from "../styled/ColumnGrid";
+
 const TeamBuilder: React.FC<{
   teamCards: number[];
   teamCardsStates: ISekaiCardState[];
@@ -616,7 +618,13 @@ const TeamBuilder: React.FC<{
           </Grid>
         </Grid>
         <Grid size={12}>
-          <Grid container spacing={1} justifyContent="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             {teamCards.map((cardId, index) => (
               <Grid key={`team-card-${cardId}`} size={{ xs: 4, md: 2 }}>
                 <CardThumbMedium
@@ -633,16 +641,24 @@ const TeamBuilder: React.FC<{
         </Grid>
         <Grid size={12}>
           {teamCards.length > 0 && (
-            <Grid container spacing={1} alignItems="center">
+            <Grid
+              container
+              spacing={1}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Grid>
                 <TextField
                   label={t("music_recommend:buildTeam.teamPower")}
                   type="number"
-                  InputLabelProps={{
-                    shrink: true,
-                  }}
                   value={teamTotalPower}
                   onChange={(e) => setTeamTotalPower(Number(e.target.value))}
+                  slotProps={{
+                    inputLabel: {
+                      shrink: true,
+                    },
+                  }}
                 />
               </Grid>
               <Grid>
@@ -716,7 +732,13 @@ const TeamBuilder: React.FC<{
               {teamBuildArray.teams.map((team, idx) => (
                 <Grid key={`save-team-${idx}`} size={12}>
                   <Paper variant="outlined" sx={{ p: 1 }}>
-                    <Grid container spacing={1} alignItems="center">
+                    <Grid
+                      container
+                      spacing={1}
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <Grid size={{ xs: 12, md: 2 }}>
                         <Typography># {idx + 1}</Typography>
                       </Grid>
@@ -733,7 +755,13 @@ const TeamBuilder: React.FC<{
                         </Grid>
                       </Grid>
                       <Grid size={{ xs: 12, md: 4 }}>
-                        <Grid container spacing={1} justifyContent="flex-end">
+                        <Grid
+                          container
+                          spacing={1}
+                          sx={{
+                            justifyContent: "flex-end",
+                          }}
+                        >
                           <Grid>
                             <Button
                               variant="outlined"
@@ -801,7 +829,13 @@ const TeamBuilder: React.FC<{
                 </Grid>
                 <Grid size={12}>
                   <Paper variant="outlined" sx={{ p: 1 }}>
-                    <Grid container spacing={1} alignItems="center">
+                    <Grid
+                      container
+                      spacing={1}
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <Grid size={{ xs: 12, md: 3 }}>
                         <Typography>
                           {t("user:profile.title.user_deck")}
@@ -830,7 +864,13 @@ const TeamBuilder: React.FC<{
                         </Grid>
                       </Grid>
                       <Grid size={{ xs: 12, md: 3 }}>
-                        <Grid container spacing={1} justifyContent="flex-end">
+                        <Grid
+                          container
+                          spacing={1}
+                          sx={{
+                            justifyContent: "flex-end",
+                          }}
+                        >
                           <Grid>
                             <Button
                               variant="outlined"
@@ -876,7 +916,13 @@ const TeamBuilder: React.FC<{
               {teamBuildArray.teams.map((team, idx) => (
                 <Grid key={`load-team-${idx}`} size={12}>
                   <Paper variant="outlined" sx={{ p: 1 }}>
-                    <Grid container spacing={1} alignItems="center">
+                    <Grid
+                      container
+                      spacing={1}
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <Grid size={{ xs: 12, md: 3 }}>
                         <Typography># {idx + 1}</Typography>
                       </Grid>
@@ -896,7 +942,13 @@ const TeamBuilder: React.FC<{
                         </Grid>
                       </Grid>
                       <Grid size={{ xs: 12, md: 3 }}>
-                        <Grid container spacing={1} justifyContent="flex-end">
+                        <Grid
+                          container
+                          spacing={1}
+                          sx={{
+                            justifyContent: "flex-end",
+                          }}
+                        >
                           <Grid>
                             <Button
                               variant="outlined"
@@ -941,7 +993,7 @@ const TeamBuilder: React.FC<{
         >
           {editingCard && (
             <Container style={{ paddingBottom: "1em", paddingTop: "1em" }}>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <Grid>
                   <TextField
                     label={t("card:cardLevel")}
@@ -950,10 +1002,12 @@ const TeamBuilder: React.FC<{
                     onChange={(e) =>
                       handleChange(Number(e.target.value), "level")
                     }
-                    inputProps={{
-                      min: "1",
-                    }}
                     fullWidth
+                    slotProps={{
+                      htmlInput: {
+                        min: "1",
+                      },
+                    }}
                   />
                 </Grid>
                 <Grid>
@@ -966,11 +1020,13 @@ const TeamBuilder: React.FC<{
                     onChange={(e) =>
                       handleChange(Number(e.target.value), "masterRank")
                     }
-                    inputProps={{
-                      max: "5",
-                      min: "0",
-                    }}
                     fullWidth
+                    slotProps={{
+                      htmlInput: {
+                        max: "5",
+                        min: "0",
+                      },
+                    }}
                   />
                 </Grid>
                 <Grid>
@@ -981,11 +1037,13 @@ const TeamBuilder: React.FC<{
                     onChange={(e) =>
                       handleChange(Number(e.target.value), "skillLevel")
                     }
-                    inputProps={{
-                      max: "4",
-                      min: "1",
-                    }}
                     fullWidth
+                    slotProps={{
+                      htmlInput: {
+                        max: "4",
+                        min: "1",
+                      },
+                    }}
                   />
                 </Grid>
                 {editingCard.trainable && (
@@ -1026,7 +1084,7 @@ const TeamBuilder: React.FC<{
                     {t("common:delete")}
                   </Button>
                 </Grid>
-              </Grid>
+              </ColumnGrid>
             </Container>
           )}
         </Popover>

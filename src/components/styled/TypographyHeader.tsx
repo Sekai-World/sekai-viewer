@@ -5,12 +5,17 @@ const TypographyHeader = ({
   variant,
   fontWeight,
   ...props
-}: TypographyProps) => {
+}: TypographyProps & { fontWeight?: React.CSSProperties["fontWeight"] }) => {
   return (
     <Typography
       variant={variant || "h6"}
-      fontWeight={fontWeight || "bold"}
       {...props}
+      sx={[
+        {
+          fontWeight: fontWeight || "bold",
+        },
+        ...(Array.isArray(props.sx) ? props.sx : [props.sx]),
+      ]}
     />
   );
 };

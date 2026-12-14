@@ -58,6 +58,8 @@ import { ISekaiCardState, ISekaiCardTeam } from "../../../stores/sekai";
 import { autorun } from "mobx";
 import { assetUrl } from "../../../utils/urls";
 
+import ColumnGrid from "../../../components/styled/ColumnGrid";
+
 function initCOS(N: number = 64) {
   const entries = 2 * N * (N - 1);
   const COS = new Float64Array(entries);
@@ -733,13 +735,14 @@ const SekaiUserImportMember = observer(() => {
             (card) => card.id === (params.row["cardIds"] as number[])[idx]
           );
           return card ? (
-            <Grid
+            <ColumnGrid
               container
-              direction="column"
-              alignItems="center"
               onClick={() => {
                 setEditId(Number(params.row.id));
                 toggleIsCardSelectionOpen();
+              }}
+              sx={{
+                alignItems: "center",
               }}
             >
               <img
@@ -754,7 +757,7 @@ const SekaiUserImportMember = observer(() => {
                 (1 - (params.row["distances"] as number[])[idx] / 64) *
                 100
               ).toFixed(1)}%`}</Typography>
-            </Grid>
+            </ColumnGrid>
           ) : (
             <Fragment></Fragment>
           );
@@ -846,7 +849,7 @@ const SekaiUserImportMember = observer(() => {
         headerName: t("user:profile.import_card.table.row.card_states"),
         renderCell(params) {
           return (
-            <Grid container direction="column">
+            <ColumnGrid container>
               <FormControlLabel
                 control={
                   <Checkbox
@@ -892,7 +895,7 @@ const SekaiUserImportMember = observer(() => {
                 }
                 label={t("card:sideStory2Unlocked") as string}
               ></FormControlLabel>
-            </Grid>
+            </ColumnGrid>
           );
         },
         width: 250,
@@ -966,7 +969,7 @@ const SekaiUserImportMember = observer(() => {
   ]);
 
   return (
-    <Grid container direction="column">
+    <ColumnGrid container>
       <Alert
         severity="warning"
         sx={(theme) => ({ margin: theme.spacing(1, 0) })}
@@ -996,7 +999,13 @@ const SekaiUserImportMember = observer(() => {
             }}
             disabled={isUploading || !cards || !cards.length}
           />
-          <Grid container alignItems="center" spacing={1}>
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <label htmlFor="upload-member-button">
                 <Button
@@ -1078,9 +1087,11 @@ const SekaiUserImportMember = observer(() => {
                       <Grid size={12}>
                         <Grid
                           container
-                          justifyContent="space-around"
-                          alignItems="center"
                           spacing={1}
+                          sx={{
+                            justifyContent: "space-around",
+                            alignItems: "center",
+                          }}
                         >
                           <Grid>
                             <img
@@ -1090,13 +1101,14 @@ const SekaiUserImportMember = observer(() => {
                             />
                           </Grid>
                           <Grid>
-                            <Grid
+                            <ColumnGrid
                               container
-                              direction="column"
-                              alignItems="center"
                               onClick={() => {
                                 setEditId(Number(row.id));
                                 toggleIsCardSelectionOpen();
+                              }}
+                              sx={{
+                                alignItems: "center",
                               }}
                             >
                               <img
@@ -1115,7 +1127,7 @@ const SekaiUserImportMember = observer(() => {
                                 (1 - row.distances[row.useIndex] / 64) *
                                 100
                               ).toFixed(1)}%`}</Typography>
-                            </Grid>
+                            </ColumnGrid>
                           </Grid>
                         </Grid>
                       </Grid>
@@ -1127,14 +1139,16 @@ const SekaiUserImportMember = observer(() => {
                               type="number"
                               fullWidth
                               inputMode="numeric"
-                              inputProps={{
-                                max: 60,
-                                min: 0,
-                              }}
                               label={t("card:cardLevel")}
                               onChange={(e) =>
                                 handleValueChange(e.target.value, "level", row)
                               }
+                              slotProps={{
+                                htmlInput: {
+                                  max: 60,
+                                  min: 0,
+                                },
+                              }}
                             />
                           </Grid>
                           <Grid size={4}>
@@ -1143,10 +1157,6 @@ const SekaiUserImportMember = observer(() => {
                               type="number"
                               fullWidth
                               inputMode="numeric"
-                              inputProps={{
-                                max: 5,
-                                min: 0,
-                              }}
                               label={t(
                                 "user:profile.import_card.table.row.card_master_rank"
                               )}
@@ -1157,6 +1167,12 @@ const SekaiUserImportMember = observer(() => {
                                   row
                                 )
                               }
+                              slotProps={{
+                                htmlInput: {
+                                  max: 5,
+                                  min: 0,
+                                },
+                              }}
                             />
                           </Grid>
                           <Grid size={4}>
@@ -1165,10 +1181,6 @@ const SekaiUserImportMember = observer(() => {
                               type="number"
                               fullWidth
                               inputMode="numeric"
-                              inputProps={{
-                                max: 4,
-                                min: 0,
-                              }}
                               label={t("card:skillLevel")}
                               onChange={(e) =>
                                 handleValueChange(
@@ -1177,12 +1189,18 @@ const SekaiUserImportMember = observer(() => {
                                   row
                                 )
                               }
+                              slotProps={{
+                                htmlInput: {
+                                  max: 4,
+                                  min: 0,
+                                },
+                              }}
                             />
                           </Grid>
                         </Grid>
                       </Grid>
                       <Grid size={12}>
-                        <Grid container direction="column">
+                        <ColumnGrid container>
                           <FormControlLabel
                             control={
                               <Checkbox
@@ -1236,7 +1254,7 @@ const SekaiUserImportMember = observer(() => {
                             }
                             label={t("card:sideStory2Unlocked") as string}
                           ></FormControlLabel>
-                        </Grid>
+                        </ColumnGrid>
                       </Grid>
                     </Grid>
                   </Paper>
@@ -1300,7 +1318,12 @@ const SekaiUserImportMember = observer(() => {
                     }}
                     size={2}
                   >
-                    <Grid container direction="column" alignItems="center">
+                    <ColumnGrid
+                      container
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <img
                         src={url}
                         style={{
@@ -1325,7 +1348,7 @@ const SekaiUserImportMember = observer(() => {
                             64) *
                         100
                       ).toFixed(1)}%`}</Typography>
-                    </Grid>
+                    </ColumnGrid>
                   </Grid>
                 ))}
           </Grid>
@@ -1500,7 +1523,7 @@ const SekaiUserImportMember = observer(() => {
           </DialogActions>
         )}
       </Dialog>
-    </Grid>
+    </ColumnGrid>
   );
 });
 

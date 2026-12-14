@@ -71,7 +71,13 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
   onSelectedParameterChange,
 }) => (
   <Toolbar component={Paper} sx={{ width: "100%" }}>
-    <Grid container spacing={1} alignItems="center">
+    <Grid
+      container
+      spacing={1}
+      sx={{
+        alignItems: "center",
+      }}
+    >
       <Grid>
         <Tooltip title={t("live2d:tooltip.download")}>
           <IconButton onClick={onDownload} size="medium">
@@ -109,7 +115,13 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
         </Tooltip>
       </Grid>
       <Grid>
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid>
             <Autocomplete
               value={selectedMotion}
@@ -135,7 +147,13 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
         </Grid>
       </Grid>
       <Grid>
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid>
             <Autocomplete
               value={selectedExpression}
@@ -162,7 +180,13 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
       </Grid>
       {!!coreModel && (
         <Grid>
-          <Grid container spacing={1} alignItems="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <Autocomplete
                 value={selectedParameter}
@@ -203,7 +227,13 @@ const Live2DToolbar: React.FC<Live2DToolbarProps> = ({
         </Grid>
       )}
       <Grid>
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid>
             <FormControlLabel
               control={

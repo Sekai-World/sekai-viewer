@@ -11,6 +11,8 @@ import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const GridView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
   const { path } = useRouteMatch();
   const { t } = useTranslation();
@@ -65,7 +67,7 @@ const GridView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
         }}
       ></CardMedia>
       <CardContent style={{ paddingBottom: "16px" }}>
-        <Grid container direction="column" spacing={1}>
+        <ColumnGrid container spacing={1}>
           <Grid>
             <ContentTrans
               contentKey={`music_titles:${data.id}`}
@@ -91,7 +93,7 @@ const GridView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
                 .join(", ")}
             </Typography>
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </CardContent>
     </SpoilerCard>
   );

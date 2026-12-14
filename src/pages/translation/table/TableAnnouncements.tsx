@@ -22,6 +22,7 @@ import {
   UserMetadatumModel,
 } from "../../../strapi-model";
 import { useStrapi } from "../../../utils/apiClient";
+import { useStickyRowSelection } from "../../../utils/useStickyRowSelection";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../../stores/root";
 
@@ -43,6 +44,7 @@ const TableMe: React.FC<Props> = observer((props: Props) => {
 
   const [translations, setTranslations] = useState<AnnouncementModel[]>([]);
   const [rowCount, setRowCount] = useState(0);
+  const rowSelection = useStickyRowSelection(props.onSelected);
   const [paginationModel, setPaginationModel] = useState({
     page: 1,
     pageSize: 5,
@@ -186,7 +188,7 @@ const TableMe: React.FC<Props> = observer((props: Props) => {
           paginationMode="server"
           loading={loading}
           rowHeight={45}
-          onRowSelectionModelChange={props.onSelected}
+          {...rowSelection}
           disableColumnFilter
           paginationModel={paginationModel}
           onPaginationModelChange={(model) => setPaginationModel(model)}

@@ -107,7 +107,12 @@ const Signup: React.FC<unknown> = observer(() => {
           }}
         >
           {({ submitForm, isSubmitting, dirty, isValid, values }) => (
-            <Grid container justifyContent="center">
+            <Grid
+              container
+              sx={{
+                justifyContent: "center",
+              }}
+            >
               <Grid>
                 <Form>
                   <Field
@@ -115,12 +120,14 @@ const Signup: React.FC<unknown> = observer(() => {
                     name="username"
                     type="text"
                     label={t("auth:signup.label.username")}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <AccountCircle />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <AccountCircle />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   ></Field>
                   <br />
@@ -130,12 +137,14 @@ const Signup: React.FC<unknown> = observer(() => {
                     name="email"
                     type="email"
                     label={t("auth:signup.label.email")}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Email />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Email />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   ></Field>
                   <br />
@@ -145,12 +154,14 @@ const Signup: React.FC<unknown> = observer(() => {
                     name="password"
                     type="password"
                     label={t("auth:signup.label.password")}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <VpnKey />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <VpnKey />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   ></Field>
                   <br />
@@ -173,12 +184,14 @@ const Signup: React.FC<unknown> = observer(() => {
                     name="confirmPassword"
                     type="password"
                     label={t("auth:signup.label.confirm_password")}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <VpnKey />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <VpnKey />
+                          </InputAdornment>
+                        ),
+                      },
                     }}
                   ></Field>
                   <br />
@@ -217,7 +230,13 @@ const Signup: React.FC<unknown> = observer(() => {
                   <br />
                   <br />
                   <input type="submit" style={{ display: "none" }} />
-                  <Grid container alignItems="center" spacing={1}>
+                  <Grid
+                    container
+                    spacing={1}
+                    sx={{
+                      alignItems: "center",
+                    }}
+                  >
                     <Grid>
                       <Button
                         variant="contained"
