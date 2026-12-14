@@ -159,3 +159,29 @@ describe("MysekaiTalk pagination", () => {
     expect(Axios.get).toHaveBeenCalled();
   });
 });
+
+describe("MysekaiTalk routing", () => {
+  it("reports the talk of a leaf URL, as with React Router v5", async () => {
+    // Inside a splat route, the level's base path must be the route's own
+    // path, not the whole URL; otherwise no leaf URL ever matches.
+    const onSetStory = vi.fn();
+    render(
+      <MemoryRouter initialEntries={["/storyreader/mysekaiTalk/55"]}>
+        <Routes>
+          <Route
+            path="/storyreader/mysekaiTalk/*"
+            element={<MysekaiTalk onSetStory={onSetStory} />}
+          />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    await waitFor(() => {
+      expect(onSetStory).toHaveBeenLastCalledWith({
+        storyType: "mysekaiTalk",
+        storyId: "55",
+        region: "jp",
+      });
+    });
+  });
+});

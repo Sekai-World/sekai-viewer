@@ -42,7 +42,7 @@ initGoogleTagManager("GTM-NFC6SW2");
   const root = createRoot(container!);
   root.render(
     <React.StrictMode>
-      <Router>
+      <Router useTransitions={false}>
         <Suspense fallback={<AppSkeleton />}>
           <RootStoreProvider value={rootStore}>
             <App />

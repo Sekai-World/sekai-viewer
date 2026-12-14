@@ -5,7 +5,8 @@ import React, {
   useMemo,
   Fragment,
 } from "react";
-import { Link, Route, Routes, useMatch, useResolvedPath } from "react-router";
+import { Link, Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import Axios from "axios";
 
 import { useCachedData, getRemoteAssetURL, useLocalStorage } from "../../utils";
@@ -255,7 +256,7 @@ const MysekaiTalk: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const [talks] = useCachedData<IMysekaiTalk>("mysekaiCharacterTalks");
   const [charas] = useCachedData<IGameChara>("gameCharacters");
   const [characterGroups] = useCachedData<IMysekaiGameCharacterUnitGroups>(

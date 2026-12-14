@@ -1,7 +1,8 @@
 import { Grid, styled } from "@mui/material";
 import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useResolvedPath } from "react-router";
+import { Link } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import { IGameChara, IUnitProfile } from "../../types";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { UnitLogoMap } from "../../utils/resources";
@@ -18,7 +19,7 @@ const MemberSelectImg = styled("img")`
 `;
 
 const MemberImage: React.FC<{ id: number }> = ({ id }) => {
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const { region } = useRootStore();
 
   const [url, setUrl] = useState<string>("");

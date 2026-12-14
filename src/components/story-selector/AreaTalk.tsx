@@ -1,5 +1,6 @@
 import React, { useEffect, useCallback, useState } from "react";
-import { Route, Routes, useMatch, useResolvedPath } from "react-router";
+import { Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import WithRouteMatch from "./WithRouteMatch";
 import { useTranslation } from "react-i18next";
 import clsx from "clsx";
@@ -181,7 +182,7 @@ const AreaTalk: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const [areas] = useCachedData<IArea>("areas");
   const [actionSets] = useCachedData<IActionSet>("actionSets");
   const [chara2Ds] = useCachedData<ICharacter2D>("character2ds");

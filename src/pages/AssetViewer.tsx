@@ -334,7 +334,8 @@ const AssetListRow = ({
 const AssetViewer = () => {
   const { region } = useRootStore();
   const { t } = useTranslation();
-  const { pathname } = useLocation();
+  // React Router v5 decoded the pathname (decodeURI); v7 keeps it encoded.
+  const pathname = decodeURI(useLocation().pathname);
   const parser = useMemo(
     () =>
       new XMLParser({

@@ -42,9 +42,10 @@ const Path: React.FC<{
   const [areas] = useCachedData<IArea>("areas");
   const [specialStories] = useCachedData<ISpecialStory>("specialStories");
 
-  const location = useLocation();
-
-  const pathnames = location.pathname.split("/").filter((x) => x);
+  // React Router v5 decoded the pathname (decodeURI); v7 keeps it encoded.
+  const pathnames = decodeURI(useLocation().pathname)
+    .split("/")
+    .filter((x) => x);
   return (
     <Breadcrumbs>
       {pathnames.map((pathname, idx) => {

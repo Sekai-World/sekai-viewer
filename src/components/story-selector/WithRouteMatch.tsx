@@ -1,5 +1,6 @@
 import type React from "react";
-import { type Params, useParams, useResolvedPath } from "react-router";
+import { type Params, useParams } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 
 export interface RouteMatch {
   params: Params;
@@ -15,7 +16,7 @@ const WithRouteMatch: React.FC<{
   children: (match: RouteMatch) => React.ReactNode;
 }> = ({ children }) => {
   const params = useParams();
-  const { pathname: url } = useResolvedPath(".");
+  const url = useRouteBase();
   return children({ params, url });
 };
 

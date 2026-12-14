@@ -1,6 +1,7 @@
 import React, { useMemo, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Route, Routes, useMatch, useResolvedPath } from "react-router";
+import { Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 
 import type { ServerRegion } from "../../types.d";
 
@@ -30,7 +31,7 @@ const StorySelector: React.FC<{
   }) => void;
 }> = ({ onSetStory }) => {
   const { t } = useTranslation();
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
 
   const handleSetStory = onSetStory;
 

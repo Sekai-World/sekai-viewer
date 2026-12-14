@@ -2,7 +2,7 @@ import { Card, CardContent, Typography, Grid } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useResolvedPath } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import { IEventInfo } from "../../types.d";
 import { getRemoteAssetURL } from "../../utils";
 import { useAssetI18n } from "../../utils/i18n";
@@ -17,7 +17,7 @@ import ColumnGrid from "../../components/styled/ColumnGrid";
 const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const { region } = useRootStore();
 
   const [eventLogo, setEventLogo] = useState<string>("");

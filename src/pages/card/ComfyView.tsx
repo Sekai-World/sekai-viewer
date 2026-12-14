@@ -1,7 +1,7 @@
 import { Typography, Grid, Paper } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React from "react";
-import { useResolvedPath } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import { ICardInfo } from "../../types.d";
 import { useCharaName } from "../../utils/i18n";
 import { CardThumb } from "../../components/widgets/CardThumb";
@@ -66,7 +66,7 @@ const ComfyViewSkeleton = () => (
 );
 
 const ComfyView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const getCharaName = useCharaName();
 
   const { isTrainableCard, isTrainedOnlyCard } = useCardType(data);

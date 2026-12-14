@@ -1,7 +1,7 @@
 import { Card, CardContent, Typography } from "@mui/material";
 import { Skeleton } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useResolvedPath } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import { IGachaInfo } from "../../types.d";
 import { getRemoteAssetURL } from "../../utils";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
@@ -11,7 +11,7 @@ import CardMediaCardImg from "../../components/styled/CardMediaCardImg";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
 const GridView: React.FC<{ data?: IGachaInfo }> = observer(({ data }) => {
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const { region } = useRootStore();
 
   const [url, setUrl] = useState<string>("");

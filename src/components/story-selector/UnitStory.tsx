@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { Route, Routes, useMatch, useResolvedPath } from "react-router";
+import { Route, Routes, useMatch } from "react-router";
+import { useRouteBase } from "../../utils/useRouteBase";
 import WithRouteMatch from "./WithRouteMatch";
 
 import { useCachedData } from "../../utils";
@@ -29,7 +30,7 @@ const UnitStory: React.FC<{
     region: ServerRegion;
   }) => void;
 }> = ({ onSetStory }) => {
-  const { pathname: path } = useResolvedPath(".");
+  const path = useRouteBase();
   const [unitProfiles] = useCachedData<IUnitProfile>("unitProfiles");
   const [unitStories] = useCachedData<IUnitStory>("unitStories");
   const { region } = useRootStore();
