@@ -52,6 +52,8 @@ import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import TabPanelPadding from "../../components/styled/TabPanelPadding";
 import ImageWrapper from "../../components/helpers/ImageWrapper";
 
+import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
+
 const UnitLogoImg = styled("img")`
   max-height: 64px;
 `;
@@ -618,15 +620,22 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             </TabPanelPadding>
           </Paper>
         </TabContext>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
-            <Typography variant="subtitle1" fontWeight={600}>
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: 600,
+              }}
+            >
               {t("common:id")}
             </Typography>
             <Typography>{chara.id}</Typography>
@@ -636,11 +645,18 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid>
-              <Typography variant="subtitle1" fontWeight={600}>
+              <Typography
+                variant="subtitle1"
+                sx={{
+                  fontWeight: 600,
+                }}
+              >
                 {t("member:name")}
               </Typography>
             </Grid>
@@ -657,8 +673,10 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("member:hiragana")}
@@ -672,8 +690,10 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("member:gender.caption")}
@@ -685,8 +705,10 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:unit")}
@@ -710,8 +732,10 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={3}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -719,7 +743,13 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                   </Typography>
                 </Grid>
                 <Grid size={8}>
-                  <Grid container spacing={1} justifyContent="flex-end">
+                  <Grid
+                    container
+                    spacing={1}
+                    sx={{
+                      justifyContent: "flex-end",
+                    }}
+                  >
                     <Grid>
                       <Typography style={{ textTransform: "uppercase" }}>
                         {charaUnit[key as "colorCode"]}
@@ -734,11 +764,11 @@ const MemberDetail: React.FC<unknown> = observer(() => {
               <Divider style={{ margin: "1% 0" }} />
             </Fragment>
           ))}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>{t("common:profile")}</TypographyHeader>
       <ContainerContent maxWidth="md">
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           {Object.keys(charaProfile)
             .filter((key) => !["characterId", "scenarioId"].includes(key))
             .map((key) => (
@@ -747,8 +777,10 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                   container
                   direction="row"
                   wrap="nowrap"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Grid size={2}>
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -756,7 +788,12 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                     </Typography>
                   </Grid>
                   <Grid size={{ xs: 6, md: 8 }}>
-                    <Grid container justifyContent="flex-end">
+                    <Grid
+                      container
+                      sx={{
+                        justifyContent: "flex-end",
+                      }}
+                    >
                       <Grid>
                         <ContentTrans
                           contentKey={`character_profile:${charaId}.${key}`}
@@ -781,26 +818,38 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("member:scenario")}
               </Typography>
             </Grid>
-            <Grid container justifyContent="flex-end">
+            <Grid
+              container
+              sx={{
+                justifyContent: "flex-end",
+              }}
+            >
               <LinkNoDecoration
                 to={`/storyreader/charaStory/${charaProfile.characterId}`}
               >
-                <Grid container alignItems="center">
+                <Grid
+                  container
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <OpenInNew />
                 </Grid>
               </LinkNoDecoration>
             </Grid>
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       {charaSupportUnits.length ? (
         <Fragment>
@@ -809,8 +858,10 @@ const MemberDetail: React.FC<unknown> = observer(() => {
             <GridOut
               container
               direction="row"
-              justifyContent="center"
               spacing={2}
+              sx={{
+                justifyContent: "center",
+              }}
             >
               {charaSupportUnits.map((csu) => (
                 <Fragment key={"support-unit-" + csu.id}>
@@ -820,11 +871,12 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                       style={{ textDecoration: "none" }}
                     >
                       <Paper>
-                        <Grid
+                        <ColumnGrid
                           container
-                          direction="column"
                           wrap="nowrap"
-                          alignItems="center"
+                          sx={{
+                            alignItems: "center",
+                          }}
                         >
                           <UnitLogoLargeImg
                             src={UnitLogoMap[region][csu.unit]}
@@ -838,7 +890,7 @@ const MemberDetail: React.FC<unknown> = observer(() => {
                           >
                             {csu.unitName}
                           </Typography>
-                        </Grid>
+                        </ColumnGrid>
                       </Paper>
                     </Link>
                   </Grid>

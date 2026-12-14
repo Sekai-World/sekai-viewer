@@ -26,6 +26,8 @@ import GridOut from "../components/styled/GridOut";
 import LinkNoDecoration from "../components/styled/LinkNoDecoration";
 import DetailRow from "../components/blocks/DetailRow";
 
+import ColumnGrid, { ColumnGridOut } from "../components/styled/ColumnGrid";
+
 const unitIdTagMap: { [key: string]: string } = {
   light_sound: "light_music_club",
   piapro: "vocaloid",
@@ -98,13 +100,15 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             style={{ maxWidth: "100%" }}
           ></img>
         </div>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:id")}
@@ -116,8 +120,10 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={2}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -125,7 +131,12 @@ const UnitDetail: React.FC<unknown> = observer(() => {
               </Typography>
             </Grid>
             <Grid size={{ xs: 6, md: 8 }}>
-              <Grid container justifyContent="flex-end">
+              <Grid
+                container
+                sx={{
+                  justifyContent: "flex-end",
+                }}
+              >
                 <ContentTrans
                   contentKey={`unit_profile:${unit.unit}.profileSentence`}
                   original={unit.profileSentence}
@@ -138,8 +149,10 @@ const UnitDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -159,16 +172,26 @@ const UnitDetail: React.FC<unknown> = observer(() => {
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
           <DetailRow label={t("member:scenario")} labelSize={8}>
-            <Grid container justifyContent="flex-end">
+            <Grid
+              container
+              sx={{
+                justifyContent: "flex-end",
+              }}
+            >
               <LinkNoDecoration to={`/storyreader/unitStory/${unit.unit}`}>
-                <Grid container alignItems="center">
+                <Grid
+                  container
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <OpenInNew />
                 </Grid>
               </LinkNoDecoration>
             </Grid>
           </DetailRow>
           <Divider style={{ margin: "1% 0" }} />
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>
         {t("common:character", {
@@ -176,18 +199,32 @@ const UnitDetail: React.FC<unknown> = observer(() => {
         })}
       </TypographyHeader>
       <ContainerContent maxWidth="md">
-        <GridOut container direction="row" spacing={2} justifyContent="center">
+        <GridOut
+          container
+          direction="row"
+          spacing={2}
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           {unitCharas.map((uc) => (
             <Fragment key={`chara-${uc.id}`}>
               <Grid size={{ xs: 6, md: 4, lg: 3 }}>
                 <Link to={"/chara/" + uc.id} style={{ textDecoration: "none" }}>
                   <Paper>
-                    <Grid container direction="column" alignItems="center">
+                    <ColumnGrid
+                      container
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <Grid>
                         <Grid
                           container
-                          justifyContent="flex-end"
-                          alignItems="flex-start"
+                          sx={{
+                            justifyContent: "flex-end",
+                            alignItems: "flex-start",
+                          }}
                         >
                           <img
                             key={uc.id}
@@ -211,7 +248,7 @@ const UnitDetail: React.FC<unknown> = observer(() => {
                           }}
                         />
                       </Grid>
-                    </Grid>
+                    </ColumnGrid>
                   </Paper>
                 </Link>
               </Grid>
@@ -221,7 +258,14 @@ const UnitDetail: React.FC<unknown> = observer(() => {
       </ContainerContent>
       <TypographyHeader>{t("common:music")}</TypographyHeader>
       <ContainerContent>
-        <GridOut container direction="row" spacing={2} justifyContent="center">
+        <GridOut
+          container
+          direction="row"
+          spacing={2}
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           {unitMusics.map((um) => (
             <Fragment key={`music-${um.id}`}>
               <Grid size={{ xs: 6, md: 3, lg: 2 }}>

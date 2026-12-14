@@ -19,6 +19,8 @@ import { attrIconMap } from "../../utils/resources";
 import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import { CardThumb } from "../../components/widgets/CardThumb";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 export interface IBoostCardItem {
   card: ICardInfo;
   minBonus: number;
@@ -125,7 +127,13 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
     const starCount = rarityValue;
 
     return (
-      <Grid container alignItems="center" wrap="nowrap">
+      <Grid
+        container
+        wrap="nowrap"
+        sx={{
+          alignItems: "center",
+        }}
+      >
         {Array.from({ length: starCount }).map((_, idx) => (
           <Grid key={`rarity-star-${rarityType}-${idx}`} sx={{ height: 16 }}>
             <img src={rarityNormal} alt="rarity star" height="16" />
@@ -163,9 +171,11 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
                   <MenuItem key={`boost-cards-attr-${attr}`} value={attr}>
                     <Grid
                       container
-                      alignItems="center"
                       wrap="nowrap"
                       spacing={1}
+                      sx={{
+                        alignItems: "center",
+                      }}
                     >
                       <Grid>
                         <img
@@ -210,13 +220,13 @@ const EventBoostCardsDialog: React.FC<IEventBoostCardsDialogProps> = ({
           {renderedCards.map((item) => (
             <Grid key={item.card.id} size={{ xs: 4, md: 2 }}>
               <LinkNoDecoration to={`/card/${item.card.id}`} target="_blank">
-                <Grid container direction="column">
+                <ColumnGrid container>
                   <CardThumb cardId={item.card.id} card={item.card} />
                   <Typography align="center" style={{ whiteSpace: "pre-line" }}>
                     +{item.minBonus}
                     {item.maxBonus > item.minBonus ? `~${item.maxBonus}` : ""}%
                   </Typography>
-                </Grid>
+                </ColumnGrid>
               </LinkNoDecoration>
             </Grid>
           ))}

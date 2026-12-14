@@ -174,9 +174,11 @@ const MusicSingleData: React.FC<{ umusic?: UserMusic; music: IMusicInfo }> =
         <Grid size={12}>
           <Grid
             container
-            justifyContent="center"
-            alignItems="center"
             spacing={1}
+            sx={{
+              justifyContent: "center",
+              alignItems: "center",
+            }}
           >
             <Grid size={{ xs: 8, md: 3 }}>
               <ProfileMusicImage
@@ -370,7 +372,9 @@ const SekaiUserStatistics = observer(() => {
         <Accordion
           expanded={characterRankOpen}
           onChange={() => toggleCharacterRankOpen()}
-          TransitionProps={{ unmountOnExit: true }}
+          slotProps={{
+            transition: { unmountOnExit: true },
+          }}
         >
           <AccordionSummary expandIcon={<ExpandMore />}>
             <TypographyHeader>
@@ -397,7 +401,9 @@ const SekaiUserStatistics = observer(() => {
         <Accordion
           expanded={challengeLiveOpen}
           onChange={() => toggleChallengeLiveOpen()}
-          TransitionProps={{ unmountOnExit: true }}
+          slotProps={{
+            transition: { unmountOnExit: true },
+          }}
         >
           <AccordionSummary expandIcon={<ExpandMore />}>
             <TypographyHeader>{t("common:challengeLive")}</TypographyHeader>
@@ -422,7 +428,13 @@ const SekaiUserStatistics = observer(() => {
               ))}
             </Grid>
             <br />
-            <Grid container spacing={1} alignItems="center">
+            <Grid
+              container
+              spacing={1}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Grid>
                 <Typography>{t("music:hi_score")}</Typography>
               </Grid>
@@ -450,7 +462,9 @@ const SekaiUserStatistics = observer(() => {
         <Accordion
           expanded={honorOpen}
           onChange={() => toggleHonorOpen()}
-          TransitionProps={{ unmountOnExit: true }}
+          slotProps={{
+            transition: { unmountOnExit: true },
+          }}
         >
           <AccordionSummary expandIcon={<ExpandMore />}>
             <TypographyHeader>{t("common:mission.honor")}</TypographyHeader>
@@ -483,7 +497,9 @@ const SekaiUserStatistics = observer(() => {
             <Accordion
               expanded={areaItemOpen}
               onChange={() => toggleAreaItemOpen()}
-              TransitionProps={{ unmountOnExit: true }}
+              slotProps={{
+                transition: { unmountOnExit: true },
+              }}
             >
               <AccordionSummary expandIcon={<ExpandMore />}>
                 <TypographyHeader>{t("common:area_item")}</TypographyHeader>
@@ -516,7 +532,13 @@ const SekaiUserStatistics = observer(() => {
                       ])
                       .map((area) => (
                         <Grid key={area.id} size={12}>
-                          <Grid container spacing={1} alignItems="center">
+                          <Grid
+                            container
+                            spacing={1}
+                            sx={{
+                              alignItems: "center",
+                            }}
+                          >
                             <Grid size={{ xs: 4, md: 2 }}>
                               <Tooltip title={area.name}>
                                 <Image
@@ -598,7 +620,9 @@ const SekaiUserStatistics = observer(() => {
         <Accordion
           expanded={musicOpen}
           onChange={() => toggleMusicOpen()}
-          TransitionProps={{ unmountOnExit: true }}
+          slotProps={{
+            transition: { unmountOnExit: true },
+          }}
         >
           <AccordionSummary expandIcon={<ExpandMore />}>
             <TypographyHeader>{t("common:music")}</TypographyHeader>

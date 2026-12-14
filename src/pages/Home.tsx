@@ -63,7 +63,12 @@ const VersionInfo: React.FC<unknown> = () => {
         <ContainerContent>
           <Grid container spacing={2}>
             <Grid>
-              <Grid container alignItems="center">
+              <Grid
+                container
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>{t("home:versionInfo.gameClientVer")}</Grid>
                 <Grid>
                   <Chip label={version.appVersion} />
@@ -71,7 +76,12 @@ const VersionInfo: React.FC<unknown> = () => {
               </Grid>
             </Grid>
             <Grid>
-              <Grid container alignItems="center">
+              <Grid
+                container
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>{t("home:versionInfo.dataVer")}</Grid>
                 <Grid>
                   <Chip label={version.dataVersion} />
@@ -79,7 +89,12 @@ const VersionInfo: React.FC<unknown> = () => {
               </Grid>
             </Grid>
             <Grid>
-              <Grid container alignItems="center">
+              <Grid
+                container
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>{t("home:versionInfo.assetVer")}</Grid>
                 <Grid>
                   <Chip label={version.assetVersion} />
@@ -87,7 +102,12 @@ const VersionInfo: React.FC<unknown> = () => {
               </Grid>
             </Grid>
             <Grid>
-              <Grid container alignItems="center">
+              <Grid
+                container
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>{t("home:versionInfo.multiPlayerVer")}</Grid>
                 <Grid>
                   <Chip label={version.multiPlayVersion} />
@@ -136,9 +156,9 @@ const Home: React.FC = () => {
     <Fragment>
       <ContainerContent>
         <Box
-          paddingTop="1%"
-          paddingBottom="1%"
           sx={{
+            paddingTop: "1%",
+            paddingBottom: "1%",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -162,9 +182,9 @@ const Home: React.FC = () => {
           )}
         </Box>
         <Box
-          paddingTop="1%"
-          paddingBottom="1%"
           sx={{
+            paddingTop: "1%",
+            paddingBottom: "1%",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -187,7 +207,12 @@ const Home: React.FC = () => {
             )
           )}
         </Box>
-        <Grid container justifyContent="center">
+        <Grid
+          container
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           <Grid size={{ xs: 12, md: 8, lg: 6 }}>
             {jpTime === "12/6" ? (
               <img
@@ -316,7 +341,13 @@ const Home: React.FC = () => {
                 to="/card"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <AspectRatio fontSize="small"></AspectRatio>
                   </Grid>
@@ -329,7 +360,13 @@ const Home: React.FC = () => {
                 to="/music"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Album fontSize="small"></Album>
                   </Grid>
@@ -342,7 +379,13 @@ const Home: React.FC = () => {
                 to="/gacha"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <MoveToInbox fontSize="small"></MoveToInbox>
                   </Grid>
@@ -355,7 +398,13 @@ const Home: React.FC = () => {
                 to="/event"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <CalendarText fontSize="small"></CalendarText>
                   </Grid>
@@ -368,7 +417,13 @@ const Home: React.FC = () => {
                 to="/music_recommend"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Calculator fontSize="small"></Calculator>
                   </Grid>
@@ -381,7 +436,13 @@ const Home: React.FC = () => {
                 to="/mysekai/fixture"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <HomeIcon fontSize="small"></HomeIcon>
                   </Grid>
@@ -394,7 +455,13 @@ const Home: React.FC = () => {
                 to="/eventtracker"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Timeline fontSize="small"></Timeline>
                   </Grid>
@@ -407,7 +474,13 @@ const Home: React.FC = () => {
                 to="/storyreader"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Textsms fontSize="small"></Textsms>
                   </Grid>
@@ -422,7 +495,13 @@ const Home: React.FC = () => {
                 to="/settings"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <SettingsIcon fontSize="small"></SettingsIcon>
                   </Grid>
@@ -436,7 +515,13 @@ const Home: React.FC = () => {
                 target="_blank"
                 underline="hover"
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Translate fontSize="small"></Translate>
                   </Grid>
@@ -450,7 +535,13 @@ const Home: React.FC = () => {
                 target="_blank"
                 underline="hover"
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <GitHub fontSize="small"></GitHub>
                   </Grid>
@@ -465,7 +556,13 @@ const Home: React.FC = () => {
                   target="_blank"
                   underline="hover"
                 >
-                  <Grid container direction="row" alignContent="center">
+                  <Grid
+                    container
+                    direction="row"
+                    sx={{
+                      alignContent: "center",
+                    }}
+                  >
                     <Grid>
                       <OpenInNew fontSize="small"></OpenInNew>
                     </Grid>
@@ -480,7 +577,13 @@ const Home: React.FC = () => {
                 target="_blank"
                 underline="hover"
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Patreon fontSize="small" />
                   </Grid>
@@ -509,7 +612,13 @@ const Home: React.FC = () => {
                 to="/about"
                 style={{ color: theme.palette.primary.main }}
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <OpenInNew fontSize="small" />
                   </Grid>
@@ -523,7 +632,13 @@ const Home: React.FC = () => {
                 target="_blank"
                 underline="hover"
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <OpenInNew fontSize="small" />
                   </Grid>
@@ -539,7 +654,13 @@ const Home: React.FC = () => {
                 target="_blank"
                 underline="hover"
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Twitter fontSize="small"></Twitter>
                   </Grid>
@@ -553,7 +674,13 @@ const Home: React.FC = () => {
                 target="_blank"
                 underline="hover"
               >
-                <Grid container direction="row" alignContent="center">
+                <Grid
+                  container
+                  direction="row"
+                  sx={{
+                    alignContent: "center",
+                  }}
+                >
                   <Grid>
                     <Discord fontSize="small"></Discord>
                   </Grid>

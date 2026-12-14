@@ -61,6 +61,8 @@ import {
 } from "../../utils/mysekaiFixtureUtils";
 import { assetUrl } from "../../utils/urls";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
 
@@ -189,10 +191,12 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
     return (
       <Container maxWidth="md">
         <Box
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          minHeight="200px"
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "200px",
+          }}
         >
           <CircularProgress />
         </Box>
@@ -263,13 +267,15 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
           {/* Information Section */}
           <Grid size={12}>
             <PaperContainer>
-              <Grid container direction="column">
+              <ColumnGrid container>
                 {/* ID */}
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:id")}
@@ -281,8 +287,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:title")}
@@ -294,8 +302,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.genre")}
@@ -309,8 +319,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -327,8 +339,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.size")}
@@ -342,8 +356,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.seq")}
@@ -355,8 +371,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.isObtainedByConvert")}
@@ -370,8 +388,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.isEnableSketch")}
@@ -385,8 +405,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.isAssembled")}
@@ -400,8 +422,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                 <Grid
                   container
                   direction="row"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("mysekai:fixture.isDisassembled")}
@@ -417,8 +441,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -446,8 +472,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -456,7 +484,13 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                         {t("mysekai:fixture.materialCost")}
                       </Typography>
                       <Box>
-                        <Grid container spacing={1} alignItems="center">
+                        <Grid
+                          container
+                          spacing={1}
+                          sx={{
+                            alignItems: "center",
+                          }}
+                        >
                           {fixtureMaterialCosts.map(
                             (
                               cost: IMysekaiBlueprintMaterialCost,
@@ -512,8 +546,10 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="flex-start"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -633,7 +669,7 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
                     </Grid>
                   </Fragment>
                 )}
-              </Grid>
+              </ColumnGrid>
             </PaperContainer>
           </Grid>
         </Grid>

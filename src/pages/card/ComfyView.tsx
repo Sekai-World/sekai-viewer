@@ -10,6 +10,8 @@ import { useCardType } from "../../utils";
 import SvgSkeleton from "../../components/styled/SvgSkeleton";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const ComfyViewSkeleton = () => (
   <Paper
     sx={(theme) => ({
@@ -17,15 +19,23 @@ const ComfyViewSkeleton = () => (
       cursor: "pointer",
     })}
   >
-    <Grid
+    <ColumnGrid
       container
-      direction="column"
-      alignItems="center"
       columnSpacing={2}
       rowSpacing={1}
-      justifyContent="space-between"
+      sx={{
+        alignItems: "center",
+        justifyContent: "space-between",
+      }}
     >
-      <Grid container direction="row" spacing={1} justifyContent="center">
+      <Grid
+        container
+        direction="row"
+        spacing={1}
+        sx={{
+          justifyContent: "center",
+        }}
+      >
         <Grid size={4}>
           <SvgSkeleton variant="rectangular" />
         </Grid>
@@ -51,7 +61,7 @@ const ComfyViewSkeleton = () => (
           ></Skeleton>
         </Typography>
       </Grid>
-    </Grid>
+    </ColumnGrid>
   </Paper>
 );
 
@@ -76,14 +86,22 @@ const ComfyView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
           cursor: "pointer",
         })}
       >
-        <Grid
+        <ColumnGrid
           container
-          direction="column"
-          alignItems="center"
-          justifyContent="space-between"
           rowSpacing={1}
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
-          <Grid container direction="row" spacing={1} justifyContent="center">
+          <Grid
+            container
+            direction="row"
+            spacing={1}
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             {!isTrainedOnlyCard && (
               <Grid size={4}>
                 <CardThumb cardId={data.id} />
@@ -96,7 +114,7 @@ const ComfyView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
             )}
           </Grid>
           <Grid style={{ width: "100%" }}>
-            <Grid container direction="column" rowSpacing={0.5}>
+            <ColumnGrid container rowSpacing={0.5}>
               <Grid>
                 <ContentTrans
                   contentKey={`card_prefix:${data.id}`}
@@ -120,9 +138,9 @@ const ComfyView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
                   {getCharaName(data.characterId)}
                 </Typography>
               </Grid>
-            </Grid>
+            </ColumnGrid>
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </Paper>
     </SpoilerCard>
   );

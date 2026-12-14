@@ -11,7 +11,13 @@ const EventAnalyzer = () => {
     <Fragment>
       <TypographyHeader>{t("common:eventAnalyzer")}</TypographyHeader>
       <ContainerContent>
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <FormControl component="fieldset">
             <FormLabel component="legend">{t("common:mode")}</FormLabel>
           </FormControl>

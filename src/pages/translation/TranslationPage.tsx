@@ -102,7 +102,14 @@ const Translation: React.FC<unknown> = observer(() => {
                 <br />
                 <br />
                 <input type="submit" style={{ display: "none" }} />
-                <Grid container alignItems="center" spacing={1} size={3}>
+                <Grid
+                  container
+                  spacing={1}
+                  size={3}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Grid>
                     <Button
                       variant="contained"
@@ -135,7 +142,7 @@ const Translation: React.FC<unknown> = observer(() => {
         <TableAnnouncements
           languages={languages}
           onSelected={(params) => {
-            setSelectedContent(`announcement:${params[0]}`);
+            setSelectedContent(`announcement:${[...params.ids][0]}`);
           }}
         />
         <br />

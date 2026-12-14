@@ -88,24 +88,40 @@ export const GraphViewerToolbar: React.FC<ToolbarProps> = ({
       variant="standard"
       value={searchQuery}
       onChange={(event) => onSearchQueryChange(event.target.value)}
-      inputProps={{ "aria-label": "Search graph nodes" }}
-      InputProps={{
-        startAdornment: (
-          <InputAdornment position="start">
-            <SearchIcon fontSize="small" />
-          </InputAdornment>
-        ),
-      }}
       sx={{ minWidth: 0, flex: 1 }}
+      slotProps={{
+        input: {
+          startAdornment: (
+            <InputAdornment position="start">
+              <SearchIcon fontSize="small" />
+            </InputAdornment>
+          ),
+        },
+
+        htmlInput: { "aria-label": "Search graph nodes" },
+      }}
     />
   );
 
   const nodeTypeSection = (
     <Box>
-      <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 1 }}>
+      <Typography
+        variant="subtitle2"
+        sx={{
+          fontWeight: 600,
+          mb: 1,
+        }}
+      >
         Node type
       </Typography>
-      <Stack direction="row" spacing={0.5} useFlexGap flexWrap="wrap">
+      <Stack
+        direction="row"
+        spacing={0.5}
+        useFlexGap
+        sx={{
+          flexWrap: "wrap",
+        }}
+      >
         {NODE_TYPE_OPTIONS.map(({ type, label, color }) => {
           const active =
             selectedNodeTypes.length === 0 || selectedNodeTypes.includes(type);
@@ -146,7 +162,13 @@ export const GraphViewerToolbar: React.FC<ToolbarProps> = ({
 
   const viewerSettings = (
     <Box>
-      <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 1 }}>
+      <Typography
+        variant="subtitle2"
+        sx={{
+          fontWeight: 600,
+          mb: 1,
+        }}
+      >
         Viewer settings
       </Typography>
       <Stack spacing={1.5}>
@@ -159,7 +181,9 @@ export const GraphViewerToolbar: React.FC<ToolbarProps> = ({
                   onSuppressLowImportanceNodesChange(checked)
                 }
                 size="small"
-                inputProps={{ "aria-label": "Suppress low-importance nodes" }}
+                slotProps={{
+                  input: { "aria-label": "Suppress low-importance nodes" },
+                }}
               />
             }
             label="Hide low-importance nodes"
@@ -168,7 +192,13 @@ export const GraphViewerToolbar: React.FC<ToolbarProps> = ({
               "& .MuiFormControlLabel-label": { fontSize: "0.875rem" },
             }}
           />
-          <Typography variant="caption" color="text.secondary" display="block">
+          <Typography
+            variant="caption"
+            sx={{
+              color: "text.secondary",
+              display: "block",
+            }}
+          >
             Connection limit: {lowImportanceConnectionLimit}
           </Typography>
           <Slider
@@ -187,7 +217,13 @@ export const GraphViewerToolbar: React.FC<ToolbarProps> = ({
         </Box>
         <Divider />
         <Box>
-          <Typography variant="caption" color="text.secondary" display="block">
+          <Typography
+            variant="caption"
+            sx={{
+              color: "text.secondary",
+              display: "block",
+            }}
+          >
             Node size: {Math.round(nodeSizeMultiplier * 100)}%
           </Typography>
           <Slider
@@ -285,8 +321,11 @@ export const GraphViewerToolbar: React.FC<ToolbarProps> = ({
       <Stack
         direction="row"
         spacing={1}
-        alignItems="center"
-        sx={{ minWidth: 0, flexWrap: "nowrap" }}
+        sx={{
+          alignItems: "center",
+          minWidth: 0,
+          flexWrap: "nowrap",
+        }}
       >
         <IconButton
           aria-label="Collapse toolbar"

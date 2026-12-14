@@ -201,8 +201,10 @@ export const CardThumbs: React.FC<{ cardIds: number[] }> = ({ cardIds }) => {
       container
       direction="row"
       spacing={2}
-      justifyContent="center"
-      alignItems="center"
+      sx={{
+        justifyContent: "center",
+        alignItems: "center",
+      }}
     >
       {cardIds.map((cardId, id) => (
         <Grid key={id} size={{ xs: 4, sm: 2 }}>

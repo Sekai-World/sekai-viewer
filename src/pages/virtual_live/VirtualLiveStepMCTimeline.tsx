@@ -170,7 +170,13 @@ const VirtualLiveStepMCTimeline: React.FC<{
         <Grid key={mc.data.Id} size={12}>
           <Paper variant="outlined">
             <ContainerContent>
-              <Grid container alignItems="center" spacing={1}>
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 {mc.type === "spawn" && <MCCharacterSpawn data={mc.data} />}
                 {mc.type === "unspawn" && <MCCharacterUnspawn data={mc.data} />}
                 {mc.type === "talk" && (

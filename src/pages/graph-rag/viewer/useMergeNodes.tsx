@@ -90,7 +90,13 @@ export const useMergeNodes = ({ getNodes, onMerged }: UseMergeNodesOptions) => {
     >
       <DialogTitle>Merge Nodes</DialogTitle>
       <DialogContent>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "text.secondary",
+            mb: 2,
+          }}
+        >
           The first node is retained. The second node is removed and its
           connections are transferred to the retained node.
         </Typography>

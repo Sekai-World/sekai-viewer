@@ -50,6 +50,8 @@ import ChipDifficulty from "../components/styled/ChipDifficulty";
 import TypographyHeader from "../components/styled/TypographyHeader";
 import ContainerContent from "../components/styled/ContainerContent";
 
+import ColumnGrid from "../components/styled/ColumnGrid";
+
 const MusicRecommend: React.FC<unknown> = () => {
   const { t } = useTranslation();
 
@@ -462,13 +464,19 @@ const MusicRecommend: React.FC<unknown> = () => {
           <Step>
             <StepLabel>{t("music_recommend:result.label")}</StepLabel>
             <StepContent>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <Grid>
                   <Alert severity="info">
                     {t("music_recommend:assumption")}
                   </Alert>
                 </Grid>
-                <Grid container alignItems="center" spacing={1}>
+                <Grid
+                  container
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Grid>
                     <Button
                       disabled={activeStep === 0}
@@ -520,7 +528,7 @@ const MusicRecommend: React.FC<unknown> = () => {
                     />
                   </div>
                 </Grid>
-              </Grid>
+              </ColumnGrid>
             </StepContent>
           </Step>
         </Stepper>

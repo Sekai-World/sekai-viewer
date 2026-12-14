@@ -11,7 +11,14 @@ const SubmitButtonRow: React.FC<{
   <Fragment>
     <input type="submit" style={{ display: "none" }} />
     <Grid container spacing={1}>
-      <Grid container alignItems="center" spacing={spacing} size={12}>
+      <Grid
+        container
+        spacing={spacing}
+        size={12}
+        sx={{
+          alignItems: "center",
+        }}
+      >
         <Grid>
           <Button
             variant="contained"

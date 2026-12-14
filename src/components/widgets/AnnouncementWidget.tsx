@@ -42,7 +42,13 @@ const AnnouncementWidget: React.FC<unknown> = () => {
   return (
     <Fragment>
       <TypographyHeader>{t("common:announcement")}</TypographyHeader>
-      <Box padding="3% 5% 3% 3%" maxHeight={340} overflow="auto">
+      <Box
+        sx={{
+          padding: "3% 5% 3% 3%",
+          maxHeight: 340,
+          overflow: "auto",
+        }}
+      >
         <Grid container spacing={1}>
           {isLoading ? (
             <Typography>{t("common:loading")}</Typography>

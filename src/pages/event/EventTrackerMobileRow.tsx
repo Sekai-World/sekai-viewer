@@ -15,7 +15,13 @@ const MobileRowHeader: React.FC<{
   setOpen: (open: boolean) => void;
 }> = ({ rankingData, open, setOpen }) => (
   <Grid size={12}>
-    <Grid container alignItems="center" spacing={1}>
+    <Grid
+      container
+      spacing={1}
+      sx={{
+        alignItems: "center",
+      }}
+    >
       <Grid size={{ xs: 2, sm: 1 }}>
         {!!rankingData.score && (
           <IconButton
@@ -51,7 +57,13 @@ const MobileUserInfo: React.FC<{
   cardExtra?: React.ReactNode;
 }> = ({ rankingData, cardExtra }) => (
   <Grid size={12}>
-    <Grid container alignItems="center" spacing={1}>
+    <Grid
+      container
+      spacing={1}
+      sx={{
+        alignItems: "center",
+      }}
+    >
       {rankingData.userCard && (
         <Grid size={3}>
           {cardExtra}
@@ -66,7 +78,12 @@ const MobileUserInfo: React.FC<{
       <Grid size={9}>
         <Grid container>
           <Grid size={12}>
-            <Typography variant="subtitle1" fontWeight="bold">
+            <Typography
+              variant="subtitle1"
+              sx={{
+                fontWeight: "bold",
+              }}
+            >
               {rankingData.userName}
             </Typography>
             {rankingData.userProfile && (

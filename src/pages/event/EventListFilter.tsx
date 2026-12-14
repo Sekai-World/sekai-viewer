@@ -33,6 +33,8 @@ import {
   UnitLogoMiniMap,
 } from "../../utils/resources";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 type EventFilterStartAtType = "before" | "after";
 
 type EventFilterEventUnitType = "event" | "eventStory" | "eventStoryMain";
@@ -293,13 +295,15 @@ const EventListFilter: React.FC<{
   return (
     <Collapse in={filterOpened}>
       <PaperContainer>
-        <Grid container direction="column" spacing={2}>
+        <ColumnGrid container spacing={2}>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:title")}</TypographyCaption>
@@ -320,10 +324,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:type")}</TypographyCaption>
@@ -355,10 +361,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:startAt")}</TypographyCaption>
@@ -397,6 +405,18 @@ const EventListFilter: React.FC<{
                       onChange={(newVal) =>
                         setStartAt(newVal?.valueOf() ?? undefined)
                       }
+                      slotProps={{
+                        textField: {
+                          // MUI X v8 replaced the native input, whose 20
+                          // character default set the field's width, with
+                          // sections sized to the date text. Keep the old width.
+                          sx: {
+                            "& .MuiPickersInputBase-sectionsContainer": {
+                              width: 172,
+                            },
+                          },
+                        },
+                      }}
                     />
                   </LocalizationProvider>
                 </Grid>
@@ -405,10 +425,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>
@@ -460,10 +482,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("common:unit")}</TypographyCaption>
@@ -507,10 +531,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("event:keyStory")}</TypographyCaption>
@@ -524,10 +550,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>
@@ -543,10 +571,12 @@ const EventListFilter: React.FC<{
           </Grid>
           <Grid
             container
-            alignItems="center"
-            justifyContent="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption>{t("event:boostAttribute")}</TypographyCaption>
@@ -576,7 +606,14 @@ const EventListFilter: React.FC<{
               </Grid>
             </Grid>
           </Grid>
-          <Grid container justifyContent="space-between" spacing={1} size={12}>
+          <Grid
+            container
+            spacing={1}
+            size={12}
+            sx={{
+              justifyContent: "space-between",
+            }}
+          >
             <Grid size={{ xs: 12, md: 2 }}>
               <TypographyCaption sx={{ paddingTop: "0.375em" }}>
                 {t("event:boostCharacters")}
@@ -614,10 +651,12 @@ const EventListFilter: React.FC<{
           {eventBonusCharaId.some((charaId) => charaId >= 21) && (
             <Grid
               container
-              alignItems="center"
-              justifyContent="space-between"
               spacing={1}
               size={12}
+              sx={{
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
             >
               <Grid size={{ xs: 12, md: 2 }}>
                 <TypographyCaption>
@@ -674,10 +713,12 @@ const EventListFilter: React.FC<{
           )}
           <Grid
             container
-            alignItems="center"
             // justify="space-between"
             spacing={1}
             size={12}
+            sx={{
+              alignItems: "center",
+            }}
           >
             <Grid size={{ xs: false, md: 1 }}></Grid>
             <Grid>
@@ -713,7 +754,7 @@ const EventListFilter: React.FC<{
               </Button>
             </Grid>
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </PaperContainer>
     </Collapse>
   );

@@ -187,7 +187,13 @@ const Announcement: React.FC<{
         {targetLoading && <CircularProgress size={20} />}
       </TypographyHeader>
       <ContainerContent maxWidth="md">
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid>
             <Typography color="textSecondary">
               {t("translate:editor.target_lang")}
@@ -219,7 +225,13 @@ const Announcement: React.FC<{
           </Grid>
         </Grid>
         {isTartgetExisted && (
-          <Grid container spacing={1} alignItems="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <Typography color="textSecondary">
                 {t("translate:editor.target_contributors")}
@@ -244,7 +256,13 @@ const Announcement: React.FC<{
             </Grid>
           </Grid>
         )}
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={12}>
             <TextField
               label={t("translate:editor.announcement.target_title")}

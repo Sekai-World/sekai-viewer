@@ -1,4 +1,4 @@
-import { Grid, Collapse } from "@mui/material";
+import { Collapse } from "@mui/material";
 import React, { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { IVirtualLiveInfo } from "../../types.d";
@@ -14,6 +14,8 @@ import PaperContainer from "../../components/styled/PaperContainer";
 import FilterRow from "../../components/filter/FilterRow";
 import FilterSearchField from "../../components/filter/FilterSearchField";
 import SortToggleBar from "../../components/filter/SortToggleBar";
+
+import ColumnGrid from "../../components/styled/ColumnGrid";
 
 type ViewGridType = "agenda";
 type VirtualLiveSortType = "asc" | "desc";
@@ -147,14 +149,14 @@ const VirtualLiveList: React.FC<unknown> = observer(() => {
         />
         <Collapse in={filterOpened}>
           <PaperContainer>
-            <Grid container direction="column" spacing={2}>
+            <ColumnGrid container spacing={2}>
               <FilterRow label={t("common:title")}>
                 <FilterSearchField
                   value={searchTitle}
                   onChange={setSearchTitle}
                 />
               </FilterRow>
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<IVirtualLiveInfo>

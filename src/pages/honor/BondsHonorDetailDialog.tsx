@@ -117,7 +117,12 @@ const BondsHonorDetailDialog: React.FC<{
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogContent>
         <Grid container spacing={2}>
-          <Grid container justifyContent="center">
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             <DegreeImage honorId={data.id} type="mission_reward" />
           </Grid>
         </Grid>
@@ -125,8 +130,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("common:id")}
@@ -138,8 +145,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("common:title")}
@@ -160,8 +169,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("common:rarity")}
@@ -173,13 +184,20 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("member:availableWords")}
           </Typography>
-          <Grid container justifyContent="flex-end">
+          <Grid
+            container
+            sx={{
+              justifyContent: "flex-end",
+            }}
+          >
             {bondsWords?.map((bw) => (
               <Grid key={bw.id} size={{ xs: 10, md: 8, lg: 6, xl: 4 }}>
                 <BondsDegreeWord bondsHonorWordId={bw.id} />
@@ -192,8 +210,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("common:level")}
@@ -210,8 +230,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Grid size={{ xs: 3, md: 2 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
@@ -227,8 +249,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {t("common:bondsRank")}
@@ -247,8 +271,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Grid size={{ xs: 3, md: 2 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
@@ -264,8 +290,10 @@ const BondsHonorDetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Grid size={{ xs: 3, md: 2 }}>
             <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>

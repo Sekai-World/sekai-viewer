@@ -21,6 +21,8 @@ import { observer } from "mobx-react-lite";
 import { autorun } from "mobx";
 import { getErrorMessage } from "../../../utils/errors";
 
+import ColumnGrid from "../../../components/styled/ColumnGrid";
+
 interface Props {
   eventId?: number;
 }
@@ -104,10 +106,16 @@ const SekaiEventRecord = observer((props: Props) => {
   ]);
 
   return (
-    <Grid container direction="column" spacing={1}>
+    <ColumnGrid container spacing={1}>
       {!props.eventId && (
         <Grid>
-          <Grid container spacing={1} alignItems="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <Autocomplete
                 options={(events || [])
@@ -167,7 +175,13 @@ const SekaiEventRecord = observer((props: Props) => {
           </Grid>
         </Grid>
       )}
-      <Grid container spacing={1} alignItems="center">
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          alignItems: "center",
+        }}
+      >
         {!!selectedEvent &&
           !!currEvent &&
           selectedEvent.id === currEvent.eventId &&
@@ -248,7 +262,7 @@ const SekaiEventRecord = observer((props: Props) => {
           </Fragment>
         )}
       </Grid>
-    </Grid>
+    </ColumnGrid>
   );
 });
 

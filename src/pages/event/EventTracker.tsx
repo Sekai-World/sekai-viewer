@@ -381,7 +381,13 @@ const EventTracker: React.FC<unknown> = observer(() => {
     <Fragment>
       <TypographyHeader>{t("common:eventTracker")}</TypographyHeader>
       <ContainerContent>
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid
             sx={{
               width: "100%",

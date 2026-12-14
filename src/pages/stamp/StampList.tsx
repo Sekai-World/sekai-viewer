@@ -23,6 +23,8 @@ import FilterToggleButton from "../../components/filter/FilterToggleButton";
 import CharaIconFilterGroup from "../../components/filter/CharaIconFilterGroup";
 import { SortTypeToggleGroup } from "../../components/filter/SortToggleBar";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const CHARACTER1_SELECTED_STORAGE_KEY = "stamp-list-filter-chara1";
 const CHARACTER2_SELECTED_STORAGE_KEY = "stamp-list-filter-chara2";
 
@@ -229,8 +231,10 @@ const StampList: React.FC<unknown> = () => {
       <ContainerContent>
         <Grid
           container
-          justifyContent="space-between"
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            justifyContent: "space-between",
+          }}
         >
           <Grid>
             <Grid container spacing={1}>
@@ -266,7 +270,7 @@ const StampList: React.FC<unknown> = () => {
         </Grid>
         <Collapse in={filterOpen}>
           <PaperContainer>
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <FilterRow label={<>{t("filter:character.caption")} 1</>}>
                 <CharaIconFilterGroup
                   charas={charas}
@@ -303,11 +307,13 @@ const StampList: React.FC<unknown> = () => {
                   size="small"
                   fullWidth
                   value={searchText}
-                  inputProps={{ "aria-label": t("common:search") }}
                   onChange={(e) => setSearchText(e.target.value)}
+                  slotProps={{
+                    htmlInput: { "aria-label": t("common:search") },
+                  }}
                 />
               </FilterRow>
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<IStampInfo>

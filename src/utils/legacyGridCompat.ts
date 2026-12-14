@@ -136,14 +136,6 @@ export const legacyGridCompat: Components<Theme>["MuiGrid"] = {
       },
     },
     {
-      // The legacy Grid lifted the width limit of the items of a column.
-      props: ({ ownerState }) =>
-        !!ownerState.container &&
-        typeof ownerState.direction === "string" &&
-        ownerState.direction.startsWith("column"),
-      style: { [itemChild]: { maxWidth: "none" } },
-    },
-    {
       props: ({ ownerState }) =>
         !!ownerState.container &&
         (hasSpacing(ownerState.rowSpacing) ||

@@ -20,6 +20,8 @@ import FilterToggleButton from "../../components/filter/FilterToggleButton";
 import HonorCommonFilterRows from "../../components/filter/HonorCommonFilterRows";
 import { useDebounce } from "use-debounce";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 type ViewGridType = "grid";
 
 const ListCard: { [key: string]: React.FC<{ data?: IHonorInfo }> } = {
@@ -151,8 +153,10 @@ const HonorList = () => {
       <ContainerContent>
         <Grid
           container
-          justifyContent="flex-end"
           style={{ marginBottom: "0.5rem" }}
+          sx={{
+            justifyContent: "flex-end",
+          }}
         >
           <FilterToggleButton
             showSortIcon
@@ -163,7 +167,7 @@ const HonorList = () => {
         </Grid>
         <Collapse in={filterOpen}>
           <PaperContainer>
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <FilterRow
                 label={t("filter:honorType.caption")}
                 labelMd={2}
@@ -210,7 +214,7 @@ const HonorList = () => {
                   setIsHonorGroupOnce((state) => !state)
                 }
               />
-            </Grid>
+            </ColumnGrid>
           </PaperContainer>
         </Collapse>
         <InfiniteScroll<IHonorInfo>

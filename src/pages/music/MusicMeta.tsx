@@ -31,6 +31,8 @@ import ChipDifficulty from "../../components/styled/ChipDifficulty";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const MusicMeta = () => {
   const { t } = useTranslation();
 
@@ -166,7 +168,7 @@ const MusicMeta = () => {
     <Fragment>
       <TypographyHeader>{t("common:musicMeta")}</TypographyHeader>
       <ContainerContent>
-        <Grid container direction="column" spacing={1}>
+        <ColumnGrid container spacing={1}>
           <Grid>
             <FormControl variant="standard" size="small">
               <InputLabel htmlFor="search-song-name">Song Name</InputLabel>
@@ -207,7 +209,7 @@ const MusicMeta = () => {
               pagination
             />
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </ContainerContent>
       {/* <AdSense
         client="ca-pub-7767752375383260"

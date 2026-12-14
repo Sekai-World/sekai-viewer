@@ -503,10 +503,12 @@ export const GraphViewer: React.FC<GraphViewerProps> = observer(
           fullScreen={fullscreen}
           maxWidth={fullscreen ? false : "lg"}
           fullWidth={!fullscreen}
-          PaperProps={{
-            sx: fullscreen
-              ? { bgcolor: isDark ? "#0f172a" : "#ffffff" }
-              : { height: "90vh", maxHeight: "90vh" },
+          slotProps={{
+            paper: {
+              sx: fullscreen
+                ? { bgcolor: isDark ? "#0f172a" : "#ffffff" }
+                : { height: "90vh", maxHeight: "90vh" },
+            },
           }}
         >
           <IconButton

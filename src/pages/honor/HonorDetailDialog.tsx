@@ -21,8 +21,10 @@ export const DetailRow: React.FC<{
     container
     direction="row"
     wrap="nowrap"
-    justifyContent="space-between"
-    alignItems="center"
+    sx={{
+      justifyContent: "space-between",
+      alignItems: "center",
+    }}
   >
     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
       {label}
@@ -60,8 +62,10 @@ export const DetailDescriptionRow: React.FC<{
     container
     direction="row"
     wrap="nowrap"
-    justifyContent="space-between"
-    alignItems="center"
+    sx={{
+      justifyContent: "space-between",
+      alignItems: "center",
+    }}
   >
     <Grid size={{ xs: 3, md: 2 }}>
       <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -112,7 +116,12 @@ const DetailDialog: React.FC<{
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogContent>
         <Grid container spacing={2}>
-          <Grid container justifyContent="center">
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             <DegreeImage honorId={data.id} type="mission_reward" />
           </Grid>
         </Grid>

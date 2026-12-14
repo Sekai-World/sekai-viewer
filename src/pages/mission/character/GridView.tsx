@@ -27,11 +27,28 @@ const GridView: React.FC<{ data?: ICharacterMission }> = ({ data }) => {
           cursor: "pointer",
         }}
       >
-        <Grid container alignItems="center">
+        <Grid
+          container
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={12}>
             <CardContent style={{ paddingBottom: "16px" }}>
-              <Grid container spacing={1} alignItems="center">
-                <Grid container justifyContent="center" size={2}>
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                }}
+              >
+                <Grid
+                  container
+                  size={2}
+                  sx={{
+                    justifyContent: "center",
+                  }}
+                >
                   <Chip label={data.seq} />
                 </Grid>
                 <Grid size={10}>

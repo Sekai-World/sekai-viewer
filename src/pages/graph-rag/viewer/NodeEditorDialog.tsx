@@ -118,7 +118,12 @@ export const NodeEditorDialog: React.FC<NodeEditorDialogProps> = ({
       <DialogContent>
         {node && (
           <Stack spacing={1.5} sx={{ pt: 1 }}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               Identifier: {node.identifier ?? node.id}
             </Typography>
             {node.type !== "fact" && (
@@ -180,7 +185,9 @@ export const NodeEditorDialog: React.FC<NodeEditorDialogProps> = ({
                     key={index}
                     direction="row"
                     spacing={1}
-                    alignItems="center"
+                    sx={{
+                      alignItems: "center",
+                    }}
                   >
                     <TextField
                       aria-label={"Original name variant " + (index + 1)}
@@ -223,7 +230,13 @@ export const NodeEditorDialog: React.FC<NodeEditorDialogProps> = ({
                 <Typography variant="subtitle2">Translated names</Typography>
                 {(draft.translatedNames ?? []).map((entry, index) => (
                   <Stack key={index} spacing={1}>
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack
+                      direction="row"
+                      spacing={1}
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <TextField
                         label="Language"
                         value={entry.language}

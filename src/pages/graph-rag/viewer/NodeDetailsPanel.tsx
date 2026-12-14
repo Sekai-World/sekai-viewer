@@ -52,15 +52,23 @@ const TranslatedNames: React.FC<{
 
   return (
     <Box sx={{ mt: 1 }}>
-      <Typography variant="body2" color="text.secondary" gutterBottom>
+      <Typography
+        variant="body2"
+        gutterBottom
+        sx={{
+          color: "text.secondary",
+        }}
+      >
         <strong>Translated Names:</strong>
       </Typography>
       {Object.entries(translatedNames).map(([lang, variants]) => (
         <Box key={lang} sx={{ pl: 2, mb: 0.5 }}>
           <Typography
             variant="caption"
-            color="text.secondary"
-            fontWeight="bold"
+            sx={{
+              color: "text.secondary",
+              fontWeight: "bold",
+            }}
           >
             {lang}:
           </Typography>
@@ -68,9 +76,11 @@ const TranslatedNames: React.FC<{
             <Typography
               key={variant}
               variant="caption"
-              display="block"
-              color="text.secondary"
-              sx={{ pl: 2 }}
+              sx={{
+                display: "block",
+                color: "text.secondary",
+                pl: 2,
+              }}
             >
               {variant} → {translated}
             </Typography>
@@ -87,14 +97,23 @@ const LabeledText: React.FC<{ label: string; text: string }> = ({
   text,
 }) => (
   <>
-    <Typography variant="body2" color="text.secondary" gutterBottom>
+    <Typography
+      variant="body2"
+      gutterBottom
+      sx={{
+        color: "text.secondary",
+      }}
+    >
       <strong>{label}:</strong>
     </Typography>
     <Typography
       variant="caption"
-      display="block"
-      color="text.secondary"
-      sx={{ pl: 2, mb: 1 }}
+      sx={{
+        display: "block",
+        color: "text.secondary",
+        pl: 2,
+        mb: 1,
+      }}
     >
       {text}
     </Typography>
@@ -106,7 +125,16 @@ const EpisodeTags: React.FC<{ tags: EpisodeTag[]; sx?: SxProps<Theme> }> = ({
   sx,
 }) =>
   tags.length > 0 && (
-    <Typography variant="body2" color="text.secondary" gutterBottom sx={sx}>
+    <Typography
+      variant="body2"
+      gutterBottom
+      sx={[
+        {
+          color: "text.secondary",
+        },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
       <strong>Episodes:</strong> {tags.join(", ")}
     </Typography>
   );
@@ -118,14 +146,22 @@ const OriginalNameVariants: React.FC<{ variants: string[] }> = ({
 
   return (
     <Box sx={{ mt: 1 }}>
-      <Typography variant="body2" color="text.secondary" gutterBottom>
+      <Typography
+        variant="body2"
+        gutterBottom
+        sx={{
+          color: "text.secondary",
+        }}
+      >
         <strong>Original Name Variants:</strong>
       </Typography>
       <Typography
         variant="caption"
-        display="block"
-        color="text.secondary"
-        sx={{ pl: 2 }}
+        sx={{
+          display: "block",
+          color: "text.secondary",
+          pl: 2,
+        }}
       >
         {variants.join(", ")}
       </Typography>
@@ -274,11 +310,21 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
 
         {collapsed && node.type === "character" && (
           <Box sx={{ mb: 1 }}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               {node.gender}
             </Typography>
             {node.group && (
-              <Typography variant="body2" color="text.secondary">
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 {node.group}
               </Typography>
             )}
@@ -288,17 +334,41 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
         <Collapse in={!collapsed} timeout={180}>
           {node.type === "character" && (
             <>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Identifier:</strong> {node.identifier}
               </Typography>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Original Name:</strong> {node.originalName}
               </Typography>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Gender:</strong> {node.gender}
               </Typography>
               {node.group && (
-                <Typography variant="body2" color="text.secondary" gutterBottom>
+                <Typography
+                  variant="body2"
+                  gutterBottom
+                  sx={{
+                    color: "text.secondary",
+                  }}
+                >
                   <strong>Group:</strong> {node.group}
                 </Typography>
               )}
@@ -309,10 +379,22 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
 
           {node.type === "group" && (
             <>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Identifier:</strong> {node.identifier}
               </Typography>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Original Name:</strong> {node.originalName}
               </Typography>
               <TranslatedNames translatedNames={node.translatedNames} />
@@ -329,10 +411,22 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
 
           {node.type === "term" && (
             <>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Identifier:</strong> {node.identifier}
               </Typography>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography
+                variant="body2"
+                gutterBottom
+                sx={{
+                  color: "text.secondary",
+                }}
+              >
                 <strong>Original Name:</strong> {node.originalName}
               </Typography>
               <LabeledText label="Description" text={node.description} />
@@ -361,14 +455,17 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
               value={connectionSearch}
               onChange={(event) => setConnectionSearch(event.target.value)}
               placeholder="Search connections"
-              inputProps={{ "aria-label": "Search connections" }}
-              InputProps={{
-                startAdornment: (
-                  <SearchIcon
-                    fontSize="small"
-                    sx={{ mr: 1, color: "text.secondary" }}
-                  />
-                ),
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <SearchIcon
+                      fontSize="small"
+                      sx={{ mr: 1, color: "text.secondary" }}
+                    />
+                  ),
+                },
+
+                htmlInput: { "aria-label": "Search connections" },
               }}
             />
             <Tooltip
@@ -500,8 +597,10 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
                         <Typography
                           component="span"
                           variant="caption"
-                          color="text.secondary"
-                          display="block"
+                          sx={{
+                            color: "text.secondary",
+                            display: "block",
+                          }}
                         >
                           {edge.type === "CHARACTER_RELATION"
                             ? "↔"
@@ -515,8 +614,10 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
                           <Typography
                             component="span"
                             variant="caption"
-                            color="text.secondary"
-                            display="block"
+                            sx={{
+                              color: "text.secondary",
+                              display: "block",
+                            }}
                           >
                             Episodes: {edge.episodeTags.join(", ")}
                           </Typography>
@@ -525,9 +626,11 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
                           <Typography
                             component="span"
                             variant="caption"
-                            color="text.secondary"
-                            display="block"
-                            sx={{ mt: 0.5 }}
+                            sx={{
+                              color: "text.secondary",
+                              display: "block",
+                              mt: 0.5,
+                            }}
                           >
                             <strong>Description:</strong>{" "}
                             {otherNode.description}
@@ -536,16 +639,18 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
                           <Typography
                             component="span"
                             variant="caption"
-                            color="text.secondary"
-                            display="block"
-                            sx={{ fontStyle: "italic", mt: 0.5 }}
+                            sx={{
+                              color: "text.secondary",
+                              display: "block",
+                              fontStyle: "italic",
+                              mt: 0.5,
+                            }}
                           >
                             {edge.context}
                           </Typography>
                         ) : null}
                       </>
                     }
-                    primaryTypographyProps={{ variant: "body2" }}
                     sx={{
                       cursor: isFactConnection ? "default" : "pointer",
                       "&:hover": isFactConnection
@@ -559,18 +664,31 @@ export const NodeDetailsPanel: React.FC<NodeDetailsPanelProps> = ({
                         ? undefined
                         : () => onNodeClick(otherNodeId)
                     }
+                    slotProps={{
+                      primary: { variant: "body2" },
+                    }}
                   />
                 </ListItem>
               );
             })}
           </List>
           {edges.length === 0 && (
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               No connections
             </Typography>
           )}
           {edges.length > 0 && filteredEdges.length === 0 && (
-            <Typography variant="body2" color="text.secondary">
+            <Typography
+              variant="body2"
+              sx={{
+                color: "text.secondary",
+              }}
+            >
               No matching connections
             </Typography>
           )}

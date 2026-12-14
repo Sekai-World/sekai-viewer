@@ -11,7 +11,13 @@ interface Props {
 
 const SekaiUserDeck = observer((props: Props) => {
   return (
-    <Grid container spacing={2} justifyContent="center">
+    <Grid
+      container
+      spacing={2}
+      sx={{
+        justifyContent: "center",
+      }}
+    >
       {Array.from({ length: 5 }).map((_, idx) => (
         <Grid key={`user-deck-${idx}`} size={{ xs: 4, md: 2 }}>
           <CardThumbMedium

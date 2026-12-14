@@ -111,7 +111,13 @@ const CharacterMissionList: React.FC<unknown> = () => {
         {t("common:mission.main")} - {t("common:character")}
       </TypographyHeader>
       <ContainerContent maxWidth="md">
-        <Grid container spacing={1} justifyContent="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           {characterProfiles && characterProfiles.length ? (
             <Fragment>
               <Grid size={{ xs: 12, md: 4 }}>

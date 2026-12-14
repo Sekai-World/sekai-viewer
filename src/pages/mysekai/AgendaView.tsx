@@ -31,6 +31,8 @@ import AgendaPaper from "../../components/styled/AgendaPaper";
 import { assetUrl } from "../../utils/urls";
 import { observer } from "mobx-react-lite";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const AgendaView: React.FC<{
   data?: IMysekaiFixtureInfo;
 }> = observer(({ data }) => {
@@ -81,7 +83,13 @@ const AgendaView: React.FC<{
     return (
       <AgendaBox>
         <AgendaPaper>
-          <Grid container alignItems="center" spacing={1}>
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid size={{ xs: 3, sm: 2, md: 1 }}>
               <Skeleton
                 variant="rectangular"
@@ -133,15 +141,17 @@ const AgendaView: React.FC<{
         <AgendaPaper style={{ cursor: "pointer" }}>
           <Grid
             container
-            alignItems="center"
             spacing={1}
-            justifyContent="space-between"
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid size={{ xs: 3, sm: 2, md: 1 }}>
               <Image src={thumbnailUrl} alt={data.name} bgColor=""></Image>
             </Grid>
             <Grid size={{ xs: 10, sm: 4, md: 4 }}>
-              <Grid container direction="column">
+              <ColumnGrid container>
                 <Grid>
                   <Typography
                     variant="subtitle1"
@@ -168,7 +178,7 @@ const AgendaView: React.FC<{
                     </Typography>
                   </Grid>
                 )}
-              </Grid>
+              </ColumnGrid>
             </Grid>
             <Grid size={{ xs: 10, sm: 4, md: 4 }}>
               {tagNames &&
@@ -197,7 +207,13 @@ const AgendaView: React.FC<{
             <Grid size={{ xs: 6, sm: 3, md: 3 }}>
               {fixtureMaterialCosts && fixtureMaterialCosts.length > 0 && (
                 <Grid>
-                  <Grid container spacing={0.5} alignItems="center">
+                  <Grid
+                    container
+                    spacing={0.5}
+                    sx={{
+                      alignItems: "center",
+                    }}
+                  >
                     {fixtureMaterialCosts.map(
                       (cost: IMysekaiBlueprintMaterialCost, index: number) => {
                         const { mysekaiMaterialId, quantity } = cost;

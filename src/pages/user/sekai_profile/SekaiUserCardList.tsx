@@ -67,6 +67,8 @@ import FilterButtonsRow from "../../../components/filter/FilterButtonsRow";
 import SortSelects from "../../../components/filter/SortSelects";
 import ToggleChipGroup from "../../../components/filter/ToggleChipGroup";
 
+import ColumnGrid from "../../../components/styled/ColumnGrid";
+
 type EditableSekaiCardField =
   | "level"
   | "masterRank"
@@ -410,7 +412,12 @@ const SekaiUserCardList = observer(() => {
   return !!sekaiCardTeam ? (
     <Grid container spacing={1}>
       <Grid size={12}>
-        <Grid container justifyContent="space-between">
+        <Grid
+          container
+          sx={{
+            justifyContent: "space-between",
+          }}
+        >
           <Grid>
             <Grid container spacing={1}>
               <Grid>
@@ -503,7 +510,7 @@ const SekaiUserCardList = observer(() => {
       </Grid>
       <Grid size={12}>
         <Collapse in={filterOpen}>
-          <Grid container direction="column" spacing={2}>
+          <ColumnGrid container spacing={2}>
             <FilterRow
               label={t("filter:character.caption")}
               spaceBetween={false}
@@ -713,7 +720,7 @@ const SekaiUserCardList = observer(() => {
                 </Button>
               </Grid>
             </FilterButtonsRow>
-          </Grid>
+          </ColumnGrid>
         </Collapse>
       </Grid>
       <Grid size={12}>
@@ -748,7 +755,7 @@ const SekaiUserCardList = observer(() => {
       >
         {card && (
           <Container>
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <Grid>
                 <TextField
                   label={t("card:cardLevel")}
@@ -757,11 +764,13 @@ const SekaiUserCardList = observer(() => {
                   onChange={(e) =>
                     handleChange(Number(e.target.value), "level")
                   }
-                  inputProps={{
-                    max: getMaxRarity(card),
-                    min: "1",
-                  }}
                   fullWidth
+                  slotProps={{
+                    htmlInput: {
+                      max: getMaxRarity(card),
+                      min: "1",
+                    },
+                  }}
                 />
               </Grid>
               <Grid>
@@ -774,11 +783,13 @@ const SekaiUserCardList = observer(() => {
                   onChange={(e) =>
                     handleChange(Number(e.target.value), "masterRank")
                   }
-                  inputProps={{
-                    max: "5",
-                    min: "0",
-                  }}
                   fullWidth
+                  slotProps={{
+                    htmlInput: {
+                      max: "5",
+                      min: "0",
+                    },
+                  }}
                 />
               </Grid>
               <Grid>
@@ -789,11 +800,13 @@ const SekaiUserCardList = observer(() => {
                   onChange={(e) =>
                     handleChange(Number(e.target.value), "skillLevel")
                   }
-                  inputProps={{
-                    max: "4",
-                    min: "1",
-                  }}
                   fullWidth
+                  slotProps={{
+                    htmlInput: {
+                      max: "4",
+                      min: "1",
+                    },
+                  }}
                 />
               </Grid>
               <Grid>
@@ -830,7 +843,7 @@ const SekaiUserCardList = observer(() => {
                   {t("common:delete")}
                 </Button>
               </Grid>
-            </Grid>
+            </ColumnGrid>
           </Container>
         )}
       </Popover>
@@ -859,73 +872,75 @@ const SekaiUserCardList = observer(() => {
             label={t("common:event")}
             value={eventId}
             onChange={(e) => setEventId(Number(e.target.value))}
-            InputProps={{
-              endAdornment: (
-                <InputAdornment position="start">
-                  <IconButton
-                    size="small"
-                    onClick={() => {
-                      const bonuses = eventDeckBonuses!.filter(
-                        (edb) =>
-                          edb.eventId === eventId &&
-                          edb.bonusRate === 50 &&
-                          edb.cardAttr
-                      );
-                      const attr = bonuses[0].cardAttr;
-                      dispatchRaritySelected({
-                        payload: {
-                          cardRarityType: "",
-                          rarity: 0,
-                        },
-                        storeName: "user-profile-sekai-cards-filter-rarities",
-                        type: "reset",
-                      });
-                      dispatchAttrSelected({
-                        payload: attr!,
-                        storeName: "user-profile-sekai-cards-filter-attrs",
-                        type: "add",
-                      });
-                      const charas = bonuses.map((bonus) =>
-                        charaUnits!.find(
-                          (cu) => cu.id === bonus.gameCharacterUnitId
-                        )!
-                      );
-                      dispatchCharacterSelected({
-                        payload: 0,
-                        storeName: "user-profile-sekai-cards-filter-charas",
-                        type: "reset",
-                      });
-                      charas.forEach((chara) =>
-                        dispatchCharacterSelected({
-                          payload: chara.gameCharacterId,
-                          storeName: "user-profile-sekai-cards-filter-charas",
-                          type: "add",
-                        })
-                      );
-                      dispatchSupportUnitSelected({
-                        payload: "",
-                        storeName:
-                          "user-profile-sekai-cards-filter-support-units",
-                        type: "reset",
-                      });
-                      charas
-                        .filter((chara) => chara.gameCharacterId >= 21)
-                        .forEach((chara) => {
-                          dispatchSupportUnitSelected({
-                            payload: chara.unit,
-                            storeName:
-                              "user-profile-sekai-cards-filter-support-units",
-                            type: "add",
-                          });
+            slotProps={{
+              input: {
+                endAdornment: (
+                  <InputAdornment position="start">
+                    <IconButton
+                      size="small"
+                      onClick={() => {
+                        const bonuses = eventDeckBonuses!.filter(
+                          (edb) =>
+                            edb.eventId === eventId &&
+                            edb.bonusRate === 50 &&
+                            edb.cardAttr
+                        );
+                        const attr = bonuses[0].cardAttr;
+                        dispatchRaritySelected({
+                          payload: {
+                            cardRarityType: "",
+                            rarity: 0,
+                          },
+                          storeName: "user-profile-sekai-cards-filter-rarities",
+                          type: "reset",
                         });
-                      handleEventClose();
-                    }}
-                    disabled={eventId === 0}
-                  >
-                    <Check />
-                  </IconButton>
-                </InputAdornment>
-              ),
+                        dispatchAttrSelected({
+                          payload: attr!,
+                          storeName: "user-profile-sekai-cards-filter-attrs",
+                          type: "add",
+                        });
+                        const charas = bonuses.map((bonus) =>
+                          charaUnits!.find(
+                            (cu) => cu.id === bonus.gameCharacterUnitId
+                          )!
+                        );
+                        dispatchCharacterSelected({
+                          payload: 0,
+                          storeName: "user-profile-sekai-cards-filter-charas",
+                          type: "reset",
+                        });
+                        charas.forEach((chara) =>
+                          dispatchCharacterSelected({
+                            payload: chara.gameCharacterId,
+                            storeName: "user-profile-sekai-cards-filter-charas",
+                            type: "add",
+                          })
+                        );
+                        dispatchSupportUnitSelected({
+                          payload: "",
+                          storeName:
+                            "user-profile-sekai-cards-filter-support-units",
+                          type: "reset",
+                        });
+                        charas
+                          .filter((chara) => chara.gameCharacterId >= 21)
+                          .forEach((chara) => {
+                            dispatchSupportUnitSelected({
+                              payload: chara.unit,
+                              storeName:
+                                "user-profile-sekai-cards-filter-support-units",
+                              type: "add",
+                            });
+                          });
+                        handleEventClose();
+                      }}
+                      disabled={eventId === 0}
+                    >
+                      <Check />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              },
             }}
           >
             {events &&

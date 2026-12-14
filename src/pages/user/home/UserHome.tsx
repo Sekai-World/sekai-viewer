@@ -73,7 +73,13 @@ const UserHome: React.FC<unknown> = observer(() => {
         <Grid container spacing={2}>
           <Grid size={{ xs: 12, md: 4 }}>
             <Grid container spacing={2}>
-              <Grid container justifyContent="center" size={12}>
+              <Grid
+                container
+                size={12}
+                sx={{
+                  justifyContent: "center",
+                }}
+              >
                 <Avatar
                   src={avatarUrl || ""}
                   sx={(theme) => ({
@@ -90,7 +96,13 @@ const UserHome: React.FC<unknown> = observer(() => {
                   {(nickname || "").substring(0, 2).toUpperCase()}
                 </Avatar>
               </Grid>
-              <Grid container justifyContent="center" size={12}>
+              <Grid
+                container
+                size={12}
+                sx={{
+                  justifyContent: "center",
+                }}
+              >
                 <Box
                   component="input"
                   sx={{ display: "none" }}
@@ -132,7 +144,13 @@ const UserHome: React.FC<unknown> = observer(() => {
                   }}
                 />
                 <label htmlFor="upload-avatar-button">
-                  <Grid container alignItems="center" spacing={1}>
+                  <Grid
+                    container
+                    spacing={1}
+                    sx={{
+                      alignItems: "center",
+                    }}
+                  >
                     <Grid>
                       <Button
                         variant="outlined"
@@ -152,7 +170,13 @@ const UserHome: React.FC<unknown> = observer(() => {
                   </Grid>
                 </label>
               </Grid>
-              <Grid container justifyContent="center" size={12}>
+              <Grid
+                container
+                size={12}
+                sx={{
+                  justifyContent: "center",
+                }}
+              >
                 <Button
                   onClick={() => {
                     logout();
@@ -170,8 +194,17 @@ const UserHome: React.FC<unknown> = observer(() => {
           <Grid size={{ xs: 12, md: 8 }}>
             <Grid container spacing={1}>
               <Grid size={12}>
-                <Grid container justifyContent="space-between">
-                  <Typography fontWeight="bold">
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                    }}
+                  >
                     {t("user:profile.username")}
                   </Typography>
                   <Typography>{userinfo?.username}</Typography>
@@ -183,10 +216,16 @@ const UserHome: React.FC<unknown> = observer(() => {
               <Grid size={12}>
                 <Grid
                   container
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
-                  <Typography fontWeight="bold">
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                    }}
+                  >
                     {t("user:profile.nickname")}
                     {!isEditingNickname && (
                       <IconButton
@@ -223,32 +262,33 @@ const UserHome: React.FC<unknown> = observer(() => {
                               component={TextField}
                               name="nickname"
                               type="text"
-                              // label={t("auth:profile.nickname")}
-                              InputProps={{
-                                endAdornment: (
-                                  <InputAdornment position="end">
-                                    <IconButton
-                                      size="small"
-                                      onClick={() => submitForm()}
-                                      disabled={isSubmitting}
-                                    >
-                                      {isSubmitting ? (
-                                        <CircularProgress size={24} />
-                                      ) : (
-                                        <Check />
-                                      )}
-                                    </IconButton>
-                                    <IconButton
-                                      size="small"
-                                      disabled={isSubmitting}
-                                      onClick={() =>
-                                        setIsEditingNickname(false)
-                                      }
-                                    >
-                                      <Clear />
-                                    </IconButton>
-                                  </InputAdornment>
-                                ),
+                              slotProps={{
+                                input: {
+                                  endAdornment: (
+                                    <InputAdornment position="end">
+                                      <IconButton
+                                        size="small"
+                                        onClick={() => submitForm()}
+                                        disabled={isSubmitting}
+                                      >
+                                        {isSubmitting ? (
+                                          <CircularProgress size={24} />
+                                        ) : (
+                                          <Check />
+                                        )}
+                                      </IconButton>
+                                      <IconButton
+                                        size="small"
+                                        disabled={isSubmitting}
+                                        onClick={() =>
+                                          setIsEditingNickname(false)
+                                        }
+                                      >
+                                        <Clear />
+                                      </IconButton>
+                                    </InputAdornment>
+                                  ),
+                                },
                               }}
                             ></Field>
                             <input type="submit" style={{ display: "none" }} />
@@ -265,8 +305,17 @@ const UserHome: React.FC<unknown> = observer(() => {
                 <Divider />
               </Grid>
               <Grid size={12}>
-                <Grid container justifyContent="space-between">
-                  <Typography fontWeight="bold">
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                    }}
+                  >
                     {t("user:profile.role")}
                   </Typography>
                   <Typography>{userinfo?.role}</Typography>
@@ -278,10 +327,16 @@ const UserHome: React.FC<unknown> = observer(() => {
               <Grid size={12}>
                 <Grid
                   container
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
-                  <Typography fontWeight="bold">
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                    }}
+                  >
                     {t("user:profile.email")}
                   </Typography>
                   {isShowEmail ? (
@@ -300,8 +355,17 @@ const UserHome: React.FC<unknown> = observer(() => {
                 <Divider />
               </Grid>
               <Grid size={12}>
-                <Grid container justifyContent="space-between">
-                  <Typography fontWeight="bold">
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "space-between",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                    }}
+                  >
                     {t("user:profile.email_confirmed")}
                   </Typography>
                   <Typography
@@ -323,10 +387,16 @@ const UserHome: React.FC<unknown> = observer(() => {
               <Grid size={12}>
                 <Grid
                   container
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
-                  <Typography fontWeight="bold">
+                  <Typography
+                    sx={{
+                      fontWeight: "bold",
+                    }}
+                  >
                     {t("auth:signup.label.prefer_langs")}
                     {!isEditingPreferLangs && (
                       <IconButton
@@ -362,7 +432,12 @@ const UserHome: React.FC<unknown> = observer(() => {
                       {({ submitForm, isSubmitting }) => (
                         <Fragment>
                           <Form>
-                            <Grid container alignItems="center">
+                            <Grid
+                              container
+                              sx={{
+                                alignItems: "center",
+                              }}
+                            >
                               <Grid>
                                 <FormControl>
                                   <InputLabel htmlFor="select-prefer-langs">

@@ -69,10 +69,11 @@ import TypographyCaption from "../../components/styled/TypographyCaption";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
-import GridOut from "../../components/styled/GridOut";
 import EmbedVideoPlayer from "../../components/blocks/EmbedVideoPlayer";
 import { addID3Tags } from "../../utils/mp3";
 import { addFlacTags } from "../../utils/flac";
+
+import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
 
 const MusicDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
@@ -346,7 +347,13 @@ const MusicDetail: React.FC<unknown> = observer(() => {
   const getVocalCharaIcons: (index: number) => JSX.Element = useCallback(
     (index: number) => {
       return (
-        <Grid container columnSpacing={1} alignItems="center">
+        <Grid
+          container
+          columnSpacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           {musicVocal[index].characters.map((chara) =>
             chara.characterType === "game_character" ? (
               <Grid key={`chara-${chara.characterId}`}>
@@ -518,9 +525,11 @@ const MusicDetail: React.FC<unknown> = observer(() => {
       return (
         <Grid
           container
-          alignItems="center"
-          justifyContent="space-between"
           size={12}
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
           <Grid size={{ xs: 12, md: 2 }}>
             <TypographyCaption>{t("music:vocal")}</TypographyCaption>
@@ -578,7 +587,12 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           musicOriginal?.videoLink ? (
           <EmbedVideoPlayer videoUrl={musicOriginal.videoLink} />
         ) : (
-          <Grid container justifyContent="center">
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             <Grid size={{ xs: 12, sm: 6 }}>
               <div
                 onClick={() => {
@@ -597,12 +611,14 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           </Grid>
         )}
         <PaperContainer>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <Grid
               container
-              alignItems="center"
-              justifyContent="space-between"
               size={12}
+              sx={{
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
             >
               <Grid size={{ xs: 12, md: 2 }}>
                 <TypographyCaption>{t("common:type")}</TypographyCaption>
@@ -700,9 +716,11 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             />
             <Grid
               container
-              alignItems="center"
-              justifyContent="space-between"
               size={12}
+              sx={{
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
             >
               <Grid size={{ xs: 12, md: 2 }}>
                 <TypographyCaption>
@@ -743,9 +761,11 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             {vocalPreviewVal === "1" ? (
               <Grid
                 container
-                alignItems="center"
-                justifyContent="space-between"
                 size={12}
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
               >
                 <Grid size={{ xs: 12, md: 2 }}>
                   <TypographyCaption>
@@ -761,7 +781,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                 </Grid>
               </Grid>
             ) : null}
-          </Grid>
+          </ColumnGrid>
         </PaperContainer>
         {vocalPreviewVal === "0" &&
           musicVocalTypes.length &&
@@ -785,13 +805,15 @@ const MusicDetail: React.FC<unknown> = observer(() => {
               offset={trimSilence ? music.fillerSec : 0}
             />
           )}
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:id")}
@@ -803,8 +825,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -825,8 +849,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("music:tag", {
@@ -854,8 +880,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("music:category", {
@@ -879,8 +907,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("music:actualPlaybackTime")}
@@ -892,8 +922,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("music:arranger")}
@@ -905,8 +937,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("music:composer")}
@@ -918,8 +952,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("music:lyricist")}
@@ -933,8 +969,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                   {t("music:danceMember", {
@@ -969,8 +1007,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:startAt")}
@@ -986,8 +1026,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                   {t("music:vocalTab.original_video")}
@@ -1007,27 +1049,29 @@ const MusicDetail: React.FC<unknown> = observer(() => {
               <Divider style={{ margin: "1% 0" }} />
             </Fragment>
           )}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>
         {t("music:vocal", { count: musicVocal.length })}
       </TypographyHeader>
       <ContainerContent maxWidth="md">
         <PaperContainer>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <VocalTypeSelector
               vocalType={selectedVocalType}
               onSelect={(v) => setSelectedVocalType(v)}
             />
-          </Grid>
+          </ColumnGrid>
         </PaperContainer>
         {musicVocal.length && musicVocal[selectedVocalType] ? (
-          <GridOut container direction="column">
+          <ColumnGridOut container>
             <Grid
               container
               direction="row"
-              justifyContent="space-between"
-              alignItems="center"
+              sx={{
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
             >
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:character", {
@@ -1036,7 +1080,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
               </Typography>
               {/* <Grid item>{getVocalCharaIcons(selectedVocalType)}</Grid> */}
               <Grid>
-                <Grid container direction="column">
+                <ColumnGrid container>
                   {musicVocal[selectedVocalType].characters.map((chara) =>
                     chara.characterType === "game_character" ? (
                       <Grid key={`chara-${chara.characterId}`}>
@@ -1056,7 +1100,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                       </Grid>
                     )
                   )}
-                </Grid>
+                </ColumnGrid>
               </Grid>
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
@@ -1064,8 +1108,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
               <Grid
                 container
                 direction="row"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1090,8 +1136,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
               <Grid
                 container
                 direction="row"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -1109,7 +1157,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
               </Grid>
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
-          </GridOut>
+          </ColumnGridOut>
         ) : null}
       </ContainerContent>
       {/* <AdSense
@@ -1121,15 +1169,21 @@ const MusicDetail: React.FC<unknown> = observer(() => {
       <TypographyHeader>{t("music:achievement")}</TypographyHeader>
       {musicAchievements && !!musicAchievements.length && (
         <ContainerContent maxWidth="md">
-          <Grid container direction="column">
-            <Grid container justifyContent="space-between" alignItems="center">
+          <ColumnGrid container>
+            <Grid
+              container
+              sx={{
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
               <Grid size={2}>
                 <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                   {t("music:scoreRankAchievement.title")}
                 </Typography>
               </Grid>
               <Grid container spacing={1} size={9}>
-                <Grid container direction="column" size={{ xs: 6, md: 3 }}>
+                <ColumnGrid container size={{ xs: 6, md: 3 }}>
                   <Grid>
                     <Typography align="center">
                       {t("music:scoreRankAchievement.rankC")}
@@ -1142,8 +1196,8 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                       justifyContent="center"
                     />
                   </Grid>
-                </Grid>
-                <Grid container direction="column" size={{ xs: 6, md: 3 }}>
+                </ColumnGrid>
+                <ColumnGrid container size={{ xs: 6, md: 3 }}>
                   <Grid>
                     <Typography align="center">
                       {t("music:scoreRankAchievement.rankB")}
@@ -1156,8 +1210,8 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                       justifyContent="center"
                     />
                   </Grid>
-                </Grid>
-                <Grid container direction="column" size={{ xs: 6, md: 3 }}>
+                </ColumnGrid>
+                <ColumnGrid container size={{ xs: 6, md: 3 }}>
                   <Grid>
                     <Typography align="center">
                       {t("music:scoreRankAchievement.rankA")}
@@ -1170,8 +1224,8 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                       justifyContent="center"
                     />
                   </Grid>
-                </Grid>
-                <Grid container direction="column" size={{ xs: 6, md: 3 }}>
+                </ColumnGrid>
+                <ColumnGrid container size={{ xs: 6, md: 3 }}>
                   <Grid>
                     <Typography align="center">
                       {t("music:scoreRankAchievement.rankS")}
@@ -1184,11 +1238,11 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                       justifyContent="center"
                     />
                   </Grid>
-                </Grid>
+                </ColumnGrid>
               </Grid>
             </Grid>
             <Divider style={{ margin: "1% 0" }} />
-          </Grid>
+          </ColumnGrid>
         </ContainerContent>
       )}
       <TypographyHeader>
@@ -1226,11 +1280,13 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                 key={`diffi-info-tab-panel-${idx}`}
                 style={{ paddingLeft: 0, paddingRight: 0 }}
               >
-                <Grid container direction="column">
+                <ColumnGrid container>
                   <Grid
                     container
                     direction="row"
-                    justifyContent="space-between"
+                    sx={{
+                      justifyContent: "space-between",
+                    }}
                   >
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                       {t("common:level")}
@@ -1241,7 +1297,9 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                   <Grid
                     container
                     direction="row"
-                    justifyContent="space-between"
+                    sx={{
+                      justifyContent: "space-between",
+                    }}
                   >
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                       {t("music:noteCount")}
@@ -1253,8 +1311,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Grid>
                         <Typography
@@ -1278,8 +1338,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Grid size={2}>
                         <Typography
@@ -1296,10 +1358,9 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                               ma.musicDifficultyType === elem.musicDifficulty
                           )
                           .map((achieve) => (
-                            <Grid
+                            <ColumnGrid
                               key={achieve.id}
                               container
-                              direction="column"
                               size={{ xs: 6, md: 3 }}
                             >
                               <Grid>
@@ -1317,7 +1378,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                                   justifyContent="center"
                                 />
                               </Grid>
-                            </Grid>
+                            </ColumnGrid>
                           ))}
                       </Grid>
                     </Grid>
@@ -1327,8 +1388,10 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                     <Grid
                       container
                       direction="row"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Grid>
                         <Typography
@@ -1339,7 +1402,13 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                         </Typography>
                       </Grid>
                       <Grid>
-                        <Grid container alignItems="center" spacing={2}>
+                        <Grid
+                          container
+                          spacing={2}
+                          sx={{
+                            alignItems: "center",
+                          }}
+                        >
                           <Grid>
                             <Link
                               href={`${
@@ -1350,7 +1419,12 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                               target="_blank"
                               underline="hover"
                             >
-                              <Grid container justifyContent="flex-end">
+                              <Grid
+                                container
+                                sx={{
+                                  justifyContent: "flex-end",
+                                }}
+                              >
                                 <Grid>
                                   <Typography>SVG</Typography>
                                 </Grid>
@@ -1370,7 +1444,12 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                               target="_blank"
                               underline="hover"
                             >
-                              <Grid container justifyContent="flex-end">
+                              <Grid
+                                container
+                                sx={{
+                                  justifyContent: "flex-end",
+                                }}
+                              >
                                 <Grid>
                                   <Typography>PNG</Typography>
                                 </Grid>
@@ -1385,7 +1464,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                     </Grid>
                   </Grid>
                   <Divider style={{ margin: "1% 0" }} />
-                </Grid>
+                </ColumnGrid>
               </TabPanel>
             ))}
           </TabContext>

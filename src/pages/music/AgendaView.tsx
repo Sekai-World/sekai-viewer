@@ -21,6 +21,8 @@ import AgendaPaper from "../../components/styled/AgendaPaper";
 import ChipDifficulty from "../../components/styled/ChipDifficulty";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
   const { path } = useRouteMatch();
   const { t } = useTranslation();
@@ -63,7 +65,12 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
   const getVocalCharaIcons: (index: number) => JSX.Element = useCallback(
     (index: number) => {
       return (
-        <Grid container alignItems="center">
+        <Grid
+          container
+          sx={{
+            alignItems: "center",
+          }}
+        >
           {musicVocal[index].characters.map((chara) =>
             chara.characterType === "game_character" ? (
               <Grid
@@ -102,7 +109,13 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
     return (
       <AgendaBox>
         <AgendaPaper>
-          <Grid container alignItems="center" spacing={1}>
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid size={{ xs: 3, sm: 2, md: 1 }}>
               <Skeleton
                 variant="rectangular"
@@ -137,7 +150,13 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
       component={AgendaBox}
     >
       <AgendaPaper>
-        <Grid container alignItems="center" spacing={1}>
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={{ xs: 3, sm: 2, md: 1 }}>
             <Image
               src={jacket}
@@ -147,7 +166,7 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
             ></Image>
           </Grid>
           <Grid size={{ xs: 9, sm: 2 }}>
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <Grid>
                 <ContentTrans
                   contentKey={`music_titles:${data.id}`}
@@ -160,7 +179,7 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
                   }}
                 />
               </Grid>
-            </Grid>
+            </ColumnGrid>
           </Grid>
           <Grid size={{ xs: 12, sm: 3, md: 4 }}>
             <Grid>
@@ -190,7 +209,13 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
           </Grid>
           {musicVocal && (
             <Grid size={{ xs: 12, sm: 3, md: 3 }}>
-              <Grid container spacing={2} alignItems="center">
+              <Grid
+                container
+                spacing={2}
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 {musicVocal.map((_, idx) => (
                   <Grid key={idx}>{getVocalCharaIcons(idx)}</Grid>
                 ))}

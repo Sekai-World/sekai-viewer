@@ -56,6 +56,8 @@ import PaperContainer from "../../components/styled/PaperContainer";
 import eventCardBonus from "../../utils/eventCardBonus";
 import EventBoostCardsDialog, { IBoostCardItem } from "./EventBoostCardsDialog";
 
+import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
+
 const EventDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
   const { eventId } = useParams<{ eventId: string }>();
@@ -538,15 +540,17 @@ const EventDetail: React.FC<unknown> = observer(() => {
           style={{ margin: "1% 0", width: "100%" }}
           src={eventBgm}
         ></AudioPlayer>
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           {Date.now() > event.startAt && Date.now() < event.aggregateAt && (
             <Fragment>
               <Grid
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                   {t("event:remainingTime")} ({t("event:progress")})
@@ -561,8 +565,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:id")}
@@ -574,8 +580,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -583,14 +591,14 @@ const EventDetail: React.FC<unknown> = observer(() => {
               </Typography>
             </Grid>
             <Grid>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <ContentTrans
                   contentKey={`event_name:${eventId}`}
                   original={event.name}
                   originalProps={{ align: "right" }}
                   translatedProps={{ align: "right" }}
                 />
-              </Grid>
+              </ColumnGrid>
             </Grid>
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
@@ -598,8 +606,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("common:type")}
@@ -613,17 +623,29 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={8}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("common:eventTracker")}
                   </Typography>
                 </Grid>
-                <Grid container justifyContent="flex-end">
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "flex-end",
+                  }}
+                >
                   <LinkNoDecoration to={`/eventtracker?id=${eventId}`}>
-                    <Grid container alignItems="center">
+                    <Grid
+                      container
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <OpenInNew />
                     </Grid>
                   </LinkNoDecoration>
@@ -636,17 +658,29 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={8}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                 {t("common:storyReader")}
               </Typography>
             </Grid>
-            <Grid container justifyContent="flex-end">
+            <Grid
+              container
+              sx={{
+                justifyContent: "flex-end",
+              }}
+            >
               <LinkNoDecoration to={`/storyreader/eventStory/${event.id}`}>
-                <Grid container alignItems="center">
+                <Grid
+                  container
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Typography variant="subtitle1">
                     {t("common:text")}
                   </Typography>
@@ -657,7 +691,12 @@ const EventDetail: React.FC<unknown> = observer(() => {
               <LinkNoDecoration
                 to={`/storyreader-live2d/eventStory/${event.id}`}
               >
-                <Grid container alignItems="center">
+                <Grid
+                  container
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Typography variant="subtitle1">Live2D</Typography>
                   <OpenInNew />
                 </Grid>
@@ -671,17 +710,29 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={8}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("event:newlyWrittenSong")}
                   </Typography>
                 </Grid>
-                <Grid container justifyContent="flex-end">
+                <Grid
+                  container
+                  sx={{
+                    justifyContent: "flex-end",
+                  }}
+                >
                   <LinkNoDecoration to={`/music/${eventMusic.musicId}`}>
-                    <Grid container alignItems="center">
+                    <Grid
+                      container
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <OpenInNew />
                     </Grid>
                   </LinkNoDecoration>
@@ -690,19 +741,21 @@ const EventDetail: React.FC<unknown> = observer(() => {
               <Divider style={{ margin: "1% 0" }} />
             </Fragment>
           )}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>{t("event:title.boost")}</TypographyHeader>
       <ContainerContent maxWidth="md">
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           {!!eventAttrBonus && (
             <Fragment>
               <Grid
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={5}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -713,11 +766,19 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   <Grid
                     spacing={1}
                     container
-                    alignItems="center"
-                    justifyContent="space-between"
+                    sx={{
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                    }}
                   >
                     <Grid size={{ xs: 6, sm: 10 }}>
-                      <Grid container spacing={1} justifyContent="flex-end">
+                      <Grid
+                        container
+                        spacing={1}
+                        sx={{
+                          justifyContent: "flex-end",
+                        }}
+                      >
                         <Grid>
                           <img
                             style={{ maxHeight: "36px" }}
@@ -740,8 +801,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={5}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -752,11 +815,19 @@ const EventDetail: React.FC<unknown> = observer(() => {
               <Grid
                 container
                 spacing={1}
-                alignItems="center"
-                justifyContent="space-between"
+                sx={{
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
               >
                 <Grid size={{ xs: 6, sm: 10 }}>
-                  <Grid container spacing={1} justifyContent="flex-end">
+                  <Grid
+                    container
+                    spacing={1}
+                    sx={{
+                      justifyContent: "flex-end",
+                    }}
+                  >
                     {eventBonusCharas.map((chara, idx) => (
                       <Grid key={`chara-${idx}`}>
                         <img
@@ -791,8 +862,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={3}>
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -813,17 +886,19 @@ const EventDetail: React.FC<unknown> = observer(() => {
               <Divider style={{ margin: "1% 0" }} />
             </Fragment>
           )}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       <TypographyHeader>{t("common:card")}</TypographyHeader>
       <ContainerContent maxWidth="md">
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Grid size={3}>
               <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
@@ -832,9 +907,11 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </Grid>
             <Grid
               container
-              justifyContent="flex-end"
               spacing={2}
               size={{ xs: 8, sm: 7, md: 6 }}
+              sx={{
+                justifyContent: "flex-end",
+              }}
             >
               {eventCards.map((card) => (
                 <Grid key={card.cardId} size={{ xs: 5, md: 4, lg: 3 }}>
@@ -846,7 +923,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </Grid>
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       {event.eventType === "cheerful_carnival" &&
         !!ccTeams.length &&
@@ -862,7 +939,13 @@ const EventDetail: React.FC<unknown> = observer(() => {
                 originalProps={{ align: "center", variant: "h6" }}
                 translatedProps={{ align: "center", variant: "h6" }}
               />
-              <GridOut container spacing={1} justifyContent="space-around">
+              <GridOut
+                container
+                spacing={1}
+                sx={{
+                  justifyContent: "space-around",
+                }}
+              >
                 <Grid size={{ xs: 5, md: 3, lg: 2 }}>
                   <CheerfulCarnivalTeamIcon
                     eventId={event.id}
@@ -888,13 +971,15 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   />
                 </Grid>
               </GridOut>
-              <GridOut container direction="column">
+              <ColumnGridOut container>
                 <Grid
                   container
                   direction="row"
                   wrap="nowrap"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("event:cheerful_carnival_midterm_1")}
@@ -908,8 +993,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   container
                   direction="row"
                   wrap="nowrap"
-                  justifyContent="space-between"
-                  alignItems="center"
+                  sx={{
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
                 >
                   <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                     {t("event:cheerful_carnival_midterm_2")}
@@ -919,19 +1006,21 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   </Typography>
                 </Grid>
                 <Divider style={{ margin: "1% 0" }} />
-              </GridOut>
+              </ColumnGridOut>
             </ContainerContent>
           </Fragment>
         )}
       <TypographyHeader>{t("event:title.timepoint")}</TypographyHeader>
       <ContainerContent maxWidth="md">
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           <Grid
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("event:startAt")}
@@ -945,8 +1034,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("event:closeAt")}
@@ -960,8 +1051,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("event:endAt")}
@@ -975,8 +1068,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("event:rankingAnnounceAt")}
@@ -990,8 +1085,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
             container
             direction="row"
             wrap="nowrap"
-            justifyContent="space-between"
-            alignItems="center"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center",
+            }}
           >
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
               {t("event:distributionStartAt")}
@@ -1001,7 +1098,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </Typography>
           </Grid>
           <Divider style={{ margin: "1% 0" }} />
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       {/* <AdSense
         client="ca-pub-7767752375383260"
@@ -1022,15 +1119,17 @@ const EventDetail: React.FC<unknown> = observer(() => {
         maxWidth="md"
         style={{ maxHeight: 400, overflow: "auto" }}
       >
-        <GridOut container direction="column">
+        <ColumnGridOut container>
           {event.eventRankingRewardRanges.map((rankingReward) => (
             <Fragment key={rankingReward.id}>
               <Grid
                 container
                 direction="row"
                 wrap="nowrap"
-                justifyContent="space-between"
-                alignItems="center"
+                sx={{
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
               >
                 <Grid size={4}>
                   <Typography>
@@ -1040,7 +1139,14 @@ const EventDetail: React.FC<unknown> = observer(() => {
                     {t("event:rankingReward.end")}: {rankingReward.toRank}
                   </Typography>
                 </Grid>
-                <Grid container spacing={1} alignItems="center" size={8}>
+                <Grid
+                  container
+                  spacing={1}
+                  size={8}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Grid size={12}>
                     <ResourceBox
                       resourceBoxId={
@@ -1055,7 +1161,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
               <Divider style={{ margin: "1% 0" }} />
             </Fragment>
           ))}
-        </GridOut>
+        </ColumnGridOut>
       </ContainerContent>
       {worldBloomChapters.length > 0 && worldBloomChapterNo.length > 0 && (
         <Fragment>
@@ -1087,15 +1193,17 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   value={chapter.chapterNo.toString()}
                   key={chapter.chapterNo}
                 >
-                  <GridOut container direction="column">
+                  <ColumnGridOut container>
                     {chapter.gameCharacterId && (
                       <Fragment>
                         <Grid
                           container
                           direction="row"
                           wrap="nowrap"
-                          justifyContent="space-between"
-                          alignItems="center"
+                          sx={{
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                          }}
                         >
                           <Grid size={5}>
                             <Typography
@@ -1124,8 +1232,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                       container
                       direction="row"
                       wrap="nowrap"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -1142,8 +1252,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                       container
                       direction="row"
                       wrap="nowrap"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -1160,8 +1272,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                       container
                       direction="row"
                       wrap="nowrap"
-                      justifyContent="space-between"
-                      alignItems="center"
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
                       <Typography
                         variant="subtitle1"
@@ -1174,17 +1288,19 @@ const EventDetail: React.FC<unknown> = observer(() => {
                       </Typography>
                     </Grid>
                     <Divider style={{ margin: "1% 0" }} />
-                  </GridOut>
+                  </ColumnGridOut>
                   <Box sx={{ maxHeight: 400, overflow: "auto" }}>
-                    <GridOut container direction="column">
+                    <ColumnGridOut container>
                       {worldBloomChapterRankings.map((rankingReward) => (
                         <Fragment key={rankingReward.id}>
                           <Grid
                             container
                             direction="row"
                             wrap="nowrap"
-                            justifyContent="space-between"
-                            alignItems="center"
+                            sx={{
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                            }}
                           >
                             <Grid size={4}>
                               <Typography>
@@ -1199,8 +1315,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                             <Grid
                               container
                               spacing={1}
-                              alignItems="center"
                               size={8}
+                              sx={{
+                                alignItems: "center",
+                              }}
                             >
                               <Grid size={12}>
                                 <ResourceBox
@@ -1214,7 +1332,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                           <Divider style={{ margin: "1% 0" }} />
                         </Fragment>
                       ))}
-                    </GridOut>
+                    </ColumnGridOut>
                   </Box>
                 </TabPanelPadding>
               ))}

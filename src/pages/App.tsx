@@ -1,3 +1,4 @@
+import type {} from "@mui/x-data-grid/themeAugmentation";
 import "./App.css";
 import {
   AppBar as MuiAppBar,
@@ -96,6 +97,8 @@ import { IUserMetadata } from "../stores/user";
 import { fontFaceOverride, fontList } from "../utils/fonts";
 import { legacyGridCompat } from "../utils/legacyGridCompat";
 import BondsHonorList from "./honor/BondsHonorList";
+
+import ColumnGrid from "../components/styled/ColumnGrid";
 
 const CardList = lazy(() => import("./card/CardList"));
 const HomeView = lazy(() => import("./Home"));
@@ -1112,7 +1115,7 @@ const AppInner = observer((props: { theme: Theme }) => {
           <Switch>
             <Suspense
               fallback={
-                <Grid container direction="column" spacing={3}>
+                <ColumnGrid container spacing={3}>
                   <Grid>
                     <Skeleton variant="rectangular" width="30%" height={30} />
                   </Grid>
@@ -1122,7 +1125,7 @@ const AppInner = observer((props: { theme: Theme }) => {
                   <Grid>
                     <Skeleton variant="rectangular" width="90%" height={200} />
                   </Grid>
-                </Grid>
+                </ColumnGrid>
               }
             >
               <Route path="/" exact>
@@ -1289,38 +1292,64 @@ const App = observer(() => {
   } = useRemoteLanguages();
   const { i18n } = useTranslation();
 
-  const theme = React.useMemo(
-    () =>
-      createTheme({
-        components: {
-          MuiCssBaseline: {
-            styleOverrides: fontFaceOverride,
-          },
-          MuiGrid: legacyGridCompat,
+  const theme = React.useMemo(() => {
+    const baseTheme = createTheme({
+      components: {
+        MuiCssBaseline: {
+          styleOverrides: fontFaceOverride,
         },
-        palette: {
-          mode:
-            displayMode === "auto"
-              ? preferDarkMode
-                ? "dark"
-                : "light"
-              : displayMode,
-          primary: {
-            main: "#298a7b",
+        MuiGrid: legacyGridCompat,
+        // MUI v9 narrowed the default from 56px to 36px.
+        MuiListItemIcon: { styleOverrides: { root: { minWidth: 56 } } },
+        MuiDataGrid: {
+          defaultProps: {
+            localeText: {
+              // MUI X v9 formats these numbers (3,800); v7 did not.
+              paginationDisplayedRows: ({ from, to, count }) =>
+                `${from}–${to} of ${count !== -1 ? count : `more than ${to}`}`,
+            },
           },
-          secondary: {
-            main: "#f50057",
-          },
-          success: {
-            main: "#1a8e1f",
+          styleOverrides: {
+            // MUI X v9 shrank the pagination toolbar from 52px to 51px.
+            footerContainer: {
+              "& .MuiTablePagination-root .MuiToolbar-root": { minHeight: 52 },
+            },
           },
         },
-        typography: {
-          fontFamily: fontList,
+      },
+      palette: {
+        mode:
+          displayMode === "auto"
+            ? preferDarkMode
+              ? "dark"
+              : "light"
+            : displayMode,
+        primary: {
+          main: "#298a7b",
         },
-      }),
-    [displayMode, preferDarkMode]
-  );
+        secondary: {
+          main: "#f50057",
+        },
+        success: {
+          main: "#1a8e1f",
+        },
+      },
+      typography: {
+        fontFamily: fontList,
+      },
+    });
+    // MUI X v8 gave the data grid an opaque background. Keep the v7 look: a
+    // transparent grid with header and pinned areas in the page background.
+    return createTheme(baseTheme, {
+      palette: {
+        DataGrid: {
+          bg: "transparent",
+          headerBg: baseTheme.palette.background.default,
+          pinnedBg: baseTheme.palette.background.default,
+        },
+      },
+    });
+  }, [displayMode, preferDarkMode]);
 
   useEffect(() => {
     if (!lang) {

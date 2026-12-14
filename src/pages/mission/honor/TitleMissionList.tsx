@@ -88,7 +88,12 @@ const DetailDialog: React.FC<{
     <Dialog open={open} onClose={onClose} fullWidth>
       <DialogContent>
         <Grid container spacing={2}>
-          <Grid container justifyContent="center">
+          <Grid
+            container
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             <DegreeImage resourceBoxId={resourceBoxId} type="mission_reward" />
           </Grid>
         </Grid>
@@ -125,8 +130,10 @@ const DetailDialog: React.FC<{
           container
           direction="row"
           wrap="nowrap"
-          justifyContent="space-between"
-          alignItems="center"
+          sx={{
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}
         >
           <Grid size={3}>
             <Typography variant="subtitle1" style={{ fontWeight: 600 }}>

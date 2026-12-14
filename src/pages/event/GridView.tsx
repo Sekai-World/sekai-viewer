@@ -12,6 +12,8 @@ import { useRootStore } from "../../stores/root";
 import CardMediaCardImg from "../../components/styled/CardMediaCardImg";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
   const { t } = useTranslation();
   const { getTranslated } = useAssetI18n();
@@ -65,7 +67,7 @@ const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
         title={getTranslated(`event_name:${data.id}`, data.name)}
       />
       <CardContent style={{ paddingBottom: "16px" }}>
-        <Grid container direction="column" spacing={1}>
+        <ColumnGrid container spacing={1}>
           <Grid>
             <ContentTrans
               contentKey={`event_name:${data.id}`}
@@ -86,7 +88,7 @@ const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
               {new Date(data.aggregateAt).toLocaleString()}
             </Typography>
           </Grid>
-        </Grid>
+        </ColumnGrid>
       </CardContent>
     </SpoilerCard>
   );

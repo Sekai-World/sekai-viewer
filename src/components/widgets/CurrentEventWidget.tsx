@@ -35,7 +35,13 @@ const CurrentEventWidget: React.FC<unknown> = observer(() => {
     <Grid className={LEGACY_GRID_NON_ITEM} container>
       <TypographyHeader>{t("common:ongoing_event")}</TypographyHeader>
       <ContainerContent>
-        <Grid container spacing={2} justifyContent="center">
+        <Grid
+          container
+          spacing={2}
+          sx={{
+            justifyContent: "center",
+          }}
+        >
           {eventBanner ? (
             <Grid size={{ xs: 12, sm: 7 }}>
               <Link to={`/event/${currEvent?.eventId}`}>
@@ -50,12 +56,24 @@ const CurrentEventWidget: React.FC<unknown> = observer(() => {
               </Link>
             </Grid>
           ) : error ? null : (
-            <Grid container justifyContent="center" size={12}>
+            <Grid
+              container
+              size={12}
+              sx={{
+                justifyContent: "center",
+              }}
+            >
               <Skeleton variant="rectangular" height={100} width={250} />
             </Grid>
           )}
           {currEvent && (
-            <Grid container justifyContent="center" size={12}>
+            <Grid
+              container
+              size={12}
+              sx={{
+                justifyContent: "center",
+              }}
+            >
               <Countdown endDate={new Date(currEvent.eventJson.aggregateAt)}>
                 <Typography variant="h4">{t("event:alreadyEnded")}</Typography>
               </Countdown>

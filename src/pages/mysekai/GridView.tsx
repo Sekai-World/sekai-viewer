@@ -22,6 +22,8 @@ import {
 } from "../../utils/mysekaiFixtureUtils";
 import { observer } from "mobx-react-lite";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const GridView: React.FC<{
   data?: IMysekaiFixtureInfo;
 }> = observer(({ data }) => {
@@ -80,7 +82,7 @@ const GridView: React.FC<{
           }}
         />
         <CardContent style={{ paddingBottom: "16px" }}>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <Grid>
               <Typography
                 variant="subtitle1"
@@ -135,7 +137,7 @@ const GridView: React.FC<{
                 </Grid>
               </Grid>
             )}
-          </Grid>
+          </ColumnGrid>
         </CardContent>
       </Card>
     </Link>

@@ -41,6 +41,8 @@ import {
 } from "../utils/llmClient";
 import { GraphRAGSettingsDialog } from "./graph-rag/settings";
 
+import ColumnGrid from "../components/styled/ColumnGrid";
+
 // const RegionDetect = () => {
 //   const { t } = useTranslation();
 //   const { showError } = useAlertSnackbar();
@@ -162,7 +164,7 @@ const Settings = observer(() => {
     <Fragment>
       <TypographyHeader>{t("common:settings.title")}</TypographyHeader>
       <br />
-      <Grid container direction="column">
+      <ColumnGrid container>
         <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">
@@ -288,10 +290,10 @@ const Settings = observer(() => {
             </RadioGroup>
           </FormControl>
         </Grid>
-      </Grid>
+      </ColumnGrid>
       <br />
       <TypographyHeader>{t("common:miscs")}</TypographyHeader>
-      <Grid container direction="column">
+      <ColumnGrid container>
         <Grid>
           <FormControl component="fieldset" style={{ margin: "1% 0" }}>
             <FormLabel component="legend">
@@ -326,10 +328,10 @@ const Settings = observer(() => {
             />
           </FormControl>
         </Grid>
-      </Grid>
+      </ColumnGrid>
       <br />
       <TypographyHeader>{t("common:settings.llm.title")}</TypographyHeader>
-      <Grid container direction="column" spacing={2}>
+      <ColumnGrid container spacing={2}>
         <Grid>
           <FormControl component="fieldset">
             <FormLabel component="legend">
@@ -364,10 +366,21 @@ const Settings = observer(() => {
               >
                 <AccordionSummary expandIcon={<ExpandMoreIcon />}>
                   <Box sx={{ minWidth: 0 }}>
-                    <Typography variant="subtitle2" fontWeight={600}>
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        fontWeight: 600,
+                      }}
+                    >
                       {t("common:settings.llm.provider")}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary" noWrap>
+                    <Typography
+                      variant="body2"
+                      noWrap
+                      sx={{
+                        color: "text.secondary",
+                      }}
+                    >
                       {providerLabel} ·{" "}
                       {llmConfigs[llmTranslationProvider].model ||
                         getDefaultModelForProvider(llmTranslationProvider)}
@@ -375,7 +388,7 @@ const Settings = observer(() => {
                   </Box>
                 </AccordionSummary>
                 <AccordionDetails>
-                  <Grid container direction="column" spacing={2}>
+                  <ColumnGrid container spacing={2}>
                     <Grid>
                       <FormControl component="fieldset" fullWidth>
                         <FormLabel component="legend">
@@ -458,7 +471,7 @@ const Settings = observer(() => {
                         )}
                       />
                     </Grid>
-                  </Grid>
+                  </ColumnGrid>
                 </AccordionDetails>
               </Accordion>
             </Grid>
@@ -511,14 +524,26 @@ const Settings = observer(() => {
                   <Stack
                     direction={{ xs: "column", sm: "row" }}
                     spacing={1.5}
-                    alignItems={{ xs: "stretch", sm: "center" }}
+                    sx={{
+                      alignItems: { xs: "stretch", sm: "center" },
+                    }}
                   >
                     <AccountTreeIcon color="primary" />
                     <Box sx={{ flex: 1, minWidth: 0 }}>
-                      <Typography variant="subtitle2" fontWeight={600}>
+                      <Typography
+                        variant="subtitle2"
+                        sx={{
+                          fontWeight: 600,
+                        }}
+                      >
                         Knowledge Graph
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: "text.secondary",
+                        }}
+                      >
                         Add story context to translations with character and
                         event relationships.
                       </Typography>
@@ -537,7 +562,7 @@ const Settings = observer(() => {
             )}
           </>
         )}
-      </Grid>
+      </ColumnGrid>
 
       {/* Graph RAG Settings Dialog */}
       {region === "jp" && (

@@ -72,9 +72,12 @@ const StoryReaderLive2DSettings: React.FC<{
           <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
-              alignItems="center"
-              justifyContent="center"
-              sx={{ height: 1, padding: 1 }}
+              sx={{
+                alignItems: "center",
+                justifyContent: "center",
+                height: 1,
+                padding: 1,
+              }}
             >
               <FormControlLabel
                 control={
@@ -90,9 +93,12 @@ const StoryReaderLive2DSettings: React.FC<{
           <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
-              alignItems="center"
-              justifyContent="center"
-              sx={{ height: 1, padding: 1 }}
+              sx={{
+                alignItems: "center",
+                justifyContent: "center",
+                height: 1,
+                padding: 1,
+              }}
             >
               <FormControlLabel
                 control={
@@ -108,9 +114,12 @@ const StoryReaderLive2DSettings: React.FC<{
           <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
-              alignItems="center"
-              justifyContent="center"
-              sx={{ height: 1, padding: 1 }}
+              sx={{
+                alignItems: "center",
+                justifyContent: "center",
+                height: 1,
+                padding: 1,
+              }}
             >
               <FormControlLabel
                 control={
@@ -128,7 +137,13 @@ const StoryReaderLive2DSettings: React.FC<{
               <Typography>
                 {t("story_reader_live2d:settings.bgm_volume")}
               </Typography>
-              <Stack spacing={1} direction="row" alignItems="center">
+              <Stack
+                spacing={1}
+                direction="row"
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <VolumeDown />
                 <Slider
                   value={settings.bgmVolume}
@@ -143,7 +158,13 @@ const StoryReaderLive2DSettings: React.FC<{
               <Typography>
                 {t("story_reader_live2d:settings.voice_volume")}
               </Typography>
-              <Stack spacing={1} direction="row" alignItems="center">
+              <Stack
+                spacing={1}
+                direction="row"
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <VolumeDown />
                 <Slider
                   value={settings.voiceVolume}
@@ -158,7 +179,13 @@ const StoryReaderLive2DSettings: React.FC<{
               <Typography>
                 {t("story_reader_live2d:settings.se_volume")}
               </Typography>
-              <Stack spacing={1} direction="row" alignItems="center">
+              <Stack
+                spacing={1}
+                direction="row"
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <VolumeDown />
                 <Slider
                   value={settings.seVolume}
@@ -171,9 +198,12 @@ const StoryReaderLive2DSettings: React.FC<{
           <Grid size={{ xs: 12, sm: 6, md: 6, lg: 4, xl: 3 }}>
             <Stack
               direction="row"
-              alignItems="center"
-              justifyContent="center"
-              sx={{ height: 1, padding: 1 }}
+              sx={{
+                alignItems: "center",
+                justifyContent: "center",
+                height: 1,
+                padding: 1,
+              }}
             >
               <FormControlLabel
                 control={

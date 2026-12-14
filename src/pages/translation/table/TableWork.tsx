@@ -229,7 +229,7 @@ const TableMe: React.FC<Props> = observer(() => {
           rowHeight={45}
           onRowSelectionModelChange={(param, { api }) =>
             setSelectedWork(
-              api!.getCellValue(param[0], "data") as TranslationModel
+              api!.getCellValue([...param.ids][0], "data") as TranslationModel
             )
           }
           disableColumnFilter

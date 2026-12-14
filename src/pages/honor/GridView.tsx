@@ -5,6 +5,8 @@ import { IHonorInfo } from "../../types.d";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import DegreeImage from "../../components/widgets/DegreeImage";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 interface Props {
   data?: IHonorInfo;
 }
@@ -33,7 +35,7 @@ const GridView = ({ data }: Props) => {
           <DegreeImage honorId={data.id} type="mission_reward" />
         </CardContent>
         <CardContent>
-          <Grid container direction="column" spacing={1}>
+          <ColumnGrid container spacing={1}>
             <Grid>
               <ContentTrans
                 contentKey={`honor_name:${data.name}`}
@@ -46,7 +48,7 @@ const GridView = ({ data }: Props) => {
                 }}
               />
             </Grid>
-          </Grid>
+          </ColumnGrid>
         </CardContent>
       </Card>
     </Fragment>

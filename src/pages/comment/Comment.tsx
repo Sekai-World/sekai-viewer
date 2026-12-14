@@ -27,6 +27,8 @@ import { useAlertSnackbar } from "../../utils";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const Comment: React.FC<{
   // comments: CommentModel[];
   contentType: string;
@@ -73,7 +75,7 @@ const Comment: React.FC<{
       {metadata && (
         <Grid size={12}>
           {isCompose ? (
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <Grid>
                 <MdEditor
                   value={content}
@@ -104,7 +106,7 @@ const Comment: React.FC<{
                   {t("comment:send")}
                 </Button>
               </Grid>
-            </Grid>
+            </ColumnGrid>
           ) : (
             <Button variant="outlined" onClick={() => setIsCompose(true)}>
               {t("comment:write")}
@@ -113,7 +115,11 @@ const Comment: React.FC<{
         </Grid>
       )}
       <Grid size={12}>
-        <Box margin="2% 0" />
+        <Box
+          sx={{
+            margin: "2% 0",
+          }}
+        />
       </Grid>
       {comments.length ? (
         comments.map((comm) => (

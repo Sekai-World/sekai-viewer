@@ -55,19 +55,26 @@ const ResetPassword: React.FC<unknown> = () => {
           }}
         >
           {({ submitForm, isSubmitting, dirty, isValid }) => (
-            <Grid container justifyContent="center">
+            <Grid
+              container
+              sx={{
+                justifyContent: "center",
+              }}
+            >
               <Form>
                 <Field
                   component={TextField}
                   name="email"
                   type="email"
                   label={t("auth:signup.label.email")}
-                  InputProps={{
-                    startAdornment: (
-                      <InputAdornment position="start">
-                        <Email />
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      startAdornment: (
+                        <InputAdornment position="start">
+                          <Email />
+                        </InputAdornment>
+                      ),
+                    },
                   }}
                 ></Field>
                 <br />

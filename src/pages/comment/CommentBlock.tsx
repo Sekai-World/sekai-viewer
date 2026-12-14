@@ -26,12 +26,20 @@ const CommentBlock: React.FC<{
     <Grid container spacing={1}>
       <Grid
         container
-        justifyContent="space-between"
-        alignItems="center"
         size={12}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
       >
         <Grid>
-          <Grid container spacing={1} alignItems="center">
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <Chip
                 label={comment.authorUser.nickname}

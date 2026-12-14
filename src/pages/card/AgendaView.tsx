@@ -12,6 +12,8 @@ import AgendaBox from "../../components/styled/AgendaBox";
 import AgendaPaper from "../../components/styled/AgendaPaper";
 import SpoilerCard from "../../components/helpers/SpoilerCard";
 
+import ColumnGrid from "../../components/styled/ColumnGrid";
+
 const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
   const { path } = useRouteMatch();
   const getCharaName = useCharaName();
@@ -25,16 +27,20 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
         <AgendaPaper>
           <Grid
             container
-            alignItems="center"
             spacing={2}
-            justifyContent="space-between"
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
           >
             <Grid
               container
               direction="row"
               spacing={1}
-              justifyContent="center"
               size={{ xs: 5, md: 4 }}
+              sx={{
+                justifyContent: "center",
+              }}
             >
               <Grid size={{ xs: 12, md: 6 }}>
                 <SvgSkeleton variant="rectangular" />
@@ -65,16 +71,20 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
       <AgendaPaper>
         <Grid
           container
-          alignItems="center"
           spacing={2}
-          justifyContent="space-between"
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
           <Grid
             container
             direction="row"
             spacing={1}
-            justifyContent="center"
             size={{ xs: 5, md: 5 }}
+            sx={{
+              justifyContent: "center",
+            }}
           >
             {!isTrainedOnlyCard && (
               <Grid size={{ xs: 12, md: 6 }}>
@@ -88,7 +98,7 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
             )}
           </Grid>
           <Grid size={{ xs: 6, md: 7 }}>
-            <Grid container direction="column" spacing={1}>
+            <ColumnGrid container spacing={1}>
               <Grid>
                 <ContentTrans
                   contentKey={`card_prefix:${data.id}`}
@@ -102,7 +112,7 @@ const AgendaView: React.FC<{ data?: ICardInfo }> = ({ data }) => {
                   {getCharaName(data.characterId)}
                 </Typography>
               </Grid>
-            </Grid>
+            </ColumnGrid>
           </Grid>
         </Grid>
       </AgendaPaper>

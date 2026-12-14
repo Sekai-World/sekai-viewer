@@ -501,13 +501,25 @@ const MysekaiTalk: React.FC<{
           <FixtureFilter value={fixtureFilter} onChange={setFixtureFilter} />
 
           {!talks || !characterGroups ? (
-            <Box display="flex" justifyContent="center" py={4}>
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                py: 4,
+              }}
+            >
               <CircularProgress />
             </Box>
           ) : (
             <Fragment>
               {totalPages > 1 && (
-                <Box display="flex" justifyContent="center" sx={{ mb: 2 }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    mb: 2,
+                  }}
+                >
                   <Pagination
                     count={totalPages}
                     page={currentPage}
@@ -544,7 +556,13 @@ const MysekaiTalk: React.FC<{
               </Grid>
 
               {totalPages > 1 && (
-                <Box display="flex" justifyContent="center" sx={{ mt: 3 }}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "center",
+                    mt: 3,
+                  }}
+                >
                   <Pagination
                     count={totalPages}
                     page={currentPage}

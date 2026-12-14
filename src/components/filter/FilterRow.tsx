@@ -32,10 +32,12 @@ const FilterRow: React.FC<FilterRowProps> = ({
 }) => (
   <Grid
     container
-    alignItems={alignCenter ? "center" : undefined}
-    justifyContent={spaceBetween ? "space-between" : undefined}
     spacing={1}
     size={12}
+    sx={{
+      alignItems: alignCenter ? "center" : undefined,
+      justifyContent: spaceBetween ? "space-between" : undefined,
+    }}
   >
     <Grid size={{ xs: 12, md: labelMd }}>
       <TypographyCaption sx={labelSx}>{label}</TypographyCaption>

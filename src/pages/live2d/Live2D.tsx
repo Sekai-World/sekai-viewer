@@ -365,7 +365,13 @@ const Live2DView: React.FC<unknown> = () => {
           {downloadWarning}
         </Alert>
       )}
-      <Grid container spacing={1} alignItems="center">
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          alignItems: "center",
+        }}
+      >
         <Grid size={{ xs: 10, md: 7, lg: 5 }}>
           <Autocomplete
             value={selectedModelItem}

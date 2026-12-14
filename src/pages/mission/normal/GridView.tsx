@@ -12,6 +12,8 @@ import CommonMaterialIcon from "../../../components/widgets/CommonMaterialIcon";
 import { useCachedData } from "../../../utils";
 import MaterialIcon from "../../../components/widgets/MaterialIcon";
 
+import ColumnGrid from "../../../components/styled/ColumnGrid";
+
 /** Mission card shared by the normal and beginner mission lists. */
 export const MissionGridView: React.FC<{
   data?: INormalMission | IBeginnerMission;
@@ -39,7 +41,12 @@ export const MissionGridView: React.FC<{
     // loading
     return (
       <Card>
-        <Grid container alignItems="center">
+        <Grid
+          container
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={8}>
             <CardContent>
               <Typography variant="subtitle1">
@@ -47,7 +54,13 @@ export const MissionGridView: React.FC<{
               </Typography>
             </CardContent>
           </Grid>
-          <Grid container justifyContent="center" size={4}>
+          <Grid
+            container
+            size={4}
+            sx={{
+              justifyContent: "center",
+            }}
+          >
             <Skeleton
               variant="rectangular"
               height="48px"
@@ -61,10 +74,16 @@ export const MissionGridView: React.FC<{
   return (
     <Fragment>
       <Card sx={{ cursor: "pointer" }}>
-        <Grid container alignItems="center" wrap={wrap}>
+        <Grid
+          container
+          wrap={wrap}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           <Grid size={{ xs: 8, md: 9 }}>
             <CardContent style={{ paddingBottom: "16px" }}>
-              <Grid container direction="column" spacing={1}>
+              <ColumnGrid container spacing={1}>
                 <Grid>
                   <ContentTrans
                     contentKey={`${contentKeyPrefix}:${data.id}`}
@@ -74,14 +93,16 @@ export const MissionGridView: React.FC<{
                     }}
                   />
                 </Grid>
-              </Grid>
+              </ColumnGrid>
             </CardContent>
           </Grid>
           <Grid
             container
             spacing={1}
-            justifyContent="flex-end"
             size={{ xs: 4, md: 3 }}
+            sx={{
+              justifyContent: "flex-end",
+            }}
           >
             {rewards.map((reward) =>
               reward.resourceType === "material" ? (

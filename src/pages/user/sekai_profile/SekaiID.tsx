@@ -359,7 +359,13 @@ const SekaiID: React.FC<unknown> = observer(() => {
         </FormControl>
       </Grid> */}
       <Grid size={12}>
-        <Grid container spacing={1} alignItems="center">
+        <Grid
+          container
+          spacing={1}
+          sx={{
+            alignItems: "center",
+          }}
+        >
           {!!sekaiProfile ? (
             <Fragment>
               {sekaiProfile.sekaiUserToken && (
@@ -380,7 +386,13 @@ const SekaiID: React.FC<unknown> = observer(() => {
                     />
                   </Grid>
                   <Grid>
-                    <Grid container alignItems="center" spacing={1}>
+                    <Grid
+                      container
+                      spacing={1}
+                      sx={{
+                        alignItems: "center",
+                      }}
+                    >
                       <Grid>
                         <Typography>{sekaiProfile.sekaiUserId}</Typography>
                       </Grid>
@@ -519,27 +531,29 @@ const SekaiID: React.FC<unknown> = observer(() => {
                         component={TextField}
                         name="userid"
                         type="text"
-                        InputProps={{
-                          endAdornment: (
-                            <InputAdornment position="end">
-                              <IconButton
-                                size="small"
-                                onClick={() => submitForm()}
-                                disabled={isSubmitting}
-                              >
-                                <Check />{" "}
-                                {isSubmitting && (
-                                  <CircularProgress size="inherit" />
-                                )}
-                              </IconButton>
-                              <IconButton
-                                size="small"
-                                onClick={() => toggleIsEditingSekaiID()}
-                              >
-                                <Clear />
-                              </IconButton>
-                            </InputAdornment>
-                          ),
+                        slotProps={{
+                          input: {
+                            endAdornment: (
+                              <InputAdornment position="end">
+                                <IconButton
+                                  size="small"
+                                  onClick={() => submitForm()}
+                                  disabled={isSubmitting}
+                                >
+                                  <Check />{" "}
+                                  {isSubmitting && (
+                                    <CircularProgress size="inherit" />
+                                  )}
+                                </IconButton>
+                                <IconButton
+                                  size="small"
+                                  onClick={() => toggleIsEditingSekaiID()}
+                                >
+                                  <Clear />
+                                </IconButton>
+                              </InputAdornment>
+                            ),
+                          },
                         }}
                       ></Field>
                       <input type="submit" style={{ display: "none" }} />
@@ -554,7 +568,13 @@ const SekaiID: React.FC<unknown> = observer(() => {
       {!!sekaiProfile && !!sekaiProfile.sekaiUserToken && (
         <Grid size={12}>
           <br />
-          <Grid container alignItems="center" spacing={1}>
+          <Grid
+            container
+            spacing={1}
+            sx={{
+              alignItems: "center",
+            }}
+          >
             <Grid>
               <Typography>
                 {t("user:profile.label.sekai_id_verify_token")}:{" "}
@@ -562,7 +582,13 @@ const SekaiID: React.FC<unknown> = observer(() => {
               </Typography>
             </Grid>
             <Grid>
-              <Grid container alignItems="center" spacing={1}>
+              <Grid
+                container
+                spacing={1}
+                sx={{
+                  alignItems: "center",
+                }}
+              >
                 <Grid>
                   <Button
                     variant="contained"
@@ -582,9 +608,21 @@ const SekaiID: React.FC<unknown> = observer(() => {
         !sekaiProfile.sekaiUserToken &&
         !!sekaiProfile.sekaiUserProfile && (
           <Grid size={12}>
-            <Grid container alignItems="center" spacing={1}>
+            <Grid
+              container
+              spacing={1}
+              sx={{
+                alignItems: "center",
+              }}
+            >
               <Grid size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
-                <Grid container alignItems="center" spacing={1}>
+                <Grid
+                  container
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Grid>
                     <Chip
                       size="small"
@@ -604,7 +642,13 @@ const SekaiID: React.FC<unknown> = observer(() => {
                 </Grid>
               </Grid>
               <Grid size={{ xs: 12, sm: 6, lg: 4, xl: 3 }}>
-                <Grid container alignItems="center" spacing={1}>
+                <Grid
+                  container
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Grid>
                     <Chip
                       size="small"
@@ -624,7 +668,13 @@ const SekaiID: React.FC<unknown> = observer(() => {
                 </Grid>
               </Grid>
               <Grid size={12}>
-                <Grid container alignItems="center" spacing={1}>
+                <Grid
+                  container
+                  spacing={1}
+                  sx={{
+                    alignItems: "center",
+                  }}
+                >
                   <Grid>
                     <Chip
                       size="small"
@@ -721,9 +771,10 @@ const SekaiID: React.FC<unknown> = observer(() => {
         onDismiss={() => toggleIsDeleteProfileConfirmOpen()}
       />
       <TransferConfirmDialog
-        disableEscapeKeyDown
         open={isTransferDiaglogOpen}
-        onClose={() => toggleIsTransferDiaglogOpen()}
+        onClose={(_, reason) => {
+          if (reason !== "escapeKeyDown") toggleIsTransferDiaglogOpen();
+        }}
         onConfirm={doTransferProfile}
         onDismiss={() => toggleIsTransferDiaglogOpen()}
         sekaiID={sekaiID}
