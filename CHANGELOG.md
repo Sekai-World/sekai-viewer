@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.22.0](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.11...v1.22.0) (2026-12-15)
+
+### Bug Fixes
+
+* **live2d:** enable eye blinking for models with empty EyeBlink group ([#718](https://github.com/Sekai-World/sekai-viewer/issues/718)) ([c8dbea2](https://github.com/Sekai-World/sekai-viewer/commits/c8dbea29cba0fc962595489f85df340d76a9513e))
+
+### Refactors
+
+* **graph-rag:** upgrade sigma to v4 ([#746](https://github.com/Sekai-World/sekai-viewer/issues/746)) ([6480502](https://github.com/Sekai-World/sekai-viewer/commits/64805022f231ca00a3570f8b21a7cb7ee7487931))
+* **pixi:** replace @pixi/react with an in-house PixiStage ([#743](https://github.com/Sekai-World/sekai-viewer/issues/743)) ([7433a18](https://github.com/Sekai-World/sekai-viewer/commits/7433a184f80433ef3a09a00ea238f2131039aeac))
+
 ## [1.21.11](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.10...v1.21.11) (2026-12-14)
 
 ### Bug Fixes
