@@ -26,10 +26,10 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
-vi.mock("@pixi/react", async () => {
+vi.mock("../../components/pixi/PixiStage", async () => {
   const ReactModule = await import("react");
   return {
-    Stage: (props: {
+    default: (props: {
       children?: React.ReactNode;
       onClick?: React.MouseEventHandler<HTMLDivElement>;
     }) =>

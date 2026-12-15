@@ -25,7 +25,7 @@ import { useTranslation } from "react-i18next";
 import { useCachedData } from "../../utils";
 import { ICostume2D } from "../../types.d";
 
-import { Stage } from "@pixi/react";
+import PixiStage from "../../components/pixi/PixiStage";
 
 import { ChibiPlayer } from "../../utils/ChibiPlayer/ChibiPlayer";
 import { FileType, FileTypeInfo } from "../../utils/ChibiPlayer/SekaiFFmpeg";
@@ -407,7 +407,7 @@ const ChibiView: React.FC<unknown> = () => {
           borderColor: "#cccccc",
         }}
       >
-        <Stage
+        <PixiStage
           width={stageSize[0]}
           height={stageSize[1]}
           options={{
@@ -418,7 +418,7 @@ const ChibiView: React.FC<unknown> = () => {
           }}
         >
           <ChibiStage ref={stage} stageSize={stageSize} />
-        </Stage>
+        </PixiStage>
       </Box>
     </Fragment>
   );

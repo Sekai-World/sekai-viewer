@@ -21,7 +21,6 @@
     "@mui/system": "^9.6.0",
     "@mui/x-data-grid": "^9.19.0",
     "@mui/x-date-pickers": "^9.19.0",
-    "@pixi/react": "^7.1.2",
     "@react-sigma/core": "^5.0.6",
     "@react-sigma/layout-forceatlas2": "^5.0.6",
     "@sekai-world/pixi-live2d-display-mulmotion": "^0.5.1",
