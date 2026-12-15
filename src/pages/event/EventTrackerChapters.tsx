@@ -89,7 +89,7 @@ const EventTackerChapters: React.FC<{
   );
   const [historyTime, setHistoryTime] = useState<Date>();
   const [nextRefreshTime, setNextRefreshTime] = useState<Date>();
-  const refreshTimerRef = useRef<ClockAlignedRefresh>();
+  const refreshTimerRef = useRef<ClockAlignedRefresh | undefined>(undefined);
   const [isFullRank, toggleIsFullRank] = useToggle(false);
   const [isTimeTravel, toggleIsTimeTravel] = useToggle(false);
   const [eventDuration, setEventDuration] = useState(0);

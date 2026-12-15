@@ -8,10 +8,10 @@ allowBuilds:
 overrides:
   # react-markdown-editor-lite pins nanoid ^4, which has open advisories.
   react-markdown-editor-lite>nanoid: ^5.1.16
-  # MUI 6+ depends on react-is 19, which does not recognize React 18 elements
-  # (MUI uses isFragment at runtime). Keep react-is on the React major; drop
-  # this with the React 19 upgrade.
-  react-is: ^18.3.1
+  # Each react-is major only recognizes elements of the same React major, and
+  # prop-types, hoist-non-react-statics and pretty-format still depend on
+  # react-is 16 or 17. Keep every copy on the React major.
+  react-is: ^19.3.1
 peerDependencyRules:
   allowedVersions:
     # eslint-plugin-react 7.37.5 declares eslint <=9 but runs on 10 with an

@@ -62,7 +62,7 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
     }
   }, [musicVocals, data]);
 
-  const getVocalCharaIcons: (index: number) => JSX.Element = useCallback(
+  const getVocalCharaIcons: (index: number) => React.JSX.Element = useCallback(
     (index: number) => {
       return (
         <Grid

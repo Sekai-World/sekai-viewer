@@ -104,12 +104,12 @@ const EventTracker: React.FC<unknown> = observer(() => {
   );
   const [historyTime, setHistoryTime] = useState<Date>();
   const [nextRefreshTime, setNextRefreshTime] = useState<Date>();
-  const refreshTimerRef = useRef<ClockAlignedRefresh>();
+  const refreshTimerRef = useRef<ClockAlignedRefresh | undefined>(undefined);
   const [isFullRank, toggleIsFullRank] = useToggle(false);
   const [isTimeTravel, toggleIsTimeTravel] = useToggle(false);
   // const [isGetPred, toggleIsGetPred] = useToggle(false);
   const [eventDuration, setEventDuration] = useState(0);
-  const predTimerRef = useRef<ClockAlignedRefresh>();
+  const predTimerRef = useRef<ClockAlignedRefresh | undefined>(undefined);
   const [predData, setPredData] = useState<EventPrediction>();
   const [timePoints, setTimePoints] = useState<Date[]>([]);
   const [sliderTime, setSliderTime] = useState<Date>();
