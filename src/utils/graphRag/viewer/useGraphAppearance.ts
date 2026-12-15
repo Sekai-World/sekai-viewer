@@ -50,6 +50,12 @@ const getLabelFade = (
   return Number.isFinite(importanceFade) ? importanceFade : 0;
 };
 
+const isSecondaryNode = (node: GraphNode | undefined): boolean =>
+  node?.type === "event" || node?.type === "term" || node?.type === "fact";
+
+const getNodeName = (node: GraphNode | undefined): string =>
+  node && "name" in node ? node.name : "";
+
 const getNodeAppearance = (
   node: string,
   data: Record<string, unknown>,
@@ -58,10 +64,7 @@ const getNodeAppearance = (
   const { selectedNodes, visible, isFocusMode, fadedNode, labelColor } =
     context;
   const nodeObj = context.allNodes.get(node);
-  const isSecondary =
-    nodeObj?.type === "event" ||
-    nodeObj?.type === "term" ||
-    nodeObj?.type === "fact";
+  const isSecondary = isSecondaryNode(nodeObj);
   const isSelected = selectedNodes.includes(node);
   const emphasized = isSelected || context.hoveredNode === node;
   const showSecondaryLabel = context.secondaryLabels.has(node);
@@ -93,7 +96,7 @@ const getNodeAppearance = (
   if (emphasized) {
     return {
       ...shared,
-      label: label || (nodeObj && "name" in nodeObj ? nodeObj.name : ""),
+      label: label || getNodeName(nodeObj),
       color: baseColor,
       iconOpacity: 1,
       size: size * (isSelected ? 1.5 : 1.28),
