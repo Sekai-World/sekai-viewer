@@ -1,44 +1,20 @@
 import { useEffect } from "react";
-import { useSigma } from "@react-sigma/core";
 import type { GraphNode } from "../types";
-import {
-  drawFocusedLabel,
-  getFocusedNodeLabel,
-} from "../../../pages/graph-rag/viewer/Label";
+import { useGraphSigma } from "./sigmaOptions";
 
 const characterImageCache = new Map<string, HTMLImageElement>();
 
-interface GraphOverlayProps {
-  allNodes: Map<string, GraphNode>;
-  selectedNodes: string[];
-  hoveredNode: string | null;
-  labelColor: string;
-  focusColor: string;
-  surfaceColor: string;
-}
+const OVERLAY_LAYER = "node-overlays";
 
-export const useGraphOverlayCanvas = ({
-  allNodes,
-  selectedNodes,
-  hoveredNode,
-  labelColor,
-  focusColor,
-  surfaceColor,
-}: GraphOverlayProps) => {
-  const sigma = useSigma();
+/** Draws character icons inside their nodes, above Sigma's WebGL stage. */
+export const useGraphOverlayCanvas = (allNodes: Map<string, GraphNode>) => {
+  const sigma = useGraphSigma();
   const graph = sigma.getGraph();
 
   useEffect(() => {
-    const existingCanvas = sigma.getCanvases()["node-overlays"];
-    const canvas =
-      existingCanvas ??
-      sigma.createCanvas("node-overlays", {
-        afterLayer: "hoverNodes",
-        style: { inset: "0", pointerEvents: "none" },
-      });
-    canvas.style.inset = "0";
-    canvas.style.pointerEvents = "none";
-    sigma.getCanvases().hoverNodes?.after(canvas);
+    const canvas = sigma.createCanvas(OVERLAY_LAYER, {
+      style: { inset: "0", pointerEvents: "none" },
+    });
     const context = canvas.getContext("2d");
     if (!context) return;
 
@@ -66,18 +42,13 @@ export const useGraphOverlayCanvas = ({
 
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       context.clearRect(0, 0, width, height);
-      const labelSettings = {
-        labelSize: Number(sigma.getSetting("labelSize")) || 10,
-        labelFont: String(sigma.getSetting("labelFont")),
-        labelWeight: String(sigma.getSetting("labelWeight")),
-      };
       graph.forEachNode((node) => {
         const nodeObject = allNodes.get(node);
         const data = sigma.getNodeDisplayData(node);
-        if (!nodeObject || !data || data.hidden) return;
+        if (!nodeObject || !data || data.visibility === "hidden") return;
 
-        const iconUrl = (data as typeof data & { charaIcon?: string })
-          .charaIcon;
+        const iconUrl = graph.getNodeAttribute(node, "charaIcon") as
+          string | undefined;
         const position = sigma.framedGraphToViewport(data);
         const radius = Math.max(7, sigma.scaleSize(data.size));
         if (nodeObject.type === "character" && iconUrl) {
@@ -96,11 +67,7 @@ export const useGraphOverlayCanvas = ({
             context.save();
             context.globalAlpha = Math.max(
               0,
-              Math.min(
-                1,
-                (data as typeof data & { iconOpacity?: number }).iconOpacity ??
-                  1
-              )
+              Math.min(1, sigma.getNodeState(node).appearance?.iconOpacity ?? 1)
             );
             context.beginPath();
             context.arc(position.x, position.y, radius, 0, Math.PI * 2);
@@ -115,31 +82,6 @@ export const useGraphOverlayCanvas = ({
             context.restore();
           }
         }
-
-        const focusedLabel = getFocusedNodeLabel(
-          node,
-          nodeObject,
-          data.label,
-          selectedNodes,
-          hoveredNode
-        );
-        if (focusedLabel) {
-          drawFocusedLabel(
-            context,
-            {
-              ...data,
-              x: position.x,
-              y: position.y,
-              size: radius,
-              label: focusedLabel,
-              labelColor,
-              focusColor,
-              surfaceColor,
-              charaIcon: iconUrl,
-            },
-            labelSettings
-          );
-        }
       });
     };
 
@@ -153,15 +95,8 @@ export const useGraphOverlayCanvas = ({
       );
       sigma.off("afterRender", drawOverlays);
       sigma.off("resize", drawOverlays);
+      // Sigma removes its layers itself when it is killed first.
+      if (canvas.isConnected) sigma.killLayer(OVERLAY_LAYER);
     };
-  }, [
-    allNodes,
-    graph,
-    hoveredNode,
-    labelColor,
-    focusColor,
-    selectedNodes,
-    sigma,
-    surfaceColor,
-  ]);
+  }, [allNodes, graph, sigma]);
 };

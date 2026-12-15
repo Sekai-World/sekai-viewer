@@ -43,14 +43,7 @@ const GraphEventHandler: React.FC<GraphEventHandlerProps> = ({
     focusNodes
   );
 
-  useGraphOverlayCanvas({
-    allNodes,
-    selectedNodes,
-    hoveredNode,
-    labelColor,
-    focusColor,
-    surfaceColor,
-  });
+  useGraphOverlayCanvas(allNodes);
   useGraphCameraFocus(selectedNodes);
   useGraphAppearance({
     allNodes,
