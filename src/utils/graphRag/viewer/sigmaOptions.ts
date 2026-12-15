@@ -41,6 +41,16 @@ const BASE_LABEL_SIZE = 10;
 export const getZoomLabelSize = (cameraRatio: number): number =>
   Math.max(7, Math.min(15, BASE_LABEL_SIZE / Math.sqrt(cameraRatio)));
 
+const isShown = (appearance: { hidden: boolean } | null): boolean =>
+  appearance !== null && !appearance.hidden;
+
+const getLabelVisibility = (
+  appearance: NodeAppearance | null
+): "auto" | "visible" | "hidden" => {
+  if (!isShown(appearance)) return "hidden";
+  return appearance!.forceLabel ? "visible" : "auto";
+};
+
 export const useGraphSigma = () =>
   useSigma<
     Attributes,
@@ -86,62 +96,52 @@ export const GRAPH_SIGMA_OPTIONS: SigmaOptions<
   styles: {
     nodes: [
       DEFAULT_STYLES.nodes,
-      { labelSize: BASE_LABEL_SIZE, labelFont: "Arial" },
-      // Until useGraphAppearance styles a freshly loaded graph, show nothing
-      // rather than one frame of unstyled nodes.
       {
-        when: (_attributes, state) => state.appearance === null,
-        then: { visibility: "hidden", labelVisibility: "hidden" },
-      },
-      {
-        when: (_attributes, state) => state.appearance !== null,
-        then: {
-          color: (_attributes, state) => state.appearance!.color,
-          size: (_attributes, state) => state.appearance!.size,
-          label: (_attributes, state) => state.appearance!.label,
-          labelColor: (_attributes, state) => state.appearance!.labelColor,
-          visibility: (_attributes, state) =>
-            state.appearance!.hidden ? "hidden" : "visible",
-          labelVisibility: (_attributes, state) =>
-            state.appearance!.hidden
-              ? "hidden"
-              : state.appearance!.forceLabel
-                ? "visible"
-                : "auto",
-          depth: (_attributes, state) =>
-            state.appearance!.focused ? "topNodes" : "nodes",
-          backdropVisibility: (_attributes, state) =>
-            state.appearance!.focused ? "visible" : "hidden",
-          backdropColor: (_attributes, state) => state.appearance!.surfaceColor,
-          backdropBorderColor: (_attributes, state) =>
-            state.appearance!.focusColor,
-          backdropShadowColor: (_attributes, state) => state.appearance!.color,
-          // Wrap only the label, so the pill does not cover nearby edges.
-          backdropArea: "label",
-          backdropBorderWidth: 1.5,
-          backdropShadowBlur: 8,
-          backdropPadding: 4,
-          // Sigma's rounded box breaks once the radius exceeds its half-height;
-          // 7px stays below it at every zoom-dependent label size.
-          backdropCornerRadius: 7,
-        },
+        labelSize: BASE_LABEL_SIZE,
+        labelFont: "Arial",
+        // Until useGraphAppearance styles a freshly loaded graph, show nothing
+        // rather than one frame of unstyled nodes.
+        visibility: (_attributes, state) =>
+          isShown(state.appearance) ? "visible" : "hidden",
+        labelVisibility: (_attributes, state) =>
+          getLabelVisibility(state.appearance),
+        color: (attributes, state) =>
+          state.appearance?.color ?? String(attributes.color),
+        size: (attributes, state) =>
+          state.appearance?.size ?? Number(attributes.size),
+        label: (_attributes, state) => state.appearance?.label ?? "",
+        labelColor: (_attributes, state) =>
+          state.appearance?.labelColor ?? "#000",
+        depth: (_attributes, state) =>
+          state.appearance?.focused ? "topNodes" : "nodes",
+        backdropVisibility: (_attributes, state) =>
+          state.appearance?.focused ? "visible" : "hidden",
+        backdropColor: (_attributes, state) =>
+          state.appearance?.surfaceColor ?? "#fff",
+        backdropBorderColor: (_attributes, state) =>
+          state.appearance?.focusColor ?? "#fff",
+        backdropShadowColor: (_attributes, state) =>
+          state.appearance?.color ?? "#fff",
+        // Wrap only the label, so the pill does not cover nearby edges.
+        backdropArea: "label",
+        backdropBorderWidth: 1.5,
+        backdropShadowBlur: 8,
+        backdropPadding: 4,
+        // Sigma's rounded box breaks once the radius exceeds its half-height;
+        // 7px stays below it at every zoom-dependent label size.
+        backdropCornerRadius: 7,
       },
     ],
     edges: [
       DEFAULT_STYLES.edges,
       {
-        when: (_attributes, state) => state.appearance === null,
-        then: { visibility: "hidden" },
-      },
-      {
-        when: (_attributes, state) => state.appearance !== null,
-        then: {
-          color: (_attributes, state) => state.appearance!.color,
-          // Sigma 3 drew edges twice as wide as their size; keep that width.
-          size: (_attributes, state) => state.appearance!.size * 2,
-          visibility: (_attributes, state) =>
-            state.appearance!.hidden ? "hidden" : "visible",
-        },
+        visibility: (_attributes, state) =>
+          isShown(state.appearance) ? "visible" : "hidden",
+        color: (attributes, state) =>
+          state.appearance?.color ?? String(attributes.color),
+        // Sigma 3 drew edges twice as wide as their size; keep that width.
+        size: (attributes, state) =>
+          (state.appearance?.size ?? Number(attributes.size)) * 2,
       },
     ],
   },

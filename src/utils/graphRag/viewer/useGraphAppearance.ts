@@ -26,6 +26,106 @@ const blendColors = (
 const edgePairKey = (source: string, target: string): string =>
   [source, target].sort((left, right) => left.localeCompare(right)).join("::");
 
+interface NodeAppearanceContext {
+  allNodes: Map<string, GraphNode>;
+  selectedNodes: string[];
+  hoveredNode: string | null;
+  secondaryLabels: Set<string>;
+  visible: Set<string> | null;
+  relationFades: Map<string, number>;
+  isFocusMode: boolean;
+  fadedNode: string;
+  nodeSizeScale: number;
+  labelColor: string;
+  focusColor: string;
+  surfaceColor: string;
+}
+
+const getLabelFade = (
+  isFocusMode: boolean,
+  fade: number,
+  importanceFade: number
+): number => {
+  if (isFocusMode) return fade;
+  return Number.isFinite(importanceFade) ? importanceFade : 0;
+};
+
+const getNodeAppearance = (
+  node: string,
+  data: Record<string, unknown>,
+  context: NodeAppearanceContext
+): NodeAppearance => {
+  const { selectedNodes, visible, isFocusMode, fadedNode, labelColor } =
+    context;
+  const nodeObj = context.allNodes.get(node);
+  const isSecondary =
+    nodeObj?.type === "event" ||
+    nodeObj?.type === "term" ||
+    nodeObj?.type === "fact";
+  const isSelected = selectedNodes.includes(node);
+  const emphasized = isSelected || context.hoveredNode === node;
+  const showSecondaryLabel = context.secondaryLabels.has(node);
+  const fade = context.relationFades.get(node) ?? 0;
+  const size = Number(data.size) * context.nodeSizeScale;
+  const label = typeof data.label === "string" ? data.label : "";
+  const baseColor =
+    isFocusMode && typeof data.baseColor === "string"
+      ? data.baseColor
+      : String(data.color);
+  const outsideFocus = visible?.has(node) === false;
+  const color = outsideFocus
+    ? baseColor
+    : blendColors(baseColor, fadedNode, fade);
+  const labelFade = getLabelFade(
+    isFocusMode,
+    fade,
+    Number(data.importanceFade)
+  );
+  const nodeLabelColor = outsideFocus
+    ? labelColor
+    : blendColors(labelColor, fadedNode, labelFade);
+  const shared = {
+    focusColor: context.focusColor,
+    surfaceColor: context.surfaceColor,
+    labelColor: nodeLabelColor,
+  };
+
+  if (emphasized) {
+    return {
+      ...shared,
+      label: label || (nodeObj && "name" in nodeObj ? nodeObj.name : ""),
+      color: baseColor,
+      iconOpacity: 1,
+      size: size * (isSelected ? 1.5 : 1.28),
+      hidden: false,
+      forceLabel: true,
+      focused: true,
+    };
+  }
+  if (!visible || visible.has(node)) {
+    return {
+      ...shared,
+      color,
+      iconOpacity: Math.max(0, 1 - fade),
+      size,
+      label: isSecondary && !showSecondaryLabel ? "" : label,
+      hidden: false,
+      forceLabel: isSecondary && showSecondaryLabel,
+      focused: false,
+    };
+  }
+  return {
+    ...shared,
+    color,
+    iconOpacity: 0,
+    size,
+    label: "",
+    hidden: true,
+    forceLabel: false,
+    focused: false,
+  };
+};
+
 interface GraphAppearanceProps {
   allNodes: Map<string, GraphNode>;
   selectedNodes: string[];
@@ -76,80 +176,24 @@ export const useGraphAppearance = ({
     });
     const maxConnectivity = Math.max(...connectivity.values(), 1);
 
+    const context: NodeAppearanceContext = {
+      allNodes,
+      selectedNodes,
+      hoveredNode,
+      secondaryLabels,
+      visible,
+      relationFades,
+      isFocusMode: selectedNodes.length > 0 || Boolean(focusNodes),
+      fadedNode,
+      nodeSizeScale,
+      labelColor,
+      focusColor,
+      surfaceColor,
+    };
     graph.forEachNode((node, data) => {
-      const storedBaseColor = data.baseColor as unknown;
-      const nodeObj = allNodes.get(node);
-      const isSecondary =
-        nodeObj?.type === "event" ||
-        nodeObj?.type === "term" ||
-        nodeObj?.type === "fact";
-      const isSelected = selectedNodes.includes(node);
-      const isHovered = hoveredNode === node;
-      const emphasized = isSelected || isHovered;
-      const showSecondaryLabel = secondaryLabels.has(node);
-      const fade = relationFades.get(node) ?? 0;
-      const importanceFade = Number(data.importanceFade);
-      const size = Number(data.size) * nodeSizeScale;
-      const label = typeof data.label === "string" ? data.label : "";
-      const isFocusMode = selectedNodes.length > 0 || Boolean(focusNodes);
-      const baseColor =
-        isFocusMode && typeof storedBaseColor === "string"
-          ? storedBaseColor
-          : String(data.color);
-      const color =
-        visible?.has(node) === false
-          ? baseColor
-          : blendColors(baseColor, fadedNode, fade);
-      const labelFade = isFocusMode
-        ? fade
-        : Number.isFinite(importanceFade)
-          ? importanceFade
-          : 0;
-      const nodeLabelColor =
-        visible?.has(node) === false
-          ? labelColor
-          : blendColors(labelColor, fadedNode, labelFade);
-      const shared = { focusColor, surfaceColor };
-
-      let appearance: NodeAppearance;
-      if (emphasized) {
-        appearance = {
-          ...shared,
-          label: label || (nodeObj && "name" in nodeObj ? nodeObj.name : ""),
-          color: baseColor,
-          labelColor: nodeLabelColor,
-          iconOpacity: 1,
-          size: size * (isSelected ? 1.5 : 1.28),
-          hidden: false,
-          forceLabel: true,
-          focused: true,
-        };
-      } else if (!visible || visible.has(node)) {
-        appearance = {
-          ...shared,
-          color,
-          labelColor: nodeLabelColor,
-          iconOpacity: Math.max(0, 1 - fade),
-          size,
-          label: isSecondary && !showSecondaryLabel ? "" : label,
-          hidden: false,
-          forceLabel: isSecondary && showSecondaryLabel,
-          focused: false,
-        };
-      } else {
-        appearance = {
-          ...shared,
-          color,
-          labelColor: nodeLabelColor,
-          iconOpacity: 0,
-          size,
-          label: "",
-          hidden: true,
-          forceLabel: false,
-          focused: false,
-        };
-      }
-      sigma.setNodeState(node, { appearance });
+      sigma.setNodeState(node, {
+        appearance: getNodeAppearance(node, data, context),
+      });
     });
 
     graph.forEachEdge((edge, data, source, target) => {
