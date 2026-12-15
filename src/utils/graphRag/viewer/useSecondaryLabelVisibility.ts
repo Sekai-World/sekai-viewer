@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useSigma } from "@react-sigma/core";
 import type { GraphNode } from "../types";
 import { rankFocus } from "../scoring/focus";
 import {
@@ -8,6 +7,7 @@ import {
   labelsOverlap,
   type LabelBounds,
 } from "../../../pages/graph-rag/viewer/Label";
+import { getZoomLabelSize, useGraphSigma } from "./sigmaOptions";
 
 export const useSecondaryLabelVisibility = (
   allNodes: Map<string, GraphNode>,
@@ -15,7 +15,7 @@ export const useSecondaryLabelVisibility = (
   hoveredNode: string | null,
   focusNodes?: Set<string>
 ): Set<string> => {
-  const sigma = useSigma();
+  const sigma = useGraphSigma();
   const graph = sigma.getGraph();
   const [secondaryLabels, setSecondaryLabels] = useState<Set<string>>(
     new Set()
@@ -24,7 +24,7 @@ export const useSecondaryLabelVisibility = (
   useEffect(() => {
     let updateFrame: number | null = null;
     const updateSecondaryLabels = () => {
-      const labelSize = Number(sigma.getSetting("labelSize")) || 10;
+      const labelSize = getZoomLabelSize(sigma.getCamera().getState().ratio);
       const metrics =
         selectedNodes.length > 0
           ? rankFocus(graph, selectedNodes, allNodes, focusNodes)

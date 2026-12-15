@@ -38,7 +38,7 @@ import {
   type VisibleGraphStats,
 } from "./GraphEventHandler";
 import { getSharedSemanticNodeIds } from "../../../utils/graphRag/query";
-import { ZoomResponsiveLabels as ExtractedZoomResponsiveLabels } from "./Label";
+import { GRAPH_SIGMA_OPTIONS } from "../../../utils/graphRag/viewer/sigmaOptions";
 import { GraphLoader as ExtractedGraphLoader } from "./GraphLoader";
 import { NodeClickHandler as ExtractedNodeClickHandler } from "./NodeClickHandler";
 import { useMergeNodes } from "./useMergeNodes";
@@ -338,17 +338,8 @@ export const GraphViewer: React.FC<GraphViewerProps> = observer(
           width: "100%",
           backgroundColor: isDark ? "#0f172a" : "#ffffff",
         }}
-        settings={{
-          renderEdgeLabels: false,
-          defaultEdgeType: "arrow",
-          defaultEdgeColor: isDark ? "#334155" : "#cbd5e1",
-          itemSizesReference: "positions",
-          labelColor: { attribute: "labelColor", color: graphLabelColor },
-          labelSize: 12,
-          labelDensity: 0.5,
-          labelGridCellSize: 120,
-          labelRenderedSizeThreshold: 6,
-        }}
+        // A constant: SigmaContainer rebuilds Sigma whenever options change.
+        options={GRAPH_SIGMA_OPTIONS}
       >
         <ExtractedGraphLoader
           searchQuery={debouncedSearchQuery}
@@ -360,7 +351,6 @@ export const GraphViewer: React.FC<GraphViewerProps> = observer(
           graphRevision={graphRevision}
           onGraphDataLoaded={handleGraphDataLoaded}
         />
-        <ExtractedZoomResponsiveLabels />
         <ExtractedNodeClickHandler onNodeClick={handleNodeClick} />
         <ExtractedGraphEventHandler
           allNodes={allNodesMap}

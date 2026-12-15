@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { useSigma } from "@react-sigma/core";
+import { useGraphSigma } from "./sigmaOptions";
 
 export const useGraphCameraFocus = (selectedNodes: string[]) => {
-  const sigma = useSigma();
+  const sigma = useGraphSigma();
   const graph = sigma.getGraph();
 
   useEffect(() => {
