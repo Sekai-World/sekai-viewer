@@ -43,6 +43,7 @@ import {
 import { useCachedData, useQuery, useToggle } from "../../utils";
 import { shouldShowWorldBloomChapterTracking } from "../../utils/worldBloom";
 import { useCurrentEvent } from "../../utils/apiClient";
+import { useRankingState } from "./useRankingState";
 import { useEventTrackerAPI } from "../../utils/eventTracker";
 import { useAssetI18n } from "../../utils/i18n";
 import { ClockAlignedRefresh } from "../../utils/clockAlignedRefresh";
@@ -97,16 +98,23 @@ const EventTracker: React.FC<unknown> = observer(() => {
   const [worldBloomChapterRankingRewards, setWorldBloomChapterRankingRewards] =
     useState<IWorldBloomChapterRankingRewardRange[]>([]);
 
-  const [rtRanking, setRtRanking] = useState<EventRankingResponse[]>([]);
-  const [rtTime, setRtTime] = useState<Date>();
-  const [historyRanking, setHistoryRanking] = useState<EventRankingResponse[]>(
-    []
-  );
-  const [historyTime, setHistoryTime] = useState<Date>();
-  const [nextRefreshTime, setNextRefreshTime] = useState<Date>();
-  const refreshTimerRef = useRef<ClockAlignedRefresh | undefined>(undefined);
-  const [isFullRank, toggleIsFullRank] = useToggle(false);
-  const [isTimeTravel, toggleIsTimeTravel] = useToggle(false);
+  const {
+    rtRanking,
+    setRtRanking,
+    rtTime,
+    setRtTime,
+    historyRanking,
+    setHistoryRanking,
+    historyTime,
+    setHistoryTime,
+    nextRefreshTime,
+    setNextRefreshTime,
+    refreshTimerRef,
+    isFullRank,
+    toggleIsFullRank,
+    isTimeTravel,
+    toggleIsTimeTravel,
+  } = useRankingState();
   // const [isGetPred, toggleIsGetPred] = useToggle(false);
   const [eventDuration, setEventDuration] = useState(0);
   const predTimerRef = useRef<ClockAlignedRefresh | undefined>(undefined);
@@ -140,7 +148,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
     return () => {
       if (refreshTimerRef.current) refreshTimerRef.current.stop();
     };
-  }, []);
+  }, [refreshTimerRef]);
 
   useEffect(() => {
     return () => {
@@ -157,7 +165,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
     } finally {
       setIsFetching(false);
     }
-  }, [getLive]);
+  }, [getLive, setRtRanking, setRtTime]);
 
   const refreshPrediction = useCallback(async () => {
     const data = await getEventPred();
@@ -179,7 +187,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
 
       setIsFetching(false);
     },
-    [getEventLastRankings]
+    [getEventLastRankings, setHistoryRanking, setHistoryTime]
   );
 
   const handleFetchGraph = useCallback(
@@ -271,6 +279,12 @@ const EventTracker: React.FC<unknown> = observer(() => {
       refreshPrediction,
       refreshRealtimeData,
       region,
+      refreshTimerRef,
+      setHistoryRanking,
+      setHistoryTime,
+      setNextRefreshTime,
+      setRtRanking,
+      setRtTime,
     ]
   );
 
