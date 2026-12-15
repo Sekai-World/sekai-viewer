@@ -182,6 +182,9 @@ export const useGraphAppearance = ({
       }
       sigma.setEdgeState(edge, { appearance });
     });
+    // State changes alone do not rebuild Sigma's label grid, so nodes shown
+    // again after being hidden would keep no label until the next resize.
+    sigma.scheduleRefresh();
   }, [
     selectedNodes,
     allNodes,

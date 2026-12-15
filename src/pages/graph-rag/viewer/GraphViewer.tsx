@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
   Dialog,
   DialogContent,
@@ -38,7 +38,7 @@ import {
   type VisibleGraphStats,
 } from "./GraphEventHandler";
 import { getSharedSemanticNodeIds } from "../../../utils/graphRag/query";
-import { createGraphSigmaOptions } from "../../../utils/graphRag/viewer/sigmaOptions";
+import { GRAPH_SIGMA_OPTIONS } from "../../../utils/graphRag/viewer/sigmaOptions";
 import { GraphLoader as ExtractedGraphLoader } from "./GraphLoader";
 import { NodeClickHandler as ExtractedNodeClickHandler } from "./NodeClickHandler";
 import { useMergeNodes } from "./useMergeNodes";
@@ -71,11 +71,6 @@ export const GraphViewer: React.FC<GraphViewerProps> = observer(
     const isDark = theme.palette.mode === "dark";
     const graphLabelColor = theme.palette.text.primary;
     const graphFocusColor = theme.palette.primary.main;
-    // Keep the options object stable: SigmaContainer rebuilds Sigma when it changes.
-    const sigmaOptions = useMemo(
-      () => createGraphSigmaOptions(graphLabelColor),
-      [graphLabelColor]
-    );
     const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({ nodes: 0, edges: 0 });
     const [searchQuery, setSearchQuery] = useState("");
@@ -343,7 +338,8 @@ export const GraphViewer: React.FC<GraphViewerProps> = observer(
           width: "100%",
           backgroundColor: isDark ? "#0f172a" : "#ffffff",
         }}
-        options={sigmaOptions}
+        // A constant: SigmaContainer rebuilds Sigma whenever options change.
+        options={GRAPH_SIGMA_OPTIONS}
       >
         <ExtractedGraphLoader
           searchQuery={debouncedSearchQuery}

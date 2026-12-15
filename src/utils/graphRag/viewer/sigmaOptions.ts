@@ -50,21 +50,21 @@ export const useGraphSigma = () =>
     GraphEdgeState
   >();
 
-export const createGraphSigmaOptions = (
-  labelColor: string
-): SigmaOptions<
+export const GRAPH_SIGMA_OPTIONS: SigmaOptions<
   Attributes,
   Attributes,
   Attributes,
   GraphNodeState,
   GraphEdgeState
-> => ({
+> = {
   settings: {
     renderEdgeLabels: false,
     itemSizesReference: "positions",
     labelDensity: 0.5,
     labelGridCellSize: 120,
     labelRenderedSizeThreshold: 6,
+    // Sigma 4 rotates the camera on right-drag by default; the viewer never did.
+    enableCameraMouseRotation: false,
   },
   primitives: {
     nodes: {
@@ -76,7 +76,8 @@ export const createGraphSigmaOptions = (
       },
     },
     edges: {
-      extremities: [extremityArrow()],
+      // Sigma 3's arrow-head proportions.
+      extremities: [extremityArrow({ lengthRatio: 2.5, widthRatio: 2 })],
       defaultHead: "arrow",
     },
   },
@@ -85,10 +86,12 @@ export const createGraphSigmaOptions = (
   styles: {
     nodes: [
       DEFAULT_STYLES.nodes,
+      { labelSize: BASE_LABEL_SIZE, labelFont: "Arial" },
+      // Until useGraphAppearance styles a freshly loaded graph, show nothing
+      // rather than one frame of unstyled nodes.
       {
-        labelSize: BASE_LABEL_SIZE,
-        labelFont: "Arial",
-        labelColor: { attribute: "labelColor", defaultValue: labelColor },
+        when: (_attributes, state) => state.appearance === null,
+        then: { visibility: "hidden", labelVisibility: "hidden" },
       },
       {
         when: (_attributes, state) => state.appearance !== null,
@@ -127,14 +130,19 @@ export const createGraphSigmaOptions = (
     edges: [
       DEFAULT_STYLES.edges,
       {
+        when: (_attributes, state) => state.appearance === null,
+        then: { visibility: "hidden" },
+      },
+      {
         when: (_attributes, state) => state.appearance !== null,
         then: {
           color: (_attributes, state) => state.appearance!.color,
-          size: (_attributes, state) => state.appearance!.size,
+          // Sigma 3 drew edges twice as wide as their size; keep that width.
+          size: (_attributes, state) => state.appearance!.size * 2,
           visibility: (_attributes, state) =>
             state.appearance!.hidden ? "hidden" : "visible",
         },
       },
     ],
   },
-});
+};

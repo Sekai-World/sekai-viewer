@@ -16,7 +16,10 @@ export const useGraphOverlayCanvas = (allNodes: Map<string, GraphNode>) => {
       style: { inset: "0", pointerEvents: "none" },
     });
     const context = canvas.getContext("2d");
-    if (!context) return;
+    if (!context) {
+      sigma.killLayer(OVERLAY_LAYER);
+      return;
+    }
 
     let redrawFrame: number | null = null;
     const pendingImages = new Set<HTMLImageElement>();
