@@ -293,7 +293,7 @@ export async function live2dFetch(
  */
 export function useRefState<S>(
   initialValue: S
-): [S, React.MutableRefObject<S>, React.Dispatch<React.SetStateAction<S>>] {
+): [S, React.RefObject<S>, React.Dispatch<React.SetStateAction<S>>] {
   const [state, setState] = useState(initialValue);
   const stateRef = useRef(state);
   useEffect(() => {

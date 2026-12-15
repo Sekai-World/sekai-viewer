@@ -22,7 +22,7 @@ const StoryReaderLive2DStage = forwardRef<
   }
 >(({ stageSize, controllerData, onModelLoad, onRenderProgress }, ref) => {
   const app = usePixiApp();
-  const controller = useRef<Live2DController>();
+  const controller = useRef<Live2DController | undefined>(undefined);
   const disposed = useRef(false);
   const initialConfig = useRef({
     app,

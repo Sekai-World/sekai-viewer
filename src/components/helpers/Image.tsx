@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { styled } from "@mui/material/styles";
 import { createSvgIcon } from "@mui/material/utils";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -53,6 +53,16 @@ const Image: React.FC<ImageProps> = ({
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
 
+  // React 19 leaves an empty src off the element, so the browser no longer
+  // fires the error event that React 18's src="" did. Mark it failed here to
+  // keep showing the broken-image icon while there is no URL.
+  useEffect(() => {
+    if (!src) {
+      setError(true);
+      setLoaded(false);
+    }
+  }, [src]);
+
   return (
     <div
       className="mui-image-wrapper "
@@ -66,7 +76,7 @@ const Image: React.FC<ImageProps> = ({
       }}
     >
       <Img
-        src={src}
+        src={src || undefined}
         alt={alt}
         className={`mui-image-img ${className}`}
         style={{

@@ -344,7 +344,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
     vocalPreviewVal,
   ]);
 
-  const getVocalCharaIcons: (index: number) => JSX.Element = useCallback(
+  const getVocalCharaIcons: (index: number) => React.JSX.Element = useCallback(
     (index: number) => {
       return (
         <Grid
@@ -400,20 +400,22 @@ const MusicDetail: React.FC<unknown> = observer(() => {
     }
   }, [music, musicVocalTypes, region, selectedPreviewVocalType]);
 
-  const getCharaIcon: (characterId: number, height?: number) => JSX.Element =
-    useCallback((characterId, height = 42) => {
-      if (!characterId) return <span></span>;
-      return (
-        <Grid key={`chara-${characterId}`}>
-          <img
-            key={characterId}
-            height={height}
-            src={charaIcons[`CharaIcon${characterId}`]}
-            alt={`character ${characterId}`}
-          ></img>
-        </Grid>
-      );
-    }, []);
+  const getCharaIcon: (
+    characterId: number,
+    height?: number
+  ) => React.JSX.Element = useCallback((characterId, height = 42) => {
+    if (!characterId) return <span></span>;
+    return (
+      <Grid key={`chara-${characterId}`}>
+        <img
+          key={characterId}
+          height={height}
+          src={charaIcons[`CharaIcon${characterId}`]}
+          alt={`character ${characterId}`}
+        ></img>
+      </Grid>
+    );
+  }, []);
 
   const onPlay = useCallback(() => {
     if ("mediaSession" in window.navigator) {

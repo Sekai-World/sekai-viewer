@@ -29,7 +29,6 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
 import { useTranslation } from "react-i18next";
@@ -46,6 +45,7 @@ import {
 import { useToggle } from "../../utils";
 import { useEventTrackerAPI } from "../../utils/eventTracker";
 import { ClockAlignedRefresh } from "../../utils/clockAlignedRefresh";
+import { useRankingState } from "./useRankingState";
 import { HistoryMobileRow, LiveMobileRow } from "./EventTrackerMobileRow";
 import { HistoryRow, LiveRow } from "./EventTrackerTableRow";
 
@@ -82,16 +82,23 @@ const EventTackerChapters: React.FC<{
   const [isFetching, setIsFetching] = useState(false);
   const [worldBloomChapterNo, setWorldBloomChapterNo] = useState<string>("");
 
-  const [rtRanking, setRtRanking] = useState<EventRankingResponse[]>([]);
-  const [rtTime, setRtTime] = useState<Date>();
-  const [historyRanking, setHistoryRanking] = useState<EventRankingResponse[]>(
-    []
-  );
-  const [historyTime, setHistoryTime] = useState<Date>();
-  const [nextRefreshTime, setNextRefreshTime] = useState<Date>();
-  const refreshTimerRef = useRef<ClockAlignedRefresh>();
-  const [isFullRank, toggleIsFullRank] = useToggle(false);
-  const [isTimeTravel, toggleIsTimeTravel] = useToggle(false);
+  const {
+    rtRanking,
+    setRtRanking,
+    rtTime,
+    setRtTime,
+    historyRanking,
+    setHistoryRanking,
+    historyTime,
+    setHistoryTime,
+    nextRefreshTime,
+    setNextRefreshTime,
+    refreshTimerRef,
+    isFullRank,
+    toggleIsFullRank,
+    isTimeTravel,
+    toggleIsTimeTravel,
+  } = useRankingState();
   const [eventDuration, setEventDuration] = useState(0);
   const [timePoints, setTimePoints] = useState<Date[]>([]);
   const [sliderTime, setSliderTime] = useState<Date>();
@@ -146,7 +153,7 @@ const EventTackerChapters: React.FC<{
         setIsFetching(false);
       }
     },
-    [getChapterLive]
+    [getChapterLive, setRtRanking, setRtTime]
   );
 
   const getHistoryData = useCallback(
@@ -164,7 +171,7 @@ const EventTackerChapters: React.FC<{
 
       setIsFetching(false);
     },
-    [getEventChapterLastRankings]
+    [getEventChapterLastRankings, setHistoryRanking, setHistoryTime]
   );
 
   const fetchChapterRankings = useCallback(
@@ -209,6 +216,12 @@ const EventTackerChapters: React.FC<{
       isCurrChapterAggregated,
       isCurrChapterLive,
       refreshChapterRealtimeData,
+      refreshTimerRef,
+      setHistoryRanking,
+      setHistoryTime,
+      setNextRefreshTime,
+      setRtRanking,
+      setRtTime,
     ]
   );
 
@@ -218,7 +231,7 @@ const EventTackerChapters: React.FC<{
     return () => {
       if (refreshTimerRef.current) refreshTimerRef.current.stop();
     };
-  }, [currChapter, eventId, fetchChapterRankings]);
+  }, [currChapter, eventId, fetchChapterRankings, refreshTimerRef]);
 
   useEffect(() => {
     if (chapters.length) {

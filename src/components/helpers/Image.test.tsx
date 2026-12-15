@@ -76,4 +76,19 @@ describe("Image", () => {
     ).not.toBeNull();
     expect(container.querySelector('[role="progressbar"]')).toBeNull();
   });
+
+  it("shows the broken-image icon while src is empty, until the URL loads", () => {
+    const { container, rerender } = render(<Image src="" showLoading />);
+    const broken = () =>
+      container.querySelector('[data-testid="BrokenImageIcon"]');
+    expect(parts(container).img.hasAttribute("src")).toBe(false);
+    expect(broken()).not.toBeNull();
+    expect(container.querySelector('[role="progressbar"]')).toBeNull();
+
+    rerender(<Image src="a.png" showLoading />);
+    expect(broken()).not.toBeNull();
+    fireEvent.load(parts(container).img);
+    expect(broken()).toBeNull();
+    expect(parts(container).img.style.opacity).toBe("1");
+  });
 });

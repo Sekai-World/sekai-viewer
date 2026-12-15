@@ -23,7 +23,7 @@ export default tseslint.config(
         // Explicit, not "detect": eslint-plugin-react 7.37.5's version
         // detection calls context.getFilename(), which ESLint 10 removed
         // (jsx-eslint/eslint-plugin-react#3977). Bump with the react package.
-        version: "18.3",
+        version: "19.3",
       },
     },
     linterOptions: {

@@ -48,8 +48,8 @@ const StoryReaderLive2DContent: React.FC<{
   const { t } = useTranslation();
   const getScenarioInfo = useScenarioInfo();
   const getMediaUrlForLive2D = useMediaUrlForLive2D();
-  const scenarioData = useRef<IScenarioData>();
-  const controllerData = useRef<ILive2DControllerData>();
+  const scenarioData = useRef<IScenarioData | undefined>(undefined);
+  const controllerData = useRef<ILive2DControllerData | undefined>(undefined);
 
   const [stageSize, setStageSize] = useState<[number, number]>([0, 0]);
   const [loadStatus, setLoadStatus] = useState(LoadStatus.Ready);

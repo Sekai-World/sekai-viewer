@@ -86,7 +86,7 @@ const StepCarousel: React.FC<{ children: React.ReactNode }> = ({
   });
   const [height, setHeight] = useState<number>();
   const activeRef = useRef<HTMLDivElement>(null);
-  const swipeStartX = useRef<number>();
+  const swipeStartX = useRef<number | undefined>(undefined);
 
   const go = (index: number) =>
     setState((state) => ({ active: index, prevActive: state.active }));
