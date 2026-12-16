@@ -14,7 +14,7 @@ export default async function SekaiInCenter(
     action,
     action_detail
   );
-  controller.layers.fullcolor.hide(action_detail.Duration * 1000);
+  void controller.layers.fullcolor.hide(action_detail.Duration * 1000);
   await controller.layers.sekai.draw(
     "in_center",
     action_detail.Duration * 1000

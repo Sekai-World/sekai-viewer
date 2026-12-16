@@ -293,7 +293,7 @@ export default class Live2D extends BaseLayer {
         this.structure.effect.addChild(hologram.root);
         console.log(hologram);
         model.live2DInfo.animations.push(hologram);
-        hologram.start();
+        void hologram.start();
         // set alpha equals model alpha
         hologram.root.alpha = (model.filters![0] as AlphaFilter).alpha;
         // add filter

@@ -21,6 +21,6 @@ export default async function ChangeBackground(
       s.type === Live2DAssetType.BackgroundImage
   );
   //clear
-  controller.layers.dialog.hide(200);
+  void controller.layers.dialog.hide(200);
   if (bg) controller.layers.background.draw(bg.data);
 }

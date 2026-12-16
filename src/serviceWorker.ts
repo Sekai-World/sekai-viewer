@@ -28,9 +28,7 @@ type Config = {
 export function unregister() {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.ready
-      .then((registration) => {
-        registration.unregister();
-      })
+      .then((registration) => registration.unregister())
       .catch((error) => {
         console.error(error.message);
       });
@@ -61,7 +59,7 @@ export function register(config?: Config) {
 
       // Add some additional logging to localhost, pointing developers to the
       // service worker/PWA documentation.
-      navigator.serviceWorker.ready.then(() => {
+      void navigator.serviceWorker.ready.then(() => {
         console.log(
           "This web app is being served cache-first by a service " +
             "worker. To learn more, visit https://cra.link/PWA"
@@ -171,11 +169,14 @@ function checkValidServiceWorker(swUrl: string, config?: Config) {
         (contentType != null && contentType.indexOf("javascript") === -1)
       ) {
         // No service worker found. Probably a different app. Reload the page.
-        navigator.serviceWorker.ready.then((registration) => {
-          registration.unregister().then(() => {
+        navigator.serviceWorker.ready
+          .then((registration) => registration.unregister())
+          .then(() => {
             window.location.reload();
+          })
+          .catch((error: unknown) => {
+            console.error("Failed to unregister service worker:", error);
           });
-        });
       } else {
         // Service worker found. Proceed as normal.
         registerValidSW(swUrl, config);

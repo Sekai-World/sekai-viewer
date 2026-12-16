@@ -51,7 +51,9 @@ initGoogleTagManager("GTM-NFC6SW2");
       </Router>
     </React.StrictMode>
   );
-})();
+})().catch((error: unknown) => {
+  console.error("Failed to start the app:", error);
+});
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.

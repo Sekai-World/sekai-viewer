@@ -84,7 +84,7 @@ registerRoute(
 // registration.waiting.postMessage({type: 'SKIP_WAITING'})
 self.addEventListener("message", (event) => {
   if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
+    void self.skipWaiting();
   }
 });
 
@@ -195,9 +195,11 @@ addEventListener("message", (event) => {
         const keys = await cache.keys();
         const found = keys.find((ck) => ck.url === event.data.endpoint);
 
-        if (found) cache.delete(found);
+        if (found) await cache.delete(found);
       };
-      af();
+      af().catch((error: unknown) => {
+        console.error("Failed to clean cache entry:", error);
+      });
       break;
   }
 });

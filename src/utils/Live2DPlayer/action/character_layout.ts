@@ -64,7 +64,7 @@ export default async function action_layout(
 ) {
   const action_detail =
     controller.scenarioData.LayoutData[action.ReferenceIndex];
-  controller.layers.telop.hide(500);
+  void controller.layers.telop.hide(500);
   const layout_mode = controller.layers.live2d.layout_mode;
   switch (action_detail.Type) {
     case CharacterLayoutType.Motion:
@@ -151,7 +151,7 @@ export default async function action_layout(
           );
         }
         // (Same time) Apply the same motions and expressions again.
-        controller.animate
+        void controller.animate
           .delay(10)
           .then(() =>
             controller.apply_live2d_motion(

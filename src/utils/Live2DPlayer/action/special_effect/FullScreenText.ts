@@ -69,7 +69,7 @@ export default async function FlashbackIn(
   }
   // When no translation or translation disabled: show only original text
 
-  controller.layers.fullscreen_text.show(500);
+  void controller.layers.fullscreen_text.show(500);
   if (controller.settings.text_animation) {
     await controller.layers.fullscreen_text.animate(
       displayText,

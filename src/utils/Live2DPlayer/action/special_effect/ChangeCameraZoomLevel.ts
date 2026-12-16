@@ -19,7 +19,7 @@ export default async function ChangeCameraZoomLevel(
     parseFloat(action_detail.StringVal),
     parseFloat(action_detail.StringVal),
   ];
-  controller.animate.progress_wrapper((progress) => {
+  void controller.animate.progress_wrapper((progress) => {
     controller.camera.scale[0] = from[0] + (to[0] - from[0]) * progress;
     controller.camera.scale[1] = from[1] + (to[1] - from[1]) * progress;
     controller.set_style();

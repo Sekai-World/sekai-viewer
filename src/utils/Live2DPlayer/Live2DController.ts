@@ -131,8 +131,9 @@ export class Live2DController extends Live2DPlayer {
     });
     // reduce a queue
     const model_queue: string[][] = [];
-    costumes_in_action.reduce((prev, costumes) => {
-      const queue = [...prev];
+    let prev_queue: string[] = [];
+    for (const costumes of costumes_in_action) {
+      const queue = [...prev_queue];
       costumes.forEach((m) => {
         const q_idx = queue.findIndex((q) => q === m);
         if (q_idx !== -1) queue.splice(q_idx, 1);
@@ -140,8 +141,8 @@ export class Live2DController extends Live2DPlayer {
         queue.push(m);
       });
       model_queue.push(queue);
-      return queue;
-    }, []);
+      prev_queue = queue;
+    }
 
     // find first queue at max queue length
     let first_max_idx = model_queue.findIndex((q) => q.length === queue_max);
@@ -214,7 +215,7 @@ export class Live2DController extends Live2DPlayer {
     // clear signal
     this.animate.reset_abort();
     // if total delay time before stop > 1 seconds, clear dialog box
-    if (total_delay > 1) this.layers.dialog.hide(200);
+    if (total_delay > 1) void this.layers.dialog.hide(200);
     // apply all actions
     let offset_ms = 0;
     for (const action_in_parallel of action_list) {

@@ -190,7 +190,7 @@ export default class SceneEffect extends BaseLayer {
           ani: ani,
         });
         ani.set_style(this.stage_size);
-        ani.start();
+        void ani.start();
       }
     } else {
       log.warn("SceneEffects", `${effect} not implemented!`);
