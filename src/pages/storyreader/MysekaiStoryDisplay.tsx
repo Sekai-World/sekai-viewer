@@ -278,7 +278,7 @@ const MysekaiStoryDisplay: React.FC<{ storyId: string }> = ({ storyId }) => {
           if (fixture) {
             setFixtureInfo(fixture);
             // Load fixture thumbnail
-            getThumbnailURL(fixture, setFixtureThumbnailUrl);
+            void getThumbnailURL(fixture, setFixtureThumbnailUrl);
           }
         }
 
@@ -305,7 +305,7 @@ const MysekaiStoryDisplay: React.FC<{ storyId: string }> = ({ storyId }) => {
     };
 
     if (storyId && talks && charas) {
-      loadStory();
+      void loadStory();
     }
   }, [
     storyId,

@@ -537,19 +537,19 @@ const MemberDetail: React.FC<unknown> = observer(() => {
   const [charaLabelVImg, setCharaLabelVImg] = useState<string>("");
 
   useEffect(() => {
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `character/character_trim/chr_trim_${charaId}.webp`,
       setCharaTrimImg,
       "minio",
       region
     );
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `character/label/chr_h_lb_${charaId}.webp`,
       setCharaLabelHImg,
       "minio",
       region
     );
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `character/label_vertical/chr_v_lb_${charaId}.webp`,
       setCharaLabelVImg,
       "minio",

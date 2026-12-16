@@ -130,7 +130,7 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
   const getThumbnailUrl = useCallback(async (fixture: IMysekaiFixtureInfo) => {
     const { assetbundleName } = fixture;
     if (assetbundleName) {
-      getThumbnailURL(fixture, setThumbnailUrl);
+      void getThumbnailURL(fixture, setThumbnailUrl);
     }
   }, []);
 

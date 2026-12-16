@@ -77,7 +77,9 @@ const Live2dModel = forwardRef<
       }
     };
 
-    func();
+    func().catch((error: unknown) => {
+      console.error("Failed to load Live2D model:", error);
+    });
     return () => {
       cancelled = true;
       setModel(undefined);

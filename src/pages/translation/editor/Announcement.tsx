@@ -90,7 +90,9 @@ const Announcement: React.FC<{
         }
       }
     };
-    func();
+    func().catch((error: unknown) => {
+      console.error("Failed to load announcement translation:", error);
+    });
   }, [
     contentId,
     getAnnouncementById,
@@ -128,7 +130,9 @@ const Announcement: React.FC<{
         setIsTartgetExisted(false);
         setTargetContributors([]);
       }
-    })(targetLang);
+    })(targetLang).catch((error: unknown) => {
+      console.error("Failed to load announcement translation:", error);
+    });
   }, [getAnnouncementById, targetData, targetLang]);
 
   return sourceModel === "announcement" && sourceData && metadata ? (

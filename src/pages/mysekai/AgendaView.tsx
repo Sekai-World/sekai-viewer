@@ -65,7 +65,7 @@ const AgendaView: React.FC<{
 
   useEffect(() => {
     if (data) {
-      getThumbnailURL(data, setThumbnailUrl);
+      void getThumbnailURL(data, setThumbnailUrl);
     }
   }, [data]);
 

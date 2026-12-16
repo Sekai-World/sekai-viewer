@@ -55,7 +55,9 @@ const MoviePlayer: React.FC<
       return getRemoteAssetURL(filepath, setSrc, "minio", region);
     };
 
-    getMovieSrc();
+    getMovieSrc().catch((error: unknown) => {
+      console.error("Failed to load movie:", error);
+    });
     return () => {
       setSrc("");
     };

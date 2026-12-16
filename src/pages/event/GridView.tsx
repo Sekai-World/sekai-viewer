@@ -24,7 +24,7 @@ const GridView: React.FC<{ data?: IEventInfo }> = observer(({ data }) => {
 
   useEffect(() => {
     if (data) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${data.assetbundleName}/logo/logo.webp`,
         setEventLogo,
         "minio",

@@ -59,7 +59,9 @@ const Comment: React.FC<{
     const job = async () =>
       setComments(await getComments(contentType, contentId));
 
-    job();
+    job().catch((error: unknown) => {
+      console.error("Failed to load comments:", error);
+    });
   }, [contentId, contentType, getComments]);
 
   const [isCompose, setIsCompose] = useState(false);

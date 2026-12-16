@@ -74,7 +74,9 @@ const AnnouncementList: React.FC<unknown> = observer(() => {
       );
       setAnnouncements((announcements) => [...announcements, ...data]);
       setLastQueryFin(true);
-    })();
+    })().catch((error: unknown) => {
+      console.error("Failed to load announcements:", error);
+    });
   }, [getAnnouncementByLanguagesPage, limit, page, targetLangs]);
 
   const callback = useCallback(

@@ -25,7 +25,7 @@ const ImageWrapper: React.FC<
     if (!shouldLoad) return;
 
     if (!directSrc) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         src,
         (value: string) => {
           setRealSrc(value);

@@ -133,7 +133,7 @@ const VirtualLiveStepMCTimeline: React.FC<{
       setMcId("");
       return;
     }
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `virtual_live/mc/timeline/${data.assetbundleName}/${data.assetbundleName}.playable`,
       setAssetBundleURL,
       "minio",
@@ -161,7 +161,9 @@ const VirtualLiveStepMCTimeline: React.FC<{
       setMcSerialData(parseMCTimeline(timelineData));
     };
 
-    func();
+    func().catch((error: unknown) => {
+      console.error("Failed to load virtual live MC timeline:", error);
+    });
   }, [assetBundleURL, data.assetbundleName]);
 
   return (

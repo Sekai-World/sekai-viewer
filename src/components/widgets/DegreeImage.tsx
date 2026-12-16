@@ -223,7 +223,7 @@ const DegreeImage: React.FC<
     useEffect(() => {
       if (honor && honorGroup && isDrawHonorLevel) {
         if (honorGroup.honorType === "birthday" && honor.honorRarity) {
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `honor_frame/${honorGroup.frameName}/frame_degree_level_${honorRarityList.indexOf(honor.honorRarity as "low") + 1}.webp`,
             setDegreeLevelIcon,
             "minio",
@@ -246,7 +246,7 @@ const DegreeImage: React.FC<
     useEffect(() => {
       if (honor) {
         if (honorGroup && honorGroup.honorType === "rank_match") {
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `rank_live/honor/${
               honorGroup.backgroundAssetbundleName
             }/degree_${sub ? "sub" : "main"}.webp`,
@@ -255,7 +255,7 @@ const DegreeImage: React.FC<
             region
           );
         } else if (honorGroup && honorGroup.backgroundAssetbundleName) {
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `honor/${honorGroup.backgroundAssetbundleName}/degree_${
               sub ? "sub" : "main"
             }.webp`,
@@ -264,7 +264,7 @@ const DegreeImage: React.FC<
             region
           );
         } else if (honor.assetbundleName) {
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `honor/${honor.assetbundleName}/degree_${
               sub ? "sub" : "main"
             }.webp`,
@@ -275,7 +275,7 @@ const DegreeImage: React.FC<
         }
         if (honorGroup && honorGroup.frameName) {
           if (honor.honorRarity === "highest") {
-            getRemoteAssetURL(
+            void getRemoteAssetURL(
               `honor_frame/${honorGroup.frameName}/frame_degree_${
                 sub ? "s" : "m"
               }_4.webp`,
@@ -284,7 +284,7 @@ const DegreeImage: React.FC<
               region
             );
           } else if (honor.honorRarity === "high") {
-            getRemoteAssetURL(
+            void getRemoteAssetURL(
               `honor_frame/${honorGroup.frameName}/frame_degree_${
                 sub ? "s" : "m"
               }_3.webp`,
@@ -296,7 +296,7 @@ const DegreeImage: React.FC<
             honorGroup.honorType === "birthday" &&
             honor.honorRarity === "middle"
           ) {
-            getRemoteAssetURL(
+            void getRemoteAssetURL(
               `honor_frame/${honorGroup.frameName}/frame_degree_${
                 sub ? "s" : "m"
               }_2.webp`,
@@ -342,7 +342,9 @@ const DegreeImage: React.FC<
             "minio",
             region,
             true
-          );
+          ).catch((error: unknown) => {
+            console.error("Failed to check honor rank image:", error);
+          });
         } else if (honorGroup && honorGroup.honorType === "rank_match") {
           getRemoteAssetURL(
             `rank_live/honor/${honor.assetbundleName}/${
@@ -352,7 +354,9 @@ const DegreeImage: React.FC<
             "minio",
             region,
             true
-          );
+          ).catch((error: unknown) => {
+            console.error("Failed to check honor rank image:", error);
+          });
         } else if (honor.honorMissionType) {
           getRemoteAssetURL(
             `honor/${honor.assetbundleName}/scroll.webp`,
@@ -360,7 +364,9 @@ const DegreeImage: React.FC<
             "minio",
             region,
             true
-          );
+          ).catch((error: unknown) => {
+            console.error("Failed to check honor rank image:", error);
+          });
         }
       }
       return () => {

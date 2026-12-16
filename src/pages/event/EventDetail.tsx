@@ -125,7 +125,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
       document.title = t("title:eventDetail", {
         name,
       });
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `${event.bgmAssetbundleName.replace("bgm", "bgm")}.mp3`,
         setEventBgm
       );
@@ -255,7 +255,9 @@ const EventDetail: React.FC<unknown> = observer(() => {
         }
       };
 
-      job();
+      job().catch((error: unknown) => {
+        console.error("Failed to load event comment id:", error);
+      });
     }
 
     return () => {
@@ -396,25 +398,25 @@ const EventDetail: React.FC<unknown> = observer(() => {
 
   useEffect(() => {
     if (event) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/logo/logo.webp`,
         setEventLogo,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `home/banner/${event.assetbundleName}/${event.assetbundleName}.webp`,
         setEventBanner,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/screen/bg.webp`,
         setEventBackground,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/screen/character.webp`,
         setEventCharacter,
         "minio",

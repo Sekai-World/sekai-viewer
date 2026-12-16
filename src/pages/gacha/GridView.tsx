@@ -18,7 +18,7 @@ const GridView: React.FC<{ data?: IGachaInfo }> = observer(({ data }) => {
 
   useEffect(() => {
     if (data) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `gacha/${data.assetbundleName}/logo/logo.webp`,
         setUrl,
         "minio",

@@ -63,7 +63,7 @@ const ProfileMusicImage: React.FC<{
   const [img, setImg] = useState<string>("");
 
   useEffect(() => {
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `music/jacket/${assetbundleName}/${assetbundleName}.webp`,
       setImg
     );
