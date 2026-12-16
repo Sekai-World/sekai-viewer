@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.22.1](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.0...v1.22.1) (2026-12-16)
+
+### Bug Fixes
+
+* handle floating promises in components and pages ([#750](https://github.com/Sekai-World/sekai-viewer/issues/750)) ([bb337bf](https://github.com/Sekai-World/sekai-viewer/commits/bb337bf8cae58d991326efe5e595ab13b43c7a62))
+* handle floating promises in Live2D player and service workers ([#751](https://github.com/Sekai-World/sekai-viewer/issues/751)) ([875427a](https://github.com/Sekai-World/sekai-viewer/commits/875427ab823a0eb9421fb916d63219046ae97d6a))
+* resolve remaining SonarCloud reliability findings ([#752](https://github.com/Sekai-World/sekai-viewer/issues/752)) ([18f4eee](https://github.com/Sekai-World/sekai-viewer/commits/18f4eee6f5028b9c1e4733a7afdf23caf6e32aef))
+
 ## [1.22.0](https://github.com/Sekai-World/sekai-viewer/compare/v1.21.11...v1.22.0) (2026-12-15)
 
 ### Bug Fixes
