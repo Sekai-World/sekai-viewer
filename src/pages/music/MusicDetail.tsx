@@ -44,6 +44,7 @@ import {
 } from "../../utils";
 import { getMusicJacketAsset, isExclusiveMusic } from "./musicAssets";
 import { charaIcons } from "../../utils/resources";
+import { clickOnActivationKey } from "../../utils/keyboard";
 import { Trans, useTranslation } from "react-i18next";
 import { useAssetI18n, useCharaName } from "../../utils/i18n";
 import { useDurationI18n } from "../../utils/i18nDuration";
@@ -597,6 +598,9 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           >
             <Grid size={{ xs: 12, sm: 6 }}>
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={clickOnActivationKey}
                 onClick={() => {
                   setActiveIdx(0);
                   setVisible(true);

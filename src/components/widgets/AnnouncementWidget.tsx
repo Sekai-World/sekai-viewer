@@ -29,7 +29,7 @@ const AnnouncementWidget: React.FC<unknown> = () => {
   const params = useMemo(
     () =>
       metadata
-        ? [langId, ...metadata?.languages.map((lang) => lang.id)]
+        ? [langId, ...metadata.languages.map((lang) => lang.id)]
         : [langId],
     [langId, metadata]
   );

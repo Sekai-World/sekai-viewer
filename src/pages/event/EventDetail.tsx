@@ -30,6 +30,7 @@ import {
 } from "../../types";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { attrIconMap, charaIcons } from "../../utils/resources";
+import { clickOnActivationKey } from "../../utils/keyboard";
 import { useAssetI18n } from "../../utils/i18n";
 import { useDurationI18n } from "../../utils/i18nDuration";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
@@ -502,6 +503,9 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </TabPanelPadding>
             <TabPanelPadding value="1">
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={clickOnActivationKey}
                 onClick={() => {
                   setActiveIdx(0);
                   setVisible(true);
@@ -519,6 +523,9 @@ const EventDetail: React.FC<unknown> = observer(() => {
             </TabPanelPadding>
             <TabPanelPadding value="2">
               <div
+                role="button"
+                tabIndex={0}
+                onKeyDown={clickOnActivationKey}
                 onClick={() => {
                   setActiveIdx(1);
                   setVisible(true);

@@ -396,7 +396,7 @@ const Main: React.FC = () => {
       return prev;
     }, [] as string[]);
     window.AssetTest.mediaNotExistUnique = [...new Set(rst)];
-    window.AssetTest.mediaNotExistUnique.sort();
+    window.AssetTest.mediaNotExistUnique.sort((a, b) => a.localeCompare(b));
   };
   /**
    * gather all models and corresponding motions in every story

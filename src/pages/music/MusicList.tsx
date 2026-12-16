@@ -574,7 +574,7 @@ const MusicList: React.FC<unknown> = observer(() => {
                 onChange={setComposer}
                 options={Array.from(
                   new Set((musicsCache ?? []).map((m) => m.composer))
-                ).sort()}
+                ).sort((a, b) => a.localeCompare(b))}
               />
               <AutocompleteFilterRow
                 label={t("music:arranger")}
@@ -582,7 +582,7 @@ const MusicList: React.FC<unknown> = observer(() => {
                 onChange={setArranger}
                 options={Array.from(
                   new Set((musicsCache ?? []).map((m) => m.arranger))
-                ).sort()}
+                ).sort((a, b) => a.localeCompare(b))}
               />
               <AutocompleteFilterRow
                 label={t("music:lyricist")}
@@ -590,7 +590,7 @@ const MusicList: React.FC<unknown> = observer(() => {
                 onChange={setLyricist}
                 options={Array.from(
                   new Set((musicsCache ?? []).map((m) => m.lyricist))
-                ).sort()}
+                ).sort((a, b) => a.localeCompare(b))}
               />
               <FilterRow label={t("common:title")}>
                 <FilterSearchField

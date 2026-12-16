@@ -49,7 +49,7 @@ const AnnouncementList: React.FC<unknown> = observer(() => {
   const targetLangs = useMemo(
     () =>
       metadata
-        ? [langId, ...metadata?.languages.map((lang) => lang.id)]
+        ? [langId, ...metadata.languages.map((lang) => lang.id)]
         : [langId],
     [langId, metadata]
   );

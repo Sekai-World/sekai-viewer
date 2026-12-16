@@ -116,7 +116,7 @@ export function useScoreCalc() {
       for (let i = 0; i < 5; i += 1) {
         worstSkillRates.push(i < skillRates.length ? skillRates[i] : 0);
       }
-      worstSkillRates.sort().reverse();
+      worstSkillRates.sort((a, b) => b - a);
       const _copy = worstSkillRates.slice();
       const memberIndices: number[] = [];
       for (let i = 0; i < 5; i += 1) {
@@ -142,7 +142,7 @@ export function useScoreCalc() {
       for (let i = 0; i < 5; i += 1) {
         bestSkillRates.push(i < skillRates.length ? skillRates[i] : 0);
       }
-      bestSkillRates.sort();
+      bestSkillRates.sort((a, b) => a - b);
       const _copy = bestSkillRates.slice();
       const memberIndices: number[] = [];
       for (let i = 0; i < 5; i += 1) {

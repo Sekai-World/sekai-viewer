@@ -16,6 +16,7 @@ import {
   cardThumbFrameMap,
   cardThumbMediumFrameMap,
 } from "../../utils/resources";
+import { clickOnActivationKey } from "../../utils/keyboard";
 import { assetUrl } from "../../utils/urls";
 import SvgSkeleton from "../styled/SvgSkeleton";
 import Svg from "../styled/Svg";
@@ -70,7 +71,13 @@ const CardThumbRenderer: React.FC<
   );
 
   return card ? (
-    <div onClick={onClick} style={style}>
+    <div
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? clickOnActivationKey : undefined}
+      style={style}
+    >
       <Svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 156">
         <image href={cardThumbImg} x="8" y="8" height="140" width="140" />
         {/* level */}
@@ -305,7 +312,13 @@ const CardThumbMediumComponent: React.FC<
   const randomNum = useMemo(() => Math.floor(100 * Math.random()), []);
 
   return card ? (
-    <div onClick={onClick} style={style}>
+    <div
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? clickOnActivationKey : undefined}
+      style={style}
+    >
       <Svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 520">
         <defs>
           <pattern
