@@ -30,7 +30,6 @@ import {
 } from "../../types";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
 import { attrIconMap, charaIcons } from "../../utils/resources";
-import { clickOnActivationKey } from "../../utils/keyboard";
 import { useAssetI18n } from "../../utils/i18n";
 import { useDurationI18n } from "../../utils/i18nDuration";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
@@ -58,6 +57,7 @@ import eventCardBonus from "../../utils/eventCardBonus";
 import EventBoostCardsDialog, { IBoostCardItem } from "./EventBoostCardsDialog";
 
 import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
+import { ClickableArea } from "../../components/helpers/ClickableArea";
 
 const EventDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
@@ -502,10 +502,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
               </Grid>
             </TabPanelPadding>
             <TabPanelPadding value="1">
-              <div
-                role="button"
-                tabIndex={0}
-                onKeyDown={clickOnActivationKey}
+              <ClickableArea
                 onClick={() => {
                   setActiveIdx(0);
                   setVisible(true);
@@ -519,13 +516,10 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   alt="background"
                   bgColor=""
                 />
-              </div>
+              </ClickableArea>
             </TabPanelPadding>
             <TabPanelPadding value="2">
-              <div
-                role="button"
-                tabIndex={0}
-                onKeyDown={clickOnActivationKey}
+              <ClickableArea
                 onClick={() => {
                   setActiveIdx(1);
                   setVisible(true);
@@ -539,7 +533,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
                   alt="character"
                   bgColor=""
                 />
-              </div>
+              </ClickableArea>
             </TabPanelPadding>
           </Paper>
         </TabContext>

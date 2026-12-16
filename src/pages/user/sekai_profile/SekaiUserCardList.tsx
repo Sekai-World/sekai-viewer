@@ -139,7 +139,7 @@ const SekaiUserCardList = observer(() => {
   );
   const [addCardDialogVisible, setAddCardDialogVisible] = useState(false);
 
-  const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const open = useMemo(() => Boolean(anchorEl), [anchorEl]);
 
   const [anchorElEvent, setAnchorElEvent] = useState<HTMLButtonElement | null>(
@@ -267,7 +267,7 @@ const SekaiUserCardList = observer(() => {
   }, [currEvent, isCurrEventLoading]);
 
   const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLDivElement>, card: ISekaiCardState) => {
+    (event: React.MouseEvent<HTMLElement>, card: ISekaiCardState) => {
       setAnchorEl(event.currentTarget);
       setCard(card);
     },

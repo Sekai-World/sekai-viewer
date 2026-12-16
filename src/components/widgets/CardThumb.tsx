@@ -16,11 +16,11 @@ import {
   cardThumbFrameMap,
   cardThumbMediumFrameMap,
 } from "../../utils/resources";
-import { clickOnActivationKey } from "../../utils/keyboard";
 import { assetUrl } from "../../utils/urls";
 import SvgSkeleton from "../styled/SvgSkeleton";
 import Svg from "../styled/Svg";
 import { LEGACY_GRID_NON_ITEM } from "../../utils/legacyGridCompat";
+import { ClickableArea } from "../helpers/ClickableArea";
 
 type CardThumbProps = {
   cardId: number;
@@ -29,7 +29,7 @@ type CardThumbProps = {
   level?: number;
   masterRank?: number;
   power?: number;
-  onClick?: React.MouseEventHandler<HTMLDivElement>;
+  onClick?: React.MouseEventHandler<HTMLElement>;
   style?: React.CSSProperties;
 } & React.HTMLProps<HTMLDivElement>;
 
@@ -71,13 +71,7 @@ const CardThumbRenderer: React.FC<
   );
 
   return card ? (
-    <div
-      onClick={onClick}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onKeyDown={onClick ? clickOnActivationKey : undefined}
-      style={style}
-    >
+    <ClickableArea onClick={onClick} style={style}>
       <Svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 156">
         <image href={cardThumbImg} x="8" y="8" height="140" width="140" />
         {/* level */}
@@ -166,7 +160,7 @@ const CardThumbRenderer: React.FC<
           ></image>
         )}
       </Svg>
-    </div>
+    </ClickableArea>
   ) : (
     <SvgSkeleton variant="rectangular" />
   );
@@ -250,7 +244,7 @@ const CardThumbMediumComponent: React.FC<
     level?: number;
     masterRank?: number;
     power?: number;
-    onClick?: React.MouseEventHandler<HTMLDivElement>;
+    onClick?: React.MouseEventHandler<HTMLElement>;
     style?: React.CSSProperties;
   } & React.HTMLProps<HTMLDivElement>
 > = ({
@@ -312,13 +306,7 @@ const CardThumbMediumComponent: React.FC<
   const randomNum = useMemo(() => Math.floor(100 * Math.random()), []);
 
   return card ? (
-    <div
-      onClick={onClick}
-      role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
-      onKeyDown={onClick ? clickOnActivationKey : undefined}
-      style={style}
-    >
+    <ClickableArea onClick={onClick} style={style}>
       <Svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 520">
         <defs>
           <pattern
@@ -418,7 +406,7 @@ const CardThumbMediumComponent: React.FC<
           fill={`url(#mediumThumb-${cardId}-${level}-${randomNum})`}
         />
       </Svg>
-    </div>
+    </ClickableArea>
   ) : (
     <SvgSkeleton variant="rectangular" />
   );

@@ -44,7 +44,6 @@ import {
 } from "../../utils";
 import { getMusicJacketAsset, isExclusiveMusic } from "./musicAssets";
 import { charaIcons } from "../../utils/resources";
-import { clickOnActivationKey } from "../../utils/keyboard";
 import { Trans, useTranslation } from "react-i18next";
 import { useAssetI18n, useCharaName } from "../../utils/i18n";
 import { useDurationI18n } from "../../utils/i18nDuration";
@@ -75,6 +74,7 @@ import { addID3Tags } from "../../utils/mp3";
 import { addFlacTags } from "../../utils/flac";
 
 import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
+import { ClickableArea } from "../../components/helpers/ClickableArea";
 
 const MusicDetail: React.FC<unknown> = observer(() => {
   const { t } = useTranslation();
@@ -597,10 +597,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
             }}
           >
             <Grid size={{ xs: 12, sm: 6 }}>
-              <div
-                role="button"
-                tabIndex={0}
-                onKeyDown={clickOnActivationKey}
+              <ClickableArea
                 onClick={() => {
                   setActiveIdx(0);
                   setVisible(true);
@@ -612,7 +609,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                   bgColor=""
                   sx={{ cursor: "pointer" }}
                 />
-              </div>
+              </ClickableArea>
             </Grid>
           </Grid>
         )}

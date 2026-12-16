@@ -133,7 +133,7 @@ const TeamBuilder: React.FC<{
       });
     }, [region, sekaiCardTeam, storageLocation]);
 
-    const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const open = useMemo(() => Boolean(anchorEl), [anchorEl]);
 
     const handleCardThumbClick = useCallback(
@@ -187,7 +187,7 @@ const TeamBuilder: React.FC<{
     );
 
     const handleClick = useCallback(
-      (event: React.MouseEvent<HTMLDivElement>, card: ISekaiCardState) => {
+      (event: React.MouseEvent<HTMLElement>, card: ISekaiCardState) => {
         setAnchorEl(event.currentTarget);
         setEditingCard(card);
       },
