@@ -25,7 +25,6 @@ import {
   useMusics,
   useMusicMeta,
 } from "../../utils";
-// import AdSense from "../../components/blocks/AdSense";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import ChipDifficulty from "../../components/styled/ChipDifficulty";
@@ -221,12 +220,6 @@ const MusicMeta = () => {
           </Grid>
         </ColumnGrid>
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
     </Fragment>
   );
 };

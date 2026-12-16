@@ -1162,12 +1162,6 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           </ColumnGridOut>
         ) : null}
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
       <TypographyHeader>{t("music:achievement")}</TypographyHeader>
       {musicAchievements && !!musicAchievements.length && (
         <ContainerContent maxWidth="md">

@@ -17,7 +17,6 @@ import Comment from "../comment/Comment";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import { useQuery } from "../../utils";
 import { useRootStore } from "../../stores/root";
-// import AdSense from "../../components/blocks/AdSense";
 import { observer } from "mobx-react-lite";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
@@ -142,12 +141,6 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
           readOnly
         />
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="2771743585"
-        format="auto"
-        responsive="true"
-      /> */}
       {!query.get("preview") && (
         <Fragment>
           <TypographyHeader>

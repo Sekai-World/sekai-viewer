@@ -45,7 +45,6 @@ import { useTranslation } from "react-i18next";
 import { useAssetI18n } from "../../utils/i18n";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import CommonMaterialIcon from "../../components/widgets/CommonMaterialIcon";
-// import AdSense from "../../components/blocks/AdSense";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";
 
@@ -971,12 +970,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             ))}
           </Grid>
         </ContainerContent>
-        {/* <AdSense
-          client="ca-pub-7767752375383260"
-          slot="8221864477"
-          format="auto"
-          responsive="true"
-        /> */}
         <TypographyHeader>{t("gacha:gacha_simulator")}</TypographyHeader>
         <ContainerContent maxWidth="md">
           <Grid

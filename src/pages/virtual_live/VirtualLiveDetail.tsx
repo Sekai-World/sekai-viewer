@@ -10,7 +10,6 @@ import { ContentTrans } from "../../components/helpers/ContentTrans";
 import { charaIcons } from "../../utils/resources";
 import ResourceBox from "../../components/widgets/ResourceBox";
 import VirtualLiveStep from "./VirtualLiveStep";
-// import AdSense from "../../components/blocks/AdSense";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import Comment from "../comment/Comment";
 import { useStrapi } from "../../utils/apiClient";
@@ -334,12 +333,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           ))}
         </GridOut>
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
       <TypographyHeader>{t("virtual_live:title.setlist")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         {virtualLive.virtualLiveSetlists.map((setlist) => (

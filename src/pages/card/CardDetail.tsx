@@ -68,7 +68,6 @@ import {
 } from "../../components/helpers/ContentTrans";
 import ResourceBox from "../../components/widgets/ResourceBox";
 import { AudioPlayButton } from "../../components/widgets/AudioPlayButton";
-// import AdSense from "../../components/blocks/AdSense";
 import { OpenInNew } from "@mui/icons-material";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import Comment from "../comment/Comment";
@@ -1892,12 +1891,6 @@ const CardDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
       {!!cardEpisode.length && (
         <Fragment>
           <TypographyHeader>
