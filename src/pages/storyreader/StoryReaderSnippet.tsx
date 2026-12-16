@@ -13,6 +13,7 @@ import { charaIcons, chibiIcons } from "../../utils/resources";
 import Image from "../../components/helpers/Image";
 import MoviePlayer from "../../components/blocks/MoviePlayer";
 import AudioPlayButton from "../../components/widgets/AudioPlayButton";
+import { ClickableArea } from "../../components/helpers/ClickableArea";
 
 const CardStyled = styled(Card)(({ theme }) => ({
   margin: theme.spacing(1.5, 0),
@@ -122,14 +123,14 @@ export const SpecialEffect: React.FC<{
         >
           {isBGOpen ? (
             <Grid size={12}>
-              <div onClick={() => window.open(resource, "_blank")}>
+              <ClickableArea onClick={() => window.open(resource, "_blank")}>
                 <Image
                   src={resource}
                   style={{ cursor: "pointer" }}
                   bgColor=""
                   // aspectRatio={1.624}
                 />
-              </div>
+              </ClickableArea>
             </Grid>
           ) : (
             <Grid size={12}>

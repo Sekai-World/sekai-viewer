@@ -346,9 +346,10 @@ const SekaiUserStatistics = observer(() => {
     () =>
       sekaiProfile?.sekaiUserProfile?.userChallengeLiveSoloStages.reduce(
         (res, curr) => {
-          if (res[curr.characterId] && curr.rank > res[curr.characterId]) {
-            res[curr.characterId] = curr.rank;
-          } else {
+          if (
+            res[curr.characterId] === undefined ||
+            curr.rank > res[curr.characterId]
+          ) {
             res[curr.characterId] = curr.rank;
           }
           return res;
