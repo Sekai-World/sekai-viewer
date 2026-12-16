@@ -37,7 +37,7 @@ const VirtualLiveStepMusic: React.FC<{
 
   useLayoutEffect(() => {
     if (music && musicVocal) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `music/long/${musicVocal.assetbundleName}/${musicVocal.assetbundleName}.mp3`,
         setMusicVocalURL,
         "minio"

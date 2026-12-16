@@ -95,7 +95,7 @@ const SekaiEventRecord = observer((props: Props) => {
       }
     };
 
-    func();
+    void func();
   }, [
     contentTransMode,
     currEvent,

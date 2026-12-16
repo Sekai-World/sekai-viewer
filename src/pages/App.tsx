@@ -863,7 +863,9 @@ const AppInner = observer((props: { theme: Theme }) => {
           );
         };
 
-        func();
+        func().catch((error: unknown) => {
+          console.error("Failed to refresh user info:", error);
+        });
       }
 
       if (!sekaiProfileMap.has(region)) {

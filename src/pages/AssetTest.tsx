@@ -343,18 +343,23 @@ const Main: React.FC = () => {
       await queue.wait();
       await queue.add(
         new Promise((resolve) => {
-          check_story_media(sc).then((rst) => {
-            c++;
-            console.log(`total: ${total}, progress: ${c}`);
-            if (rst.length > 0) {
-              const r = {
-                story: sc,
-                notExist: rst,
-              };
-              window.AssetTest.mediaNotExist!.push(r);
-              resolve(r);
-            } else resolve(undefined);
-          });
+          check_story_media(sc)
+            .then((rst) => {
+              c++;
+              console.log(`total: ${total}, progress: ${c}`);
+              if (rst.length > 0) {
+                const r = {
+                  story: sc,
+                  notExist: rst,
+                };
+                window.AssetTest.mediaNotExist!.push(r);
+                resolve(r);
+              } else resolve(undefined);
+            })
+            .catch((error: unknown) => {
+              console.error(`Failed to check story media:`, sc, error);
+              resolve(undefined);
+            });
         })
       );
     }

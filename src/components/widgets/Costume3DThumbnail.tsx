@@ -41,7 +41,7 @@ const Costume3DThumbnail = ({ costumeId, unit }: Props) => {
 
   useEffect(() => {
     if (costume) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/costume/${costume.thumbnailAssetbundleName}.webp`,
         setThumbnail,
         "minio"

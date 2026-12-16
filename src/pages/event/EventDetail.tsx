@@ -39,7 +39,6 @@ import ResourceBox from "../../components/widgets/ResourceBox";
 import { OpenInNew } from "@mui/icons-material";
 import AudioPlayer from "../music/AudioPlayer";
 import AgendaView from "../virtual_live/AgendaView";
-// import AdSense from "../../components/blocks/AdSense";
 import Image from "../../components/helpers/Image";
 import { useStrapi } from "../../utils/apiClient";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
@@ -127,7 +126,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
       document.title = t("title:eventDetail", {
         name,
       });
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `${event.bgmAssetbundleName.replace("bgm", "bgm")}.mp3`,
         setEventBgm
       );
@@ -257,7 +256,9 @@ const EventDetail: React.FC<unknown> = observer(() => {
         }
       };
 
-      job();
+      job().catch((error: unknown) => {
+        console.error("Failed to load event comment id:", error);
+      });
     }
 
     return () => {
@@ -398,25 +399,25 @@ const EventDetail: React.FC<unknown> = observer(() => {
 
   useEffect(() => {
     if (event) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/logo/logo.webp`,
         setEventLogo,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `home/banner/${event.assetbundleName}/${event.assetbundleName}.webp`,
         setEventBanner,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/screen/bg.webp`,
         setEventBackground,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/screen/character.webp`,
         setEventCharacter,
         "minio",
@@ -1101,12 +1102,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
       {!!linkedVirtualLive && (
         <Fragment>
           <TypographyHeader>{t("common:virtualLive")}</TypographyHeader>

@@ -245,25 +245,25 @@ const MusicDetail: React.FC<unknown> = observer(() => {
     if (music && musicVocal && musicVocal[selectedPreviewVocalType]) {
       if (isExclusiveSong) {
         // handle server exclusive music
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `music/long/${musicVocal[selectedPreviewVocalType].assetbundleName}/${musicVocal[selectedPreviewVocalType].assetbundleName}.${format}`,
           setLongMusicPlaybackURL,
           "minio",
           region
         );
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `music/short/${musicVocal[selectedPreviewVocalType].assetbundleName}/${musicVocal[selectedPreviewVocalType].assetbundleName}_short.${format}`,
           setShortMusicPlaybackURL,
           "minio",
           region
         );
       } else {
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `music/long/${musicVocal[selectedPreviewVocalType].assetbundleName}/${musicVocal[selectedPreviewVocalType].assetbundleName}.${format}`,
           setLongMusicPlaybackURL,
           "minio"
         );
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `music/short/${musicVocal[selectedPreviewVocalType].assetbundleName}/${musicVocal[selectedPreviewVocalType].assetbundleName}_short.${format}`,
           setShortMusicPlaybackURL,
           "minio"
@@ -288,7 +288,9 @@ const MusicDetail: React.FC<unknown> = observer(() => {
         }
       };
 
-      job();
+      job().catch((error: unknown) => {
+        console.error("Failed to load music comment id:", error);
+      });
     }
   }, [getMusic, music]);
 
@@ -392,7 +394,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
         musicVocalTypes[selectedPreviewVocalType],
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         jacketAsset.path,
         setMusicJacket,
         "minio",
@@ -1163,12 +1165,6 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           </ColumnGridOut>
         ) : null}
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
       <TypographyHeader>{t("music:achievement")}</TypographyHeader>
       {musicAchievements && !!musicAchievements.length && (
         <ContainerContent maxWidth="md">

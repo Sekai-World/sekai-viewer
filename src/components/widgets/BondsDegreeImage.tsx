@@ -149,7 +149,7 @@ const BondsDegreeImage: React.FC<
 
     useEffect(() => {
       if (honorWord) {
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `bonds_honor/word/${honorWord.assetbundleName}_${bondsWordSuffix(
             honor?.honorRarity
           )}.webp`,
@@ -172,7 +172,9 @@ const BondsDegreeImage: React.FC<
         }
       };
 
-      func();
+      func().catch((error: unknown) => {
+        console.error("Failed to measure bonds honor word image:", error);
+      });
     }, [sub, wordImage]);
 
     useEffect(() => {
@@ -185,8 +187,18 @@ const BondsDegreeImage: React.FC<
             sdUnitId(unit, partner, gameCharacterUnits, viewType)
           ).padStart(2, "0")}_01.webp`;
         if (viewType?.startsWith("normal") || viewType?.startsWith("reverse")) {
-          getRemoteAssetURL(sdUrl(first, second), setSdLeft, "minio", region);
-          getRemoteAssetURL(sdUrl(second, first), setSdRight, "minio", region);
+          void getRemoteAssetURL(
+            sdUrl(first, second),
+            setSdLeft,
+            "minio",
+            region
+          );
+          void getRemoteAssetURL(
+            sdUrl(second, first),
+            setSdRight,
+            "minio",
+            region
+          );
         }
       }
       return () => {
@@ -214,7 +226,9 @@ const BondsDegreeImage: React.FC<
         }
       };
 
-      func();
+      func().catch((error: unknown) => {
+        console.error("Failed to measure bonds honor SD image:", error);
+      });
     }, [sdLeft, sub]);
 
     useEffect(() => {
@@ -238,7 +252,9 @@ const BondsDegreeImage: React.FC<
         }
       };
 
-      func();
+      func().catch((error: unknown) => {
+        console.error("Failed to measure bonds honor SD image:", error);
+      });
     }, [sdRight, sub]);
 
     const sdLeftLoaded = useImageLoaded(sdLeft);

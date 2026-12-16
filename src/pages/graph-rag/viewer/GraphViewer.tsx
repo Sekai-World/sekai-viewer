@@ -109,7 +109,9 @@ export const GraphViewer: React.FC<GraphViewerProps> = observer(
         }
       };
 
-      loadStats();
+      loadStats().catch((error: unknown) => {
+        console.error("Failed to load graph stats:", error);
+      });
     }, [open]);
 
     useEffect(() => {

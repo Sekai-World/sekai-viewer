@@ -113,7 +113,7 @@ export const GraphRAGSettingsDialog = observer(
         }
       };
       if (open && enableGraphRAG) {
-        loadGraphStats();
+        void loadGraphStats();
       }
     }, [open, enableGraphRAG]);
 

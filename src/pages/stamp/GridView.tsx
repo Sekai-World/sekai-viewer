@@ -14,7 +14,7 @@ const GridView: React.FC<{ data?: IStampInfo }> = observer(({ data }) => {
 
   useEffect(() => {
     if (data) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `stamp/${data.assetbundleName}/${data.assetbundleName}.webp`,
         setUrl,
         "minio",

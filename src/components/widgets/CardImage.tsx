@@ -49,7 +49,7 @@ export const CardImage: React.FC<{ id: number; trained?: boolean }> = ({
   useEffect(() => {
     // 只有当组件可见且有卡片数据时才加载图片
     if (card && isVisible)
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `character/member/${card.assetbundleName}/card_${
           trained ? "after_training" : "normal"
         }.webp`,
@@ -141,13 +141,13 @@ export const CardSmallImage: React.FC<{ card: ICardInfo }> = React.memo(
       if (!isVisible) return;
 
       if (!isTrainedOnlyCard) {
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `character/member_small/${card.assetbundleName}/card_normal.webp`,
           setNormalImg,
           "minio"
         );
       }
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `character/member_small/${card.assetbundleName}/card_after_training.webp`,
         setTrainedImg,
         "minio"

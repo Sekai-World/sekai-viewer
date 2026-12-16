@@ -25,7 +25,7 @@ const AgendaView: React.FC<{ data?: IVirtualLiveInfo }> = observer(
 
     useEffect(() => {
       if (data) {
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `virtual_live/select/banner/${data.assetbundleName}/${data.assetbundleName}.png`,
           setVirtualLiveLogo,
           "minio",
