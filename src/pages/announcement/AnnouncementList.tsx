@@ -59,10 +59,14 @@ const AnnouncementList: React.FC<unknown> = observer(() => {
   }, [t]);
 
   useEffect(() => {
-    getAnnouncementByLanguagesCount(targetLangs).then((data) => {
-      setTotalCount(data);
-      setIsReady(true);
-    });
+    getAnnouncementByLanguagesCount(targetLangs)
+      .then((data) => {
+        setTotalCount(data);
+        setIsReady(true);
+      })
+      .catch((error: unknown) => {
+        console.error("Failed to load announcement count:", error);
+      });
   }, [getAnnouncementByLanguagesCount, targetLangs]);
 
   useEffect(() => {

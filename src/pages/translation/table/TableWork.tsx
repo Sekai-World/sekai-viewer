@@ -95,7 +95,9 @@ const TableMe: React.FC<Props> = observer(() => {
   ]);
 
   useEffect(() => {
-    updateData();
+    updateData().catch((error: unknown) => {
+      console.error("Failed to load translations:", error);
+    });
   }, [
     getTranslations,
     paginationModel.page,
@@ -255,7 +257,9 @@ const TableMe: React.FC<Props> = observer(() => {
                     setSelectedWork(
                       Object.assign({}, selectedWork, { isFin: false })
                     );
-                    updateData();
+                    updateData().catch((error: unknown) => {
+                      console.error("Failed to load translations:", error);
+                    });
                   }
                 )
               }
@@ -274,7 +278,9 @@ const TableMe: React.FC<Props> = observer(() => {
                       setSelectedWork(
                         Object.assign({}, selectedWork, { isFin: true })
                       );
-                      updateData();
+                      updateData().catch((error: unknown) => {
+                        console.error("Failed to load translations:", error);
+                      });
                     }
                   )
                 }

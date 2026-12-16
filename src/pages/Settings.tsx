@@ -214,8 +214,8 @@ const Settings = observer(() => {
               onChange={(e, v) => {
                 // i18n.loadLanguages([v]);
                 // assetI18n.loadLanguages([v]);
-                i18n.changeLanguage(v);
-                assetI18n.changeLanguage(v);
+                void i18n.changeLanguage(v);
+                void assetI18n.changeLanguage(v);
                 setLang(v);
               }}
             >

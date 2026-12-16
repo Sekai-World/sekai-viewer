@@ -143,7 +143,7 @@ const mysekaiFixtureDetail: React.FC<unknown> = observer(() => {
       const fixtureData = fixtures.find((f) => f.id === parseInt(id));
       if (fixtureData) {
         setFixture(fixtureData);
-        getThumbnailUrl(fixtureData);
+        void getThumbnailUrl(fixtureData);
       }
       setIsLoading(false);
     }

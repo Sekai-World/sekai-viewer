@@ -86,7 +86,7 @@ const Login: React.FC<unknown> = observer(() => {
               setMetadata((await getUserMetadataMe(data.jwt)) as IUserMetadata);
               // updateSekaiProfile(await getSekaiProfileMe(data.jwt));
               // updateSekaiCardTeam(await getSekaiCardTeamMe(data.jwt));
-              navigate("/user", { replace: true });
+              void navigate("/user", { replace: true });
               // window.location.reload();
               localStorage.setItem(
                 "lastUserCheck",

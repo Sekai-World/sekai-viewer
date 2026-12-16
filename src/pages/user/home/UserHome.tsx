@@ -180,7 +180,7 @@ const UserHome: React.FC<unknown> = observer(() => {
                 <Button
                   onClick={() => {
                     logout();
-                    navigate("/user/login", { replace: true });
+                    void navigate("/user/login", { replace: true });
                   }}
                   variant="outlined"
                   color="secondary"

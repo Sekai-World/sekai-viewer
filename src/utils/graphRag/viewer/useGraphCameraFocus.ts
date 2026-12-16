@@ -47,7 +47,7 @@ export const useGraphCameraFocus = (selectedNodes: string[]) => {
           Math.max(...positions.map((data) => data.y))) /
         2,
     };
-    sigma
+    void sigma
       .getCamera()
       .animate(
         { x: framedCenter.x, y: framedCenter.y, ratio },

@@ -160,7 +160,9 @@ const EventTrackerGraph: React.FC<{
 
     useEffect(() => {
       setIsShowChart(false);
-      handleFetchGraph();
+      handleFetchGraph().catch((error: unknown) => {
+        console.error("Failed to load ranking graph:", error);
+      });
     }, [handleFetchGraph]);
 
     return isShowChart ? (

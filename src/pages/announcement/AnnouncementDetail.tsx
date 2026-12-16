@@ -52,14 +52,24 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
             _publicationState: "preview",
           }
         : {}
-    ).then(setAnnouncement);
-    getTranslationBySlug(`announcement:${id}`, "target").then(
-      (data) =>
-        data[0] &&
-        setContributors(
-          data[0].users.filter((meta) => meta.id !== (metadata || { id: 0 }).id)
-        )
-    );
+    )
+      .then(setAnnouncement)
+      .catch((error: unknown) => {
+        console.error("Failed to load announcement:", error);
+      });
+    getTranslationBySlug(`announcement:${id}`, "target")
+      .then(
+        (data) =>
+          data[0] &&
+          setContributors(
+            data[0].users.filter(
+              (meta) => meta.id !== (metadata || { id: 0 }).id
+            )
+          )
+      )
+      .catch((error: unknown) => {
+        console.error("Failed to load announcement contributors:", error);
+      });
   }, [getAnnouncementById, getTranslationBySlug, id, query, metadata]);
 
   return !!announcement ? (

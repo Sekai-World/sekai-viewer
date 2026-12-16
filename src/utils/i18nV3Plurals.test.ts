@@ -14,7 +14,7 @@ const files: Record<string, Record<string, unknown>> = {
 
 function tFor(lng: string) {
   const i18n = i18next.createInstance();
-  i18n.init({
+  void i18n.init({
     lng,
     fallbackLng: false,
     initAsync: false,

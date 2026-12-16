@@ -317,7 +317,9 @@ const StoryReaderLive2DContent: React.FC<{
   }, [isPageFullscreen, loadStatus]);
   function fullscreen() {
     if (!document.fullscreenElement && canvas.current) {
-      canvas.current.requestFullscreen();
+      canvas.current.requestFullscreen().catch((error: unknown) => {
+        console.error("Failed to enter fullscreen:", error);
+      });
     }
   }
 

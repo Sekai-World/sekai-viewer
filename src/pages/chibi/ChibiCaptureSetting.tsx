@@ -73,7 +73,11 @@ export const ChibiCaptureSetting: React.FC<{
 
   const handleLoadLib = useCallback(() => {
     setRecordingLibStatus(LibStatus.Loading);
-    onInitLib().then(() => setRecordingLibStatus(LibStatus.Loaded));
+    onInitLib()
+      .then(() => setRecordingLibStatus(LibStatus.Loaded))
+      .catch((error: unknown) => {
+        console.error("Failed to load recording library:", error);
+      });
   }, [onInitLib]);
 
   return (
