@@ -22,7 +22,7 @@ const CurrentEventWidget: React.FC<unknown> = observer(() => {
 
   useEffect(() => {
     if (currEvent) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `home/banner/${currEvent.eventJson.assetbundleName}/${currEvent.eventJson.assetbundleName}.webp`,
         setEventBanner,
         "minio",

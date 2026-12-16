@@ -190,7 +190,9 @@ const Live2DView: React.FC<unknown> = () => {
       }
     };
 
-    func();
+    func().catch((error: unknown) => {
+      console.error("Failed to load Live2D model:", error);
+    });
   }, [modelName, selectedModelItem, t]);
 
   const handleDownload = useCallback(async () => {

@@ -41,7 +41,7 @@ const UnitMusicImage: React.FC<{
 
   useEffect(() => {
     if (!img)
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `music/jacket/${assetbundleName}/${assetbundleName}.webp`,
         setImg
       );

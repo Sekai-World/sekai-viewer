@@ -468,10 +468,10 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
 
   useLayoutEffect(() => {
     if (gacha) {
-      getGachaRemoteImages(gacha.assetbundleName, region).then(
-        ({ bg, card, cardname, img }) => {
-          getRemoteAssetURL(bg[0], setGachaBackground, "minio", region);
-          getRemoteAssetURL(img[0], setGachaImage, "minio", region);
+      getGachaRemoteImages(gacha.assetbundleName, region)
+        .then(({ bg, card, cardname, img }) => {
+          void getRemoteAssetURL(bg[0], setGachaBackground, "minio", region);
+          void getRemoteAssetURL(img[0], setGachaImage, "minio", region);
 
           setGachaPreviewImages([
             ...bg.map((elem, idx) => ({
@@ -519,8 +519,10 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
               )}`,
             })),
           ]);
-        }
-      );
+        })
+        .catch((error: unknown) => {
+          console.error("Failed to load gacha images:", error);
+        });
     }
 
     return () => {
@@ -531,13 +533,13 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
 
   useLayoutEffect(() => {
     if (gacha) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `gacha/${gacha.assetbundleName}/logo/logo.webp`,
         setGachaIcon,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `home/banner/banner_gacha${gacha.id}/banner_gacha${gacha.id}.webp`,
         setGachaBanner,
         "minio",
@@ -548,7 +550,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
 
   useLayoutEffect(() => {
     if (gachaCeilItem) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/gacha_item/${gachaCeilItem.assetbundleName}.webp`,
         setGachaCeilItemIcon
       );

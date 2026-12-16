@@ -68,7 +68,9 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
         }
       };
 
-      job();
+      job().catch((error: unknown) => {
+        console.error("Failed to load virtual live comment id:", error);
+      });
     }
   }, [getVirtualLive, virtualLive]);
 
@@ -79,13 +81,13 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
 
   useEffect(() => {
     if (virtualLive) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `virtual_live/select/banner/${virtualLive.assetbundleName}/${virtualLive.assetbundleName}.webp`,
         setVrLiveLogo,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `home/banner/banner_virtuallive${virtualLiveId}/banner_virtuallive${virtualLiveId}.webp`,
         setVrLiveBanner,
         "minio",

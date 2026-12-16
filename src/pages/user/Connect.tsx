@@ -80,7 +80,7 @@ const Connect: React.FC<unknown> = observer(() => {
       }
     };
 
-    if (location.search) register();
+    if (location.search) void register();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

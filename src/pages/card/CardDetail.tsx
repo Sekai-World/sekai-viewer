@@ -753,7 +753,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
         }
         setCardEpisode(episodes.filter((epi) => epi.cardId === Number(cardId)));
         if (_card.gachaPhrase !== "-")
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `sound/gacha/get_voice/${_card.assetbundleName}/${_card.assetbundleName}.mp3`,
             setGachaPhraseUrl,
             "minio"
@@ -815,7 +815,9 @@ const CardDetail: React.FC<unknown> = observer(() => {
         }
       };
 
-      job();
+      job().catch((error: unknown) => {
+        console.error("Failed to load card comment id:", error);
+      });
     }
   }, [card, getCard]);
 
@@ -862,7 +864,9 @@ const CardDetail: React.FC<unknown> = observer(() => {
     };
 
     if (card) {
-      getRemoteImageAssetURL(card, isTrainableCard);
+      getRemoteImageAssetURL(card, isTrainableCard).catch((error: unknown) => {
+        console.error("Failed to load card images:", error);
+      });
     }
 
     return () => {

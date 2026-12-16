@@ -23,7 +23,7 @@ const VirtualLiveStepMC: React.FC<{
   const [mcId, setMcId] = useState("");
 
   useEffect(() => {
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `virtual_live/mc/scenario/${data.assetbundleName}/${data.assetbundleName}.asset`,
       setAssetBundleURL,
       "minio",
@@ -58,7 +58,9 @@ const VirtualLiveStepMC: React.FC<{
       setMcSerialData(tmp.sort((a, b) => a.data.Time - b.data.Time));
     };
 
-    func();
+    func().catch((error: unknown) => {
+      console.error("Failed to load virtual live MC data:", error);
+    });
   }, [assetBundleURL]);
 
   return (

@@ -80,7 +80,9 @@ const SekaiCardTeam: React.FC<unknown> = observer(() => {
     };
 
     if (!isSyncingCardTeam && !isUpdatedCardTeam) {
-      check();
+      check().catch((error: unknown) => {
+        console.error("Failed to sync card team:", error);
+      });
     }
 
     return () => {

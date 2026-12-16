@@ -17,7 +17,7 @@ const GridView: React.FC<{
     if (data) {
       switch (lang) {
         case "ja":
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `comic/one_frame/${data.assetbundleName}.webp`,
             setImageURL,
             "minio",
@@ -25,7 +25,7 @@ const GridView: React.FC<{
           );
           break;
         case "zht":
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `comic/one_frame/${data.assetbundleName}.webp`,
             setImageURL,
             "minio",
@@ -33,7 +33,7 @@ const GridView: React.FC<{
           );
           break;
         case "en":
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `comic/one_frame/${data.assetbundleName}.webp`,
             setImageURL,
             "minio",
@@ -41,7 +41,7 @@ const GridView: React.FC<{
           );
           break;
         case "kr":
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `comic/one_frame/${data.assetbundleName}.webp`,
             setImageURL,
             "minio",
@@ -49,7 +49,7 @@ const GridView: React.FC<{
           );
           break;
         case "zhs":
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `comic/one_frame/${data.assetbundleName}.webp`,
             setImageURL,
             "minio",
@@ -57,7 +57,7 @@ const GridView: React.FC<{
           );
           break;
         default:
-          getRemoteAssetURL(
+          void getRemoteAssetURL(
             `${lang}/${data.assetbundleName}.png`,
             setImageURL,
             "minio",
