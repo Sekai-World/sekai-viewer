@@ -78,7 +78,7 @@ export const MCCharacterSpawn: React.FC<{ data: CharacterSpawnEvent }> = ({
 
   useEffect(() => {
     if (headCostume) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/costume/${headCostume.thumbnailAssetbundleName}.webp`,
         setHeadThumbnail,
         "minio"
@@ -88,7 +88,7 @@ export const MCCharacterSpawn: React.FC<{ data: CharacterSpawnEvent }> = ({
 
   useEffect(() => {
     if (bodyCostume) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/costume/${bodyCostume.thumbnailAssetbundleName}.webp`,
         setBodyThumbnail,
         "minio"
@@ -191,7 +191,7 @@ export const MCCharacterTalk: React.FC<{
       setVoiceUrl("");
       return;
     }
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `virtual_live/mc/voice/${mcId}/${data.VoiceKey}.mp3`,
       setVoiceUrl,
       "minio"

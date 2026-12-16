@@ -494,7 +494,9 @@ const GraphLoader: React.FC<{
       onGraphDataLoaded(allNodesMap, allEdgesArray);
     };
 
-    loadData();
+    loadData().catch((error: unknown) => {
+      console.error("Failed to load graph data:", error);
+    });
   }, [
     loadGraph,
     searchQuery,

@@ -63,7 +63,9 @@ const TableMe: React.FC<Props> = observer((props: Props) => {
             : {}
         )
       );
-    })();
+    })().catch((error: unknown) => {
+      console.error("Failed to load announcement count:", error);
+    });
   }, [getAnnouncementCount, selectedLanguage]);
 
   useEffect(() => {
@@ -86,7 +88,9 @@ const TableMe: React.FC<Props> = observer((props: Props) => {
 
       setTranslations(newRows);
       setLoading(false);
-    })();
+    })().catch((error: unknown) => {
+      console.error("Failed to load announcements:", error);
+    });
 
     return () => {
       active = false;

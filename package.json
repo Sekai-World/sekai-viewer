@@ -6,7 +6,6 @@
   "homepage": "https://sekai.best/",
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
-    "@ctrl/react-adsense": "^3.0.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
     "@esotericsoftware/spine-pixi": "~4.1.56",

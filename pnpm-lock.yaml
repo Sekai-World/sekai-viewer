@@ -15,9 +15,6 @@ importers:
       '@anthropic-ai/sdk':
         specifier: ^1.20.0
         version: 1.20.0(zod@4.6.7)
-      '@ctrl/react-adsense':
-        specifier: ^3.0.0
-        version: 3.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@emotion/react':
         specifier: ^11.14.0
         version: 11.14.0(@types/react@19.3.3)(react@19.3.1)
@@ -959,12 +956,6 @@ packages:
   '@conventional-changelog/template@1.4.1':
     resolution: {integrity: sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ==}
     engines: {node: '>=22'}
-
-  '@ctrl/react-adsense@3.0.0':
-    resolution: {integrity: sha512-vpsSctsBBMC3LmUysyrufwWsKupH0KQ+nse/mW9RsCIXXAAJFDoJvGcO1gCA9jhaAfFDmaZGaowqghNDZ/IqmA==}
-    peerDependencies:
-      react: '>=19.3'
-      react-dom: '>=19.3'
 
   '@dual-bundle/import-meta-resolve@4.2.1':
     resolution: {integrity: sha512-id+7YRUgoUX6CgV0DtuhirQWodeeA7Lf4i2x71JS/vtA5pRb/hIGWlw+G6MeXvsM+MXrz0VAydTGElX1rAfgPg==}
@@ -6240,11 +6231,6 @@ snapshots:
       conventional-commits-parser: 7.1.5
 
   '@conventional-changelog/template@1.4.1': {}
-
-  '@ctrl/react-adsense@3.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@dual-bundle/import-meta-resolve@4.2.1': {}
 

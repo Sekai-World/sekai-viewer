@@ -112,7 +112,7 @@ const TalkCard: React.FC<{
   // Load fixture thumbnail if available
   useEffect(() => {
     if (talk.fixtureInfo) {
-      getThumbnailURL(talk.fixtureInfo, setFixtureThumbnailUrl);
+      void getThumbnailURL(talk.fixtureInfo, setFixtureThumbnailUrl);
     }
   }, [talk.fixtureInfo]);
 
@@ -460,7 +460,7 @@ const MysekaiTalk: React.FC<{
       }
     };
 
-    processCurrentPageTalks();
+    void processCurrentPageTalks();
   }, [paginatedTalks, processedTalks, parseFirstTalkText]);
 
   // Get fully processed talks for current page

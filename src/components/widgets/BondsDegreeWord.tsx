@@ -28,7 +28,7 @@ const BondsDegreeWord: React.FC<{
 
   useEffect(() => {
     if (honorWord) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `bonds_honor/word/${honorWord.assetbundleName}_01.webp`,
         setWordImage,
         "minio",

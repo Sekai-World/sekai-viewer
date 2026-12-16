@@ -25,7 +25,7 @@ const MemberImage: React.FC<{ id: number }> = ({ id }) => {
   const [url, setUrl] = useState<string>("");
 
   useEffect(() => {
-    getRemoteAssetURL(
+    void getRemoteAssetURL(
       `character/character_select/chr_tl_${id}.webp`,
       setUrl,
       "minio",

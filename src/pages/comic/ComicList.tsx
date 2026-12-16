@@ -108,7 +108,7 @@ const ComicList: React.FC<unknown> = observer(() => {
       setComicImages(images);
     };
 
-    f();
+    void f();
   }, [filteredCache, contentTransMode, getTranslated, resourceLang]);
 
   const callback = useCallback(

@@ -40,7 +40,7 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
 
   useEffect(() => {
     if (data)
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `music/jacket/${data.assetbundleName}/${data.assetbundleName}.webp`,
         setJacket,
         "minio",

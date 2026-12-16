@@ -30,7 +30,7 @@ const BoostItemIcon: React.FC<{
 
   useEffect(() => {
     if (boostItem) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/boost_item/boost_item${boostItem.id}.webp`,
         setMaterialImage,
         "minio"
@@ -78,7 +78,7 @@ const GachaTicketIcon: React.FC<{
 
   useEffect(() => {
     if (gachaTicket) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/gacha_ticket/${gachaTicket.assetbundleName}.webp`,
         setMaterialImage,
         "minio"
@@ -129,7 +129,7 @@ const SkillPracticeTicketIcon: React.FC<{
 
   useEffect(() => {
     if (skillPracticeTicket) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/skill_practice_ticket/ticket${skillPracticeTicket.id}.webp`,
         setMaterialImage,
         "minio"
@@ -177,7 +177,7 @@ const CommonMaterialIcon: React.FC<{
   useEffect(() => {
     switch (materialName) {
       case "ad_reward_random_box":
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `thumbnail/ad_reward/ad_reward${String(materialId).padStart(4, "0")}.webp`,
           setMaterialImage,
           "minio"
@@ -189,21 +189,21 @@ const CommonMaterialIcon: React.FC<{
       case "live_point":
       case "slot":
       case "virtual_coin":
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `thumbnail/common_material/${materialName}.webp`,
           setMaterialImage,
           "minio"
         );
         break;
       case "paid_jewel":
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `thumbnail/common_material/jewel.webp`,
           setMaterialImage,
           "minio"
         );
         break;
       case "honor":
-        getRemoteAssetURL(
+        void getRemoteAssetURL(
           `thumbnail/common_material/honor_${materialId}.webp`,
           setMaterialImage,
           "minio"

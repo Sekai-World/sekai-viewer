@@ -124,34 +124,38 @@ const ChibiView: React.FC<unknown> = () => {
         ];
 
         // load new chibi model
-        loadChibiAssets(selectedSpine).then(() => {
-          setSpineList((prevSpineList) => {
-            // load model to stage
-            const loadedNewList = [...prevSpineList];
-            loadedNewList
-              .filter((s) => s.id === id)
-              .forEach((s) => (s.status = "loaded"));
-            updateChibiList(loadedNewList);
-            // get animation list
-            if (stage.current && stage.current.player) {
-              const animationList = stage.current.player.getAnimationList(id);
+        loadChibiAssets(selectedSpine)
+          .then(() => {
+            setSpineList((prevSpineList) => {
+              // load model to stage
+              const loadedNewList = [...prevSpineList];
               loadedNewList
                 .filter((s) => s.id === id)
-                .forEach((s) => (s.animationList = animationList));
-              // set default animation
-              const defaultAni = animationList.find((a) =>
-                a.endsWith("pose_default")
-              );
-              if (defaultAni) {
+                .forEach((s) => (s.status = "loaded"));
+              updateChibiList(loadedNewList);
+              // get animation list
+              if (stage.current && stage.current.player) {
+                const animationList = stage.current.player.getAnimationList(id);
                 loadedNewList
                   .filter((s) => s.id === id)
-                  .forEach((s) => (s.selectedAnimation = defaultAni));
-                stage.current.player.setAnimation(id, defaultAni);
+                  .forEach((s) => (s.animationList = animationList));
+                // set default animation
+                const defaultAni = animationList.find((a) =>
+                  a.endsWith("pose_default")
+                );
+                if (defaultAni) {
+                  loadedNewList
+                    .filter((s) => s.id === id)
+                    .forEach((s) => (s.selectedAnimation = defaultAni));
+                  stage.current.player.setAnimation(id, defaultAni);
+                }
               }
-            }
-            return loadedNewList;
+              return loadedNewList;
+            });
+          })
+          .catch((error: unknown) => {
+            console.error("Failed to load chibi assets:", error);
           });
-        });
         return newList;
       });
     }

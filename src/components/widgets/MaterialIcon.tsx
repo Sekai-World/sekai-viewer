@@ -14,7 +14,7 @@ const MaterialIcon: React.FC<{
 
   useEffect(() => {
     if (materialId) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `thumbnail/material/material${materialId}.webp`,
         setMaterialImage,
         "minio"

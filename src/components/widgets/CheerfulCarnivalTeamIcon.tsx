@@ -42,7 +42,7 @@ const CheerfulCarnivalTeamIcon: React.FC<
 
   useEffect(() => {
     if (!!event && !!ccTeam) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `event/${event.assetbundleName}/team_image/${ccTeam.assetbundleName}.webp`,
         setCcTeamLogo,
         "minio",

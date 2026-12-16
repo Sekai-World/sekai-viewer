@@ -10,7 +10,6 @@ import { ContentTrans } from "../../components/helpers/ContentTrans";
 import { charaIcons } from "../../utils/resources";
 import ResourceBox from "../../components/widgets/ResourceBox";
 import VirtualLiveStep from "./VirtualLiveStep";
-// import AdSense from "../../components/blocks/AdSense";
 import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import Comment from "../comment/Comment";
 import { useStrapi } from "../../utils/apiClient";
@@ -68,7 +67,9 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
         }
       };
 
-      job();
+      job().catch((error: unknown) => {
+        console.error("Failed to load virtual live comment id:", error);
+      });
     }
   }, [getVirtualLive, virtualLive]);
 
@@ -79,13 +80,13 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
 
   useEffect(() => {
     if (virtualLive) {
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `virtual_live/select/banner/${virtualLive.assetbundleName}/${virtualLive.assetbundleName}.webp`,
         setVrLiveLogo,
         "minio",
         region
       );
-      getRemoteAssetURL(
+      void getRemoteAssetURL(
         `home/banner/banner_virtuallive${virtualLiveId}/banner_virtuallive${virtualLiveId}.webp`,
         setVrLiveBanner,
         "minio",
@@ -334,12 +335,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           ))}
         </GridOut>
       </ContainerContent>
-      {/* <AdSense
-        client="ca-pub-7767752375383260"
-        slot="8221864477"
-        format="auto"
-        responsive="true"
-      /> */}
       <TypographyHeader>{t("virtual_live:title.setlist")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         {virtualLive.virtualLiveSetlists.map((setlist) => (

@@ -53,7 +53,7 @@ const CutInVoicePlayer: React.FC<CutInVoicePlayButtonProps> = ({
       }
       setVoiceUrls(urls);
     };
-    func();
+    void func();
 
     return () => {
       setVoiceUrls([]);
