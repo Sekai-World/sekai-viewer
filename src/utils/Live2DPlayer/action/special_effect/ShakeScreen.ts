@@ -24,6 +24,6 @@ export default async function ShakeScreen(
   const curve_y = new Curve()
     .wiggle(Math.floor((time_ms / 1000) * freq))
     .map_range(-amp, amp);
-  controller.layers.background.shake(curve_x, curve_y, time_ms);
-  controller.layers.live2d.shake(curve_x, curve_y, time_ms);
+  void controller.layers.background.shake(curve_x, curve_y, time_ms);
+  void controller.layers.live2d.shake(curve_x, curve_y, time_ms);
 }

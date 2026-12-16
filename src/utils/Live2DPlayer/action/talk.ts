@@ -61,7 +61,7 @@ export default async function action_talk(
   await controller.layers.dialog.show(200);
   // motion
   const motion = action_detail.Motions.map((m) => {
-    controller.apply_live2d_motion(
+    void controller.apply_live2d_motion(
       controller.live2d_get_costume(m.Character2dId)!,
       m.MotionName,
       m.FacialName

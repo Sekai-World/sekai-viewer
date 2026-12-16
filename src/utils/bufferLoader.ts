@@ -28,9 +28,9 @@ export class BufferLoader {
 
     request.onload = function () {
       // Asynchronously decode the audio file data in request.response
-      loader.context.decodeAudioData(
-        request.response,
-        function (buffer) {
+      loader.context
+        .decodeAudioData(request.response)
+        .then(function (buffer) {
           if (!buffer) {
             alert("error decoding file data: " + url);
             return;
@@ -38,11 +38,10 @@ export class BufferLoader {
           loader.bufferList[index] = buffer;
           if (++loader.loadCount === loader.urlList.length)
             loader.onload(loader.bufferList);
-        },
-        function (error) {
+        })
+        .catch(function (error: unknown) {
           console.error("decodeAudioData error", error);
-        }
-      );
+        });
     };
 
     request.onerror = function () {

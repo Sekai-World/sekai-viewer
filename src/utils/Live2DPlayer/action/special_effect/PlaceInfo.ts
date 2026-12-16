@@ -15,6 +15,6 @@ export default async function PlaceInfo(
 
   // Hide after 5 seconds
   setTimeout(() => {
-    controller.layers.place_info.hide(200);
+    void controller.layers.place_info.hide(200);
   }, 5000);
 }

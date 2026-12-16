@@ -47,7 +47,7 @@ export default async function Telop(
   controller.layers.telop.draw(displayText, translatedDisplayText);
 
   //clear
-  controller.layers.dialog.hide(200);
+  void controller.layers.dialog.hide(200);
 
   await controller.layers.telop.show(300, true);
 }

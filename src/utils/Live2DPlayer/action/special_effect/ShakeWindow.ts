@@ -24,5 +24,5 @@ export default async function ShakeWindow(
   const curve_y = new Curve()
     .wiggle(Math.floor((time_ms / 1000) * freq))
     .map_range(-amp, amp);
-  controller.layers.dialog.shake(curve_x, curve_y, time_ms);
+  void controller.layers.dialog.shake(curve_x, curve_y, time_ms);
 }
