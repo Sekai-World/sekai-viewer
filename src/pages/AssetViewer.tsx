@@ -204,7 +204,12 @@ const AssetPreview: React.FC<{ filePath: string } & DialogProps> = ({
 
   useEffect(() => {
     if (filePath.endsWith("asset")) {
-      axios.get(url, { responseType: "json" }).then((res) => setData(res.data));
+      axios
+        .get(url, { responseType: "json" })
+        .then((res) => setData(res.data))
+        .catch((error: unknown) => {
+          console.error("Failed to load asset file:", error);
+        });
     }
     return () => {
       setData(null);
@@ -457,7 +462,9 @@ const AssetViewer = () => {
   useEffect(() => {
     if (initialFetching) {
       setInitialFetching(false);
-      loadMoreItems();
+      loadMoreItems().catch((error: unknown) => {
+        console.error("Failed to load asset list:", error);
+      });
     }
   }, [initialFetching, loadMoreItems]);
 
@@ -471,7 +478,9 @@ const AssetViewer = () => {
         allRows.stopIndex !== allRows.startIndex &&
         allRows.stopIndex >= listElements.length
       ) {
-        loadMoreItems();
+        loadMoreItems().catch((error: unknown) => {
+          console.error("Failed to load asset list:", error);
+        });
       }
     },
     [listElements.length, loadMoreItems]

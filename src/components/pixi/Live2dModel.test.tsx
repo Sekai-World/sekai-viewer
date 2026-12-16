@@ -204,7 +204,9 @@ describe("Live2dModel", () => {
       l2dMocks.loads[0].resolve(model);
       await Promise.resolve();
       await Promise.resolve();
-      act(() => vi.runAllTimers());
+      act(() => {
+        vi.runAllTimers();
+      });
       expect(seen).toEqual([model]);
     } finally {
       vi.useRealTimers();

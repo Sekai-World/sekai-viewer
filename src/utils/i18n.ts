@@ -13,7 +13,7 @@ export const assetI18n: typeof i18n = i18n.createInstance();
 // export const announcementI18n: typeof i18n = i18n.createInstance();
 
 export async function initGlobalI18n() {
-  i18n
+  void i18n
     .use(initReactI18next)
     .use(fetchBackend)
     .use(detector)
@@ -65,7 +65,7 @@ export async function initGlobalI18n() {
       returnEmptyString: false,
     });
 
-  assetI18n
+  void assetI18n
     .use(fetchBackend)
     .use(detector)
     .init({

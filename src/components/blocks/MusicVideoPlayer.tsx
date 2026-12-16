@@ -25,7 +25,9 @@ const MusicVideoPlayer: React.FC<{
 
   function handleOnPlay(e: React.SyntheticEvent<HTMLVideoElement, Event>) {
     audioRef.current!.currentTime = e.currentTarget.currentTime;
-    audioRef.current?.play();
+    audioRef.current?.play().catch((error: unknown) => {
+      console.error("Failed to play audio:", error);
+    });
     props.onPlay(e);
   }
 

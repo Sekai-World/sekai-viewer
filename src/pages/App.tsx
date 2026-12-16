@@ -869,10 +869,10 @@ const AppInner = observer((props: { theme: Theme }) => {
       }
 
       if (!sekaiProfileMap.has(region)) {
-        fetchSekaiProfile(region);
+        void fetchSekaiProfile(region);
       }
       if (!sekaiCardTeamMap.has(region)) {
-        fetchSekaiCardTeam(region);
+        void fetchSekaiCardTeam(region);
       }
     }
   }, [
@@ -1047,7 +1047,7 @@ const AppInner = observer((props: { theme: Theme }) => {
           <MenuItem
             onClick={() => {
               // setIsSettingsOpen(true);
-              navigate("/settings");
+              void navigate("/settings");
               setMobileMenuOpen(false);
               setMobileMenuAnchorEl(null);
             }}
@@ -1059,7 +1059,7 @@ const AppInner = observer((props: { theme: Theme }) => {
           </MenuItem>
           <MenuItem
             onClick={() => {
-              navigate("/user");
+              void navigate("/user");
               setMobileMenuOpen(false);
               setMobileMenuAnchorEl(null);
             }}

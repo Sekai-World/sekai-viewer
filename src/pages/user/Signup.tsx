@@ -86,7 +86,7 @@ const Signup: React.FC<unknown> = observer(() => {
           onSubmit={async (values, { setErrors }) => {
             try {
               await postRegisterLocal(values);
-              navigate("/user/confirmation");
+              void navigate("/user/confirmation");
               // window.location.reload();
               // localStorage.setItem(
               //   "lastUserCheck",

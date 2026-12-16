@@ -229,7 +229,9 @@ const EventTracker: React.FC<unknown> = observer(() => {
               const currentTime = Date.now();
               if (currentTime >= event.aggregateAt) this.stop();
               else {
-                refreshRealtimeData();
+                refreshRealtimeData().catch((error: unknown) => {
+                  console.error("Failed to refresh realtime ranking:", error);
+                });
                 setEventDuration(currentTime - event.startAt);
                 setNextRefreshTime(new Date(this.nextDate().valueOf()));
               }
@@ -237,7 +239,9 @@ const EventTracker: React.FC<unknown> = observer(() => {
           });
           refreshTimer.start();
           refreshTimerRef.current = refreshTimer;
-          refreshRealtimeData();
+          refreshRealtimeData().catch((error: unknown) => {
+            console.error("Failed to refresh realtime ranking:", error);
+          });
           setEventDuration(currentTime - event.startAt);
           setNextRefreshTime(new Date(refreshTimer.nextDate().valueOf()));
 
@@ -252,20 +256,31 @@ const EventTracker: React.FC<unknown> = observer(() => {
                 const currentTime = Date.now();
                 if (currentTime >= event.rankingAnnounceAt) this.stop();
                 else {
-                  refreshPrediction();
+                  refreshPrediction().catch((error: unknown) => {
+                    console.error(
+                      "Failed to refresh ranking prediction:",
+                      error
+                    );
+                  });
                 }
               },
             });
             predTimer.start();
             predTimerRef.current = predTimer;
-            refreshPrediction();
+            refreshPrediction().catch((error: unknown) => {
+              console.error("Failed to refresh ranking prediction:", error);
+            });
           }
         } else if (event && currentTime >= event.aggregateAt) {
-          getHistoryData(event.id);
+          getHistoryData(event.id).catch((error: unknown) => {
+            console.error("Failed to load ranking history:", error);
+          });
           setEventDuration(event.aggregateAt - event.startAt);
         }
       } else {
-        getHistoryData(event.id);
+        getHistoryData(event.id).catch((error: unknown) => {
+          console.error("Failed to load ranking history:", error);
+        });
         setEventDuration(event.aggregateAt - event.startAt);
       }
 
@@ -298,7 +313,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
               name: getTranslated(`event_name:${query.get("id")}`, ev.name),
               id: ev.id,
             });
-            handleFetchGraph(ev.id);
+            void handleFetchGraph(ev.id);
           }
         }
       } else {
@@ -309,7 +324,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
           ),
           id: currEvent.eventId,
         });
-        handleFetchGraph(currEvent.eventId);
+        void handleFetchGraph(currEvent.eventId);
       }
     }
   }, [
@@ -434,7 +449,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
                   refreshTimerRef.current = undefined;
                   if (predTimerRef.current) predTimerRef.current.stop();
                   predTimerRef.current = undefined;
-                  handleFetchGraph(value.id);
+                  void handleFetchGraph(value.id);
                 }
               }}
               disabled={isCurrEventLoading || isFetching}
@@ -456,7 +471,7 @@ const EventTracker: React.FC<unknown> = observer(() => {
                 refreshTimerRef.current = undefined;
                 if (predTimerRef.current) predTimerRef.current.stop();
                 predTimerRef.current = undefined;
-                handleFetchGraph(currEvent.eventId);
+                void handleFetchGraph(currEvent.eventId);
               }}
               disabled={isCurrEventLoading || isFetching}
             >

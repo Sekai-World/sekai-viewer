@@ -197,7 +197,14 @@ const EventTackerChapters: React.FC<{
             const currentTime = Date.now();
             if (currentTime >= currChapter.aggregateAt) this.stop();
             else {
-              refreshChapterRealtimeData(currChapter.gameCharacterId);
+              refreshChapterRealtimeData(currChapter.gameCharacterId).catch(
+                (error: unknown) => {
+                  console.error(
+                    "Failed to refresh chapter realtime ranking:",
+                    error
+                  );
+                }
+              );
               setEventDuration(currentTime - currChapter.chapterStartAt);
               setNextRefreshTime(new Date(this.nextDate().valueOf()));
             }
@@ -207,7 +214,11 @@ const EventTackerChapters: React.FC<{
         refreshTimerRef.current = refreshTimer;
         refreshTimer.start();
       } else if (isCurrChapterAggregated) {
-        getHistoryData(eventId, currChapter.gameCharacterId);
+        getHistoryData(eventId, currChapter.gameCharacterId).catch(
+          (error: unknown) => {
+            console.error("Failed to load chapter ranking history:", error);
+          }
+        );
         setEventDuration(currChapter.aggregateAt - currChapter.chapterStartAt);
       }
     },
@@ -226,7 +237,7 @@ const EventTackerChapters: React.FC<{
   );
 
   useEffect(() => {
-    fetchChapterRankings(eventId, currChapter);
+    void fetchChapterRankings(eventId, currChapter);
 
     return () => {
       if (refreshTimerRef.current) refreshTimerRef.current.stop();

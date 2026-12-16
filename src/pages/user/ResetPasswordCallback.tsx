@@ -73,7 +73,7 @@ const ResetPassword: React.FC<unknown> = () => {
                 values.confirmPassword
               );
               // setIsSucceed(true);
-              navigate("/user/login", { replace: true });
+              void navigate("/user/login", { replace: true });
             } catch (error) {
               showError(t("auth:reset_password_wrong_email"));
             }

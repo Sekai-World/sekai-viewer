@@ -69,11 +69,11 @@ const Connect: React.FC<unknown> = observer(() => {
         // updateSekaiCardTeam(await getSekaiCardTeamMe(data.jwt));
         setProgress(100);
 
-        navigate("/user");
+        void navigate("/user");
         localStorage.setItem("lastUserCheck", String(new Date().getTime()));
       } catch (error: unknown) {
         if ((error as { id: string }).id === "Auth.form.error.email.taken") {
-          navigate(`/user/login?error=${t("auth:error.email_taken")}`, {
+          void navigate(`/user/login?error=${t("auth:error.email_taken")}`, {
             replace: true,
           });
         }

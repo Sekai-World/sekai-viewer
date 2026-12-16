@@ -57,7 +57,7 @@ const StoryReaderLive2DCanvas: React.FC<{
     if (!controller) return;
     if (!playing && !autoplayWaiting && scenarioStep !== -1) {
       setPlaying(true);
-      controller.step_until_checkpoint(scenarioStep).then((current) => {
+      void controller.step_until_checkpoint(scenarioStep).then((current) => {
         setScenarioStep(current);
         setPlaying(false);
       });
@@ -71,7 +71,7 @@ const StoryReaderLive2DCanvas: React.FC<{
     if (!controller) return;
     if (!playing && scenarioStep !== -1) {
       setPlaying(true);
-      controller.step_until_checkpoint(scenarioStep).then((current) => {
+      void controller.step_until_checkpoint(scenarioStep).then((current) => {
         setScenarioStep(current);
         setPlaying(false);
       });
@@ -90,7 +90,7 @@ const StoryReaderLive2DCanvas: React.FC<{
       !playing
     ) {
       setAutoplayWaiting(true);
-      controller.animate.delay(1500).then(() => {
+      void controller.animate.delay(1500).then(() => {
         if (!active) return;
         active = false;
         if (stage.current?.controller !== controller) {

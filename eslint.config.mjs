@@ -59,5 +59,19 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // Type-aware check for unhandled promises (SonarCloud S9383). Mark an
+    // intentionally detached promise with `void`, or attach a `.catch`.
+    files: ["src/**/*.{ts,tsx}"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-floating-promises": "error",
+    },
+  },
   prettierRecommended
 );

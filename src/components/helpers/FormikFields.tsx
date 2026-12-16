@@ -81,7 +81,7 @@ export function Select({
             if (dataset?.value) {
               await setFieldValue(field.name, dataset.value, false);
             }
-            setFieldTouched(field.name, true, true);
+            void setFieldTouched(field.name, true, true);
           })
         }
         {...field}

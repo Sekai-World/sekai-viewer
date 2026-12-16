@@ -330,13 +330,16 @@ const Live2DView: React.FC<unknown> = () => {
 
   const handleApplyMotion = useCallback(() => {
     if (selectedMotion) {
-      live2dModel.current?.motion("Motion", motions.indexOf(selectedMotion));
+      void live2dModel.current?.motion(
+        "Motion",
+        motions.indexOf(selectedMotion)
+      );
     }
   }, [motions, selectedMotion]);
 
   const handleApplyExpression = useCallback(() => {
     if (selectedExpression) {
-      live2dModel.current?.motion(
+      void live2dModel.current?.motion(
         "Expression",
         expressions.indexOf(selectedExpression)
       );
