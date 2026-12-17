@@ -1,0 +1,66 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "schedule:weekly"
+  ],
+  "packageRules": [
+    {
+      "description": "Keep in sync with pnpm's default minimumReleaseAge (1 day).",
+      "matchManagers": ["npm"],
+      "minimumReleaseAge": "1 day"
+    },
+    {
+      "description": "Group every minor and patch npm update into one weekly PR. Renovate merges it itself once all checks pass (platformAutomerge off, so it never merges before CI finishes).",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Stay on pnpm 11 (packageManager pins it with a hash).",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["pnpm"],
+      "allowedVersions": "<12"
+    },
+    {
+      "description": "CI and the Docker build run Node 24.",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["@types/node"],
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "typescript-eslint peer-depends on typescript <6.1.0. Raise this when it supports a newer TypeScript.",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
+    },
+    {
+      "description": "pixi.js v8 is blocked: @sekai-world/pixi-live2d-display-mulmotion@0.5.1 peer-depends on pixi.js ^7, and spine-pixi 4.1 supports pixi 7 only.",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["pixi.js"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Spine runtime 4.2 may not read the game's 4.1 skeleton files; stay on the 4.1 runtime.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@esotericsoftware/spine-pixi"],
+      "allowedVersions": "<4.2.0"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "GitHub Actions",
+      "automerge": false
+    }
+  ]
+}
