@@ -27,13 +27,17 @@
       "automerge": false
     },
     {
-      "description": "Stay on pnpm 11 (packageManager pins it with a hash).",
-      "matchManagers": ["npm"],
+      "description": "Stay on pnpm 11 everywhere (packageManager, mise.toml, pnpm/action-setup).",
       "matchDepNames": ["pnpm"],
       "allowedVersions": "<12"
     },
     {
-      "description": "CI and the Docker build run Node 24.",
+      "description": "CI runs Node 24; keep the local full-build Dockerfile on the same major. Production images use Dockerfile.cloud (nginx only).",
+      "matchDepNames": ["node"],
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "CI runs Node 24.",
       "matchManagers": ["npm"],
       "matchDepNames": ["@types/node"],
       "allowedVersions": "<25"
