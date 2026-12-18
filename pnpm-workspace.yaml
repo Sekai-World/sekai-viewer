@@ -7,7 +7,7 @@ allowBuilds:
   tesseract.js: true
 overrides:
   # react-markdown-editor-lite pins nanoid ^4, which has open advisories.
-  react-markdown-editor-lite>nanoid: ^5.1.16
+  react-markdown-editor-lite>nanoid: ^6.0.0
   # Each react-is major only recognizes elements of the same React major, and
   # prop-types, hoist-non-react-statics and pretty-format still depend on
   # react-is 16 or 17. Keep every copy on the React major.
