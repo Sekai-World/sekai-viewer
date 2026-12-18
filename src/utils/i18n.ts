@@ -12,12 +12,50 @@ import { useRootStore } from "../stores/root";
 export const assetI18n: typeof i18n = i18n.createInstance();
 // export const announcementI18n: typeof i18n = i18n.createInstance();
 
+// Language codes served under VITE_JSON_DOMAIN_WW, the same codes as the
+// languages list in Strapi. Keep both in sync when a language is added.
+const supportedLngs = [
+  "en",
+  "zh-CN",
+  "zh-TW",
+  "ja",
+  "ko",
+  "fr",
+  "es",
+  "it",
+  "pl",
+  "pt-BR",
+  "id",
+  "th",
+  "ru",
+  "de",
+  "ms",
+  "ca_ES",
+  "pt",
+  "ar",
+  "cs",
+  "bg",
+  "vi_VN",
+];
+
+// Browsers report regional tags such as `ko-KR`, but only `/ko/` exists.
+// Reduce a detected tag to its base language unless the full tag is
+// supported (`zh-TW`, `pt-BR`), so `ko-KR` loads `ko` and keeps its place
+// in the browser's language order. A cached `ko-KR` is fixed the same way.
+function convertDetectedLanguage(lng: string) {
+  return supportedLngs.includes(lng) ? lng : lng.split("-")[0];
+}
+
+const detection = { convertDetectedLanguage };
+
 export async function initGlobalI18n() {
   void i18n
     .use(initReactI18next)
     .use(fetchBackend)
     .use(detector)
     .init({
+      supportedLngs,
+      detection,
       backend: {
         loadPath: import.meta.env.VITE_JSON_DOMAIN_WW + "/{{lng}}/{{ns}}.json",
         parse: parseWithV3Plurals,
@@ -69,6 +107,8 @@ export async function initGlobalI18n() {
     .use(fetchBackend)
     .use(detector)
     .init({
+      supportedLngs,
+      detection,
       backend: {
         loadPath: import.meta.env.VITE_JSON_DOMAIN_WW + "/{{lng}}/{{ns}}.json",
       },
