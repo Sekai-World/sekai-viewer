@@ -230,8 +230,8 @@ importers:
         specifier: ^13.6.0
         version: 13.6.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.5)
       cron:
-        specifier: ^4.4.2
-        version: 4.4.2
+        specifier: ^5.0.0
+        version: 5.0.1
       cross-env:
         specifier: ^10.1.0
         version: 10.1.0
@@ -2943,8 +2943,8 @@ packages:
       typescript:
         optional: true
 
-  cron@4.4.2:
-    resolution: {integrity: sha512-sXlg/D5CdX7M4q3isDCbBD3XCHXExr3yBFwfZ1xaSe/IUVd3DmsnVzeSRjLlJeohbK+j4UtdKmY9k735RMl5XQ==}
+  cron@5.0.1:
+    resolution: {integrity: sha512-egn1Nv5+iyg513+12gPIWUTBN2iuB22P2kBDIWWKui4fQseWUnqHTFvy2sndT5eXqtMgwmh9QHS/1jkojnlIwA==}
     engines: {node: '>=18.x'}
 
   cross-env@10.1.0:
@@ -8043,7 +8043,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  cron@4.4.2:
+  cron@5.0.1:
     dependencies:
       '@types/luxon': 3.7.6
       luxon: 3.7.2

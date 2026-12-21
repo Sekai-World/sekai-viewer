@@ -105,7 +105,7 @@
     "@types/wicg-mediasession": "^1.1.9",
     "@vitejs/plugin-react": "^6.3.1",
     "commit-and-tag-version": "^13.6.0",
-    "cron": "^4.4.2",
+    "cron": "^5.0.0",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
