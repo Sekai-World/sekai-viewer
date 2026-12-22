@@ -190,6 +190,12 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
                     <ChipDifficulty
                       difficulty={elem.musicDifficulty}
                       value={formatPlayLevel(elem.playLevel, elem.isPlus)}
+                      // Keeps "29+" as wide as "29", which just fits the column.
+                      sx={
+                        elem.isPlus
+                          ? { "& .MuiChip-label": { px: 0.5 } }
+                          : undefined
+                      }
                     />
                   </Grid>
                 ))}
