@@ -575,11 +575,11 @@ export function filterMusicMeta(
 }
 
 /**
- * Adds play levels and note counts from music difficulty data to matching metadata entries.
+ * Adds play levels, plus markers and note counts from music difficulty data to matching metadata entries.
  *
  * @param metas - Music metadata entries to enrich.
  * @param musicDifficulties - Difficulty data keyed by music ID and difficulty.
- * @returns Music metadata with matching play levels and note counts added.
+ * @returns Music metadata with matching play levels, plus markers and note counts added.
  */
 export function addDataToMusicMeta(
   metas: IMusicMeta[],
@@ -595,6 +595,7 @@ export function addDataToMusicMeta(
       return {
         ...meta,
         level: music.playLevel,
+        isPlus: music.isPlus,
         note_count: music.totalNoteCount,
       };
     }

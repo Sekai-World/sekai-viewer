@@ -41,11 +41,13 @@ import {
   // ITeamCardState,
 } from "../types.d";
 import {
+  addDataToMusicMeta,
   filterMusicMeta,
   useCachedData,
   useMusicMeta,
   useMusics,
 } from "../utils";
+import { formatPlayLevel } from "../utils/playLevel";
 import { useAssetI18n } from "../utils/i18n";
 import { useDurationI18n } from "../utils/i18nDuration";
 import { useScoreCalc } from "../utils/scoreCalc";
@@ -185,7 +187,8 @@ const EventPointCalc: React.FC<unknown> = () => {
 
   useEffect(() => {
     if (metas && musicDifficulties) {
-      setValidMetas(filterMusicMeta(metas, musicDifficulties));
+      const filteredMetas = filterMusicMeta(metas, musicDifficulties);
+      setValidMetas(addDataToMusicMeta(filteredMetas, musicDifficulties));
     }
   }, [metas, musicDifficulties]);
 
@@ -334,7 +337,7 @@ const EventPointCalc: React.FC<unknown> = () => {
           return (
             <ChipDifficulty
               difficulty={params.row.difficulty}
-              value={params.value}
+              value={formatPlayLevel(params.value, params.row.isPlus)}
             />
           );
         },
@@ -460,6 +463,7 @@ const EventPointCalc: React.FC<unknown> = () => {
             duration: meta.music_time,
             id: i,
             level: meta.level,
+            isPlus: meta.isPlus,
             mid: music.id,
             name: music.title,
             result: result,

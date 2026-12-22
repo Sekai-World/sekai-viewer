@@ -37,6 +37,7 @@ const ChipDifficulty = (props: Props) => {
         colorPrimary: `chip-bg-${props.difficulty}`,
       }}
       label={props.value}
+      sx={props.sx}
     />
   );
 };

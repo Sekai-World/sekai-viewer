@@ -10,6 +10,7 @@ import {
   IOutCharaProfile,
 } from "../../types.d";
 import { getRemoteAssetURL, useCachedData } from "../../utils";
+import { formatPlayLevel } from "../../utils/playLevel";
 import { useAssetI18n } from "../../utils/i18n";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import Image from "../../components/helpers/Image";
@@ -188,7 +189,13 @@ const AgendaView: React.FC<{ data?: IMusicInfo }> = observer(({ data }) => {
                   <Grid key={`diff-${elem.id}`} size={2}>
                     <ChipDifficulty
                       difficulty={elem.musicDifficulty}
-                      value={String(elem.playLevel)}
+                      value={formatPlayLevel(elem.playLevel, elem.isPlus)}
+                      // Keeps "29+" as wide as "29", which just fits the column.
+                      sx={
+                        elem.isPlus
+                          ? { "& .MuiChip-label": { px: 0.5 } }
+                          : undefined
+                      }
                     />
                   </Grid>
                 ))}
