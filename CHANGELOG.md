@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.22.2](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.1...v1.22.2) (2026-12-22)
+
+### Features
+
+* **music:** show the plus marker on song levels ([#767](https://github.com/Sekai-World/sekai-viewer/issues/767)) ([a516488](https://github.com/Sekai-World/sekai-viewer/commits/a5164881c2545018d217c72937fc9eef78594714))
+
 ## [1.22.1](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.0...v1.22.1) (2026-12-16)
 
 ### Bug Fixes
