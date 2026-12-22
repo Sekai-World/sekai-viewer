@@ -10,6 +10,25 @@ import type {
 import type { ILive2DModelData } from "../../types";
 import Live2dModel from "./Live2dModel";
 
+class FakeInternalModel {
+  listeners = new Map<string, Array<() => void>>();
+  coreModel = { setParameterValueById: vi.fn() };
+  on(event: string, listener: () => void) {
+    this.listeners.set(event, [...(this.listeners.get(event) ?? []), listener]);
+    return this;
+  }
+  off(event: string, listener: () => void) {
+    this.listeners.set(
+      event,
+      (this.listeners.get(event) ?? []).filter((l) => l !== listener)
+    );
+    return this;
+  }
+  emit(event: string) {
+    for (const listener of this.listeners.get(event) ?? []) listener();
+  }
+}
+
 class FakeModel {
   x = -1;
   y = -1;
@@ -21,7 +40,7 @@ class FakeModel {
       this.y = y;
     },
   };
-  internalModel = {};
+  internalModel = new FakeInternalModel();
   destroyed = false;
   parent: typeof l2dMocks.stage | null = null;
   constructor(readonly name: string) {}
@@ -186,6 +205,31 @@ describe("Live2dModel", () => {
     expect(model.destroyed).toBe(false);
     expect(model.x).toBe(5);
     expect(l2dMocks.loads).toHaveLength(1);
+  });
+
+  it("keeps the toolbar parameter overrides after the model updates", async () => {
+    const { rerender, unmount } = render(
+      <Live2dModel modelData={modelA} parameterValues={{ ParamEyeLOpen: 0 }} />
+    );
+    const model = new FakeModel("m");
+    await finishLoad(0, model);
+
+    model.internalModel.emit("beforeModelUpdate");
+    expect(
+      model.internalModel.coreModel.setParameterValueById
+    ).toHaveBeenLastCalledWith("ParamEyeLOpen", 0);
+
+    rerender(
+      <Live2dModel modelData={modelA} parameterValues={{ ParamEyeLOpen: 1 }} />
+    );
+    expect(l2dMocks.loads).toHaveLength(1);
+    model.internalModel.emit("beforeModelUpdate");
+    expect(
+      model.internalModel.coreModel.setParameterValueById
+    ).toHaveBeenLastCalledWith("ParamEyeLOpen", 1);
+
+    unmount();
+    expect(model.internalModel.listeners.get("beforeModelUpdate")).toEqual([]);
   });
 
   it("sets the ref before it calls onReady", async () => {
