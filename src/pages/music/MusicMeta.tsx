@@ -25,6 +25,7 @@ import {
   useMusics,
   useMusicMeta,
 } from "../../utils";
+import { formatPlayLevel } from "../../utils/playLevel";
 import { ContentTrans } from "../../components/helpers/ContentTrans";
 import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import ChipDifficulty from "../../components/styled/ChipDifficulty";
@@ -106,7 +107,7 @@ const MusicMeta = () => {
           return (
             <ChipDifficulty
               difficulty={params.row["difficulty"]}
-              value={params.value}
+              value={formatPlayLevel(params.value, params.row.isPlus)}
             ></ChipDifficulty>
           );
         },

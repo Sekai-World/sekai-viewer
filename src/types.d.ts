@@ -355,6 +355,8 @@ export interface IMusicDifficultyInfo {
   musicId: number;
   musicDifficulty: string;
   playLevel: number;
+  /** Absent in regions before game version 7.2.0. */
+  isPlus?: boolean;
   releaseConditionId: number;
   noteCount?: number;
   totalNoteCount?: number;
@@ -628,6 +630,7 @@ export interface IMusicMeta {
   music_id: number;
   difficulty: string;
   level: number;
+  isPlus?: boolean;
   combo: number;
   music_time: number;
   event_rate: number;
@@ -643,6 +646,7 @@ export interface IMusicRecommendResult {
   name: string;
   difficulty: string;
   level: number;
+  isPlus?: boolean;
   combo: number;
   result: number | number[];
   link: string;
@@ -654,6 +658,7 @@ export interface IEventCalcAllSongsResult {
   name: string;
   difficulty: string;
   level: number;
+  isPlus?: boolean;
   result: number;
   resultPerHour: number;
 }

@@ -33,6 +33,7 @@ import {
   useMusics,
   useMusicMeta,
 } from "../utils";
+import { formatPlayLevel } from "../utils/playLevel";
 import {
   GridColDef,
   DataGrid,
@@ -122,7 +123,7 @@ const MusicRecommend: React.FC<unknown> = () => {
           return (
             <ChipDifficulty
               difficulty={params.row["difficulty"]}
-              value={params.value}
+              value={formatPlayLevel(params.value, params.row.isPlus)}
             />
           );
         },
@@ -230,6 +231,7 @@ const MusicRecommend: React.FC<unknown> = () => {
             duration: meta.music_time,
             id: idx,
             level: meta.level,
+            isPlus: meta.isPlus,
             link: `/music/${music.id}`,
             mid: meta.music_id,
             name: music.title,
@@ -277,6 +279,7 @@ const MusicRecommend: React.FC<unknown> = () => {
             duration: meta.music_time,
             id: idx,
             level: meta.level,
+            isPlus: meta.isPlus,
             link: `/music/${music.id}`,
             mid: meta.music_id,
             name: music.title,

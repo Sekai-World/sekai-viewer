@@ -42,6 +42,7 @@ import {
   useMusicTagName,
   useMusics,
 } from "../../utils";
+import { formatPlayLevel } from "../../utils/playLevel";
 import { getMusicJacketAsset, isExclusiveMusic } from "./musicAssets";
 import { charaIcons } from "../../utils/resources";
 import { Trans, useTranslation } from "react-i18next";
@@ -1290,7 +1291,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
                     <Typography variant="subtitle1" style={{ fontWeight: 600 }}>
                       {t("common:level")}
                     </Typography>
-                    <Grid>{elem.playLevel}</Grid>
+                    <Grid>{formatPlayLevel(elem.playLevel, elem.isPlus)}</Grid>
                   </Grid>
                   <Divider style={{ margin: "1% 0" }} />
                   <Grid
