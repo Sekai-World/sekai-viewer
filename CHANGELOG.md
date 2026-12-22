@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.22.3](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.2...v1.22.3) (2026-12-22)
+
+### Bug Fixes
+
+* **i18n:** resolve regional browser languages to supported codes ([#748](https://github.com/Sekai-World/sekai-viewer/issues/748)) ([fc4064f](https://github.com/Sekai-World/sekai-viewer/commits/fc4064ff9cd14f215bf7b8761305f130af473fb3))
+* **live2d:** keep parameter overrides after model updates ([#771](https://github.com/Sekai-World/sekai-viewer/issues/771)) ([3f3ccc4](https://github.com/Sekai-World/sekai-viewer/commits/3f3ccc480112f4d89d3d6d8f4f5f4a367049abdd))
+
 ## [1.22.2](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.1...v1.22.2) (2026-12-22)
 
 ### Features
