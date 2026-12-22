@@ -469,6 +469,7 @@ const Live2DView: React.FC<unknown> = () => {
               y={live2dY}
               scaleX={live2dScale}
               scaleY={live2dScale}
+              parameterValues={parameterValues}
               onReady={onLive2dModelReady}
             />
           </PixiStage>

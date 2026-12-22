@@ -15,6 +15,7 @@ import React, {
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
+  useRef,
   useState,
 } from "react";
 import { flushSync } from "react-dom";
@@ -26,11 +27,17 @@ interface Live2dModelProps {
   y?: number;
   scaleX?: number;
   scaleY?: number;
+  parameterValues?: Record<string, number>;
 }
 
 extensions.add(TickerPlugin, Extract, BatchRenderer);
 
 const destroyOptions = { children: true, texture: false, baseTexture: false };
+
+type InternalModelEmitter = {
+  on: (event: string, listener: () => void) => void;
+  off: (event: string, listener: () => void) => void;
+};
 
 /**
  * Loads `modelData` and shows the model on the enclosing `PixiStage`, like
@@ -40,9 +47,13 @@ const destroyOptions = { children: true, texture: false, baseTexture: false };
 const Live2dModel = forwardRef<
   Live2DModel<InternalModel>,
   Live2dModelProps & { modelData?: ILive2DModelData; onReady?: () => void }
->(({ modelData, onReady, x, y, scaleX, scaleY }, ref) => {
+>(({ modelData, onReady, x, y, scaleX, scaleY, parameterValues }, ref) => {
   const app = usePixiApp();
   const [model, setModel] = useState<Live2DModel<InternalModel>>();
+  const parameterValuesRef = useRef(parameterValues);
+  useEffect(() => {
+    parameterValuesRef.current = parameterValues;
+  }, [parameterValues]);
   useImperativeHandle(
     ref,
     () => (model ?? null) as Live2DModel<InternalModel>,
@@ -51,6 +62,7 @@ const Live2dModel = forwardRef<
   useEffect(() => {
     let cancelled = false;
     let loaded: Live2DModel<InternalModel> | undefined;
+    let applyParameterValues: (() => void) | undefined;
     const func = async () => {
       if (!modelData) {
         return;
@@ -70,6 +82,27 @@ const Live2dModel = forwardRef<
       if (internalModel instanceof Cubism4InternalModel) {
         internalModel.coreModel.setOverwriteFlagForModelCullings(true);
       }
+      // The engine rewrites parameters every frame (idle motion, breath,
+      // auto-blink). Re-apply the toolbar's overrides after those writes and
+      // before the model is updated, so a value the user set stays set.
+      const coreModel = (internalModel as Cubism4InternalModel).coreModel as
+        | {
+            setParameterValueById?: (id: string, value: number) => void;
+          }
+        | undefined;
+      const setParameterValueById =
+        coreModel?.setParameterValueById?.bind(coreModel);
+      if (setParameterValueById) {
+        applyParameterValues = () => {
+          const values = parameterValuesRef.current;
+          if (!values) return;
+          for (const [id, value] of Object.entries(values)) {
+            setParameterValueById(id, value);
+          }
+        };
+        const emitter = internalModel as unknown as InternalModelEmitter;
+        emitter.on("beforeModelUpdate", applyParameterValues);
+      }
       // Commit now, as @pixi/react did, so the ref is set before onReady.
       flushSync(() => setModel(_model));
       if (onReady) {
@@ -83,9 +116,17 @@ const Live2dModel = forwardRef<
     return () => {
       cancelled = true;
       setModel(undefined);
-      // This load owns its model. On unmount this passive cleanup runs
-      // before the stage destroys its application.
-      loaded?.destroy(destroyOptions);
+      if (loaded) {
+        if (applyParameterValues) {
+          (loaded.internalModel as unknown as InternalModelEmitter).off(
+            "beforeModelUpdate",
+            applyParameterValues
+          );
+        }
+        // This load owns its model. On unmount this passive cleanup runs
+        // before the stage destroys its application.
+        loaded.destroy(destroyOptions);
+      }
     };
   }, [modelData, onReady]);
 
