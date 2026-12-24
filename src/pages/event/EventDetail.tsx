@@ -46,6 +46,7 @@ import Comment from "../comment/Comment";
 import CheerfulCarnivalTeamIcon from "../../components/widgets/CheerfulCarnivalTeamIcon";
 import { observer } from "mobx-react-lite";
 import { useRootStore } from "../../stores/root";
+import AdSenseBlock from "../../components/blocks/AdSenseBlock";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import TabPanelPadding from "../../components/styled/TabPanelPadding";
@@ -1102,6 +1103,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       {!!linkedVirtualLive && (
         <Fragment>
           <TypographyHeader>{t("common:virtualLive")}</TypographyHeader>

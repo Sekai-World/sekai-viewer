@@ -23,6 +23,7 @@ import { Trans, useTranslation } from "react-i18next";
 import { getJPTime, useVersionInfo } from "../utils";
 import AnnouncementWidget from "../components/widgets/AnnouncementWidget";
 import CurrentEventWidget from "../components/widgets/CurrentEventWidget";
+import AdSenseBlock from "../components/blocks/AdSenseBlock";
 import SekaiGameNews from "../components/blocks/SekaiGameNews";
 import { useRootStore } from "../stores/root";
 import Countdown from "../components/widgets/Countdown";
@@ -691,6 +692,7 @@ const Home: React.FC = () => {
         </Grid>
       </ContainerContent>
       <VersionInfo />
+      <AdSenseBlock place="home" />
       <Grid container spacing={1}>
         <Grid size={{ xs: 12, md: 6 }}>
           <CurrentEventWidget />

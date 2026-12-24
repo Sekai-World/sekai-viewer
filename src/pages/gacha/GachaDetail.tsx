@@ -52,6 +52,7 @@ import rarityBirthday from "../../assets/rarity_birthday.png";
 import rarityNormal from "../../assets/rarity_star_normal.png";
 import rarityAfterTraining from "../../assets/rarity_star_afterTraining.png";
 import { assetUrl } from "../../utils/urls";
+import AdSenseBlock from "../../components/blocks/AdSenseBlock";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import TabPanelPadding from "../../components/styled/TabPanelPadding";
@@ -828,6 +829,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             )}
           </Grid>
         </ContainerContent>
+        <AdSenseBlock place="detail" />
         <TypographyHeader>{t("gacha:gacha_cards")}</TypographyHeader>
         <ContainerContent maxWidth="md">
           <Grid container direction="row">

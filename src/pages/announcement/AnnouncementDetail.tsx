@@ -18,6 +18,7 @@ import CommentTextMultiple from "~icons/mdi/comment-text-multiple";
 import { useQuery } from "../../utils";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
+import AdSenseBlock from "../../components/blocks/AdSenseBlock";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 
@@ -153,6 +154,7 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
       </ContainerContent>
       {!query.get("preview") && (
         <Fragment>
+          <AdSenseBlock place="announcement" />
           <TypographyHeader>
             {t("common:comment")} <CommentTextMultiple />
           </TypographyHeader>

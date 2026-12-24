@@ -48,6 +48,7 @@ import { charaIcons } from "../../utils/resources";
 import { Trans, useTranslation } from "react-i18next";
 import { useAssetI18n, useCharaName } from "../../utils/i18n";
 import { useDurationI18n } from "../../utils/i18nDuration";
+import AdSenseBlock from "../../components/blocks/AdSenseBlock";
 import MusicVideoPlayer from "../../components/blocks/MusicVideoPlayer";
 import {
   ContentTrans,
@@ -1165,6 +1166,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           </ColumnGridOut>
         ) : null}
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("music:achievement")}</TypographyHeader>
       {musicAchievements && !!musicAchievements.length && (
         <ContainerContent maxWidth="md">

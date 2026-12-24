@@ -15,6 +15,7 @@ import Comment from "../comment/Comment";
 import { useStrapi } from "../../utils/apiClient";
 import { useRootStore } from "../../stores/root";
 import { observer } from "mobx-react-lite";
+import AdSenseBlock from "../../components/blocks/AdSenseBlock";
 import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import GridOut from "../../components/styled/GridOut";
@@ -335,6 +336,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           ))}
         </GridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("virtual_live:title.setlist")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         {virtualLive.virtualLiveSetlists.map((setlist) => (
