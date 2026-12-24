@@ -829,7 +829,6 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             )}
           </Grid>
         </ContainerContent>
-        <AdSenseBlock place="detail" />
         <TypographyHeader>{t("gacha:gacha_cards")}</TypographyHeader>
         <ContainerContent maxWidth="md">
           <Grid container direction="row">
@@ -1174,6 +1173,7 @@ const GachaDetailPage: React.FC<unknown> = observer(() => {
             </Grid>
           </DialogContent>
         </Dialog>
+        <AdSenseBlock place="detail" />
       </Fragment>
     );
   } else {

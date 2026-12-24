@@ -1896,7 +1896,6 @@ const CardDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
-      <AdSenseBlock place="detail" />
       {!!cardEpisode.length && (
         <Fragment>
           <TypographyHeader>
@@ -1975,6 +1974,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
         onChange={(_, idx) => setActiveIdx(idx)}
         zoomSpeed={0.25}
       />
+      <AdSenseBlock place="detail" />
     </Fragment>
   ) : (
     <div>

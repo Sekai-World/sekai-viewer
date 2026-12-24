@@ -692,7 +692,6 @@ const Home: React.FC = () => {
         </Grid>
       </ContainerContent>
       <VersionInfo />
-      <AdSenseBlock place="home" />
       <Grid container spacing={1}>
         <Grid size={{ xs: 12, md: 6 }}>
           <CurrentEventWidget />
@@ -705,6 +704,7 @@ const Home: React.FC = () => {
       <ContainerContent>
         <SekaiGameNews isShowSpoiler={isShowSpoiler} region={region} />
       </ContainerContent>
+      <AdSenseBlock place="home" />
     </Fragment>
   );
 };

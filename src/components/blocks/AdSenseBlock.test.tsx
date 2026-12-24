@@ -94,6 +94,21 @@ it("requests once per visible page and shares the script across detail routes", 
   expect(scripts()).toHaveLength(1);
 });
 
+it("reserves a compact banner and collapses it if the script is blocked", () => {
+  const { container } = render(
+    <MemoryRouter>
+      <AdSenseBlock place="home" />
+    </MemoryRouter>
+  );
+  const unit = container.querySelector("ins")!;
+  expect(unit.dataset.adFormat).toBeUndefined();
+  expect(unit.dataset.fullWidthResponsive).toBeUndefined();
+  expect(getComputedStyle(unit).height).toBe("90px");
+  intersect(true);
+  fireEvent.error(scripts()[0]);
+  expect(unit.parentElement?.hidden).toBe(true);
+});
+
 it("ignores late visibility after unmount", () => {
   const { unmount } = render(
     <MemoryRouter>
