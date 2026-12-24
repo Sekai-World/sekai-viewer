@@ -81,6 +81,7 @@ import CardMediaCardImg from "../../components/styled/CardMediaCardImg";
 import LinkNoDecoration from "../../components/styled/LinkNoDecoration";
 import PaperContainer from "../../components/styled/PaperContainer";
 import TypographyCaption from "../../components/styled/TypographyCaption";
+import AdSenseBlock from "../../components/blocks/AdSenseBlock";
 import DetailRow from "../../components/blocks/DetailRow";
 
 import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
@@ -1895,6 +1896,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       {!!cardEpisode.length && (
         <Fragment>
           <TypographyHeader>
