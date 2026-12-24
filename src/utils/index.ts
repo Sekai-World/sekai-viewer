@@ -98,6 +98,7 @@ import {
   IMusicAssetVariant,
 } from "./../types.d";
 import { fetchMusicCategories, mergeMusicCategories } from "./musicCategories";
+import { getDisplayMusicTags } from "./musicTags";
 import { useAssetI18n } from "./i18n";
 import { useLocation } from "react-router";
 import useSWR from "swr";
@@ -395,6 +396,16 @@ export function useCachedData<
   const { data, error } = useSWR(`${region}|${name}`, fetchCached);
 
   return [data, !error && !data, error];
+}
+
+export function useMusicTags() {
+  const [tags] = useCachedData<IMusicTagInfo>("musicTags");
+  const [musicVocals] = useCachedData<IMusicVocalInfo>("musicVocals");
+  const musicTags = useMemo(
+    () => tags && musicVocals && getDisplayMusicTags(tags, musicVocals),
+    [tags, musicVocals]
+  );
+  return { musicTags, musicVocals };
 }
 
 export function useMusics(): [IMusicInfo[] | undefined, boolean, unknown] {
