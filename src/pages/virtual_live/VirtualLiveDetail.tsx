@@ -307,6 +307,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("virtual_live:title.schedules")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         <GridOut container spacing={1}>
@@ -336,7 +337,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           ))}
         </GridOut>
       </ContainerContent>
-      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("virtual_live:title.setlist")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         {virtualLive.virtualLiveSetlists.map((setlist) => (

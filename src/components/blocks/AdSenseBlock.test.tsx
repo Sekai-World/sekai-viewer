@@ -13,6 +13,7 @@ vi.mock("../../stores/root", () => ({ useRootStore: () => state }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: () => "Ad" }) }));
 
 let intersect: (visible: boolean) => void;
+let rootMargin: string | undefined;
 const push = vi.fn();
 const scripts = () =>
   document.querySelectorAll('script[src*="adsbygoogle.js"]');
@@ -28,7 +29,11 @@ beforeEach(() => {
   vi.stubGlobal(
     "IntersectionObserver",
     class {
-      constructor(notify: (entries: { isIntersecting: boolean }[]) => void) {
+      constructor(
+        notify: (entries: { isIntersecting: boolean }[]) => void,
+        options?: IntersectionObserverInit
+      ) {
+        rootMargin = options?.rootMargin;
         intersect = (isIntersecting) => notify([{ isIntersecting }]);
       }
       observe = vi.fn();
@@ -73,7 +78,7 @@ it.each([
   expect(container.firstChild).toBeNull();
 });
 
-it("requests once per visible page and shares the script across detail routes", async () => {
+it("preloads once within 200px and shares the script across detail routes", async () => {
   const { container, getByText } = render(
     <MemoryRouter initialEntries={["/card/1"]}>
       <AdSenseBlock place="detail" />
@@ -82,7 +87,9 @@ it("requests once per visible page and shares the script across detail routes", 
   );
   const first = container.querySelector("ins");
   expect(first?.dataset.adSlot).toBe("8221864477");
+  expect(rootMargin).toBe("200px 0px");
   intersect(false);
+  expect(push).not.toHaveBeenCalled();
   expect(scripts()).toHaveLength(0);
   intersect(true);
   intersect(true);
@@ -101,6 +108,11 @@ it("reserves a compact banner and collapses it if the script is blocked", () => 
     </MemoryRouter>
   );
   const unit = container.querySelector("ins")!;
+  const banner = getComputedStyle(unit.parentElement!);
+  expect(banner.width).toBe("100%");
+  expect(banner.maxWidth).toBe("728px");
+  expect(banner.marginTop).toBe("16px");
+  expect(banner.marginBottom).toBe("8px");
   expect(unit.dataset.adFormat).toBeUndefined();
   expect(unit.dataset.fullWidthResponsive).toBeUndefined();
   expect(getComputedStyle(unit).height).toBe("90px");

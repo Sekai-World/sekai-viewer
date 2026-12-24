@@ -746,6 +746,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
           )}
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("event:title.boost")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         <ColumnGridOut container>
@@ -1103,7 +1104,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
-      <AdSenseBlock place="detail" />
       {!!linkedVirtualLive && (
         <Fragment>
           <TypographyHeader>{t("common:virtualLive")}</TypographyHeader>

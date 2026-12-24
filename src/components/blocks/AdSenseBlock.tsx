@@ -32,18 +32,21 @@ function Unit({ client, slot }: { client: string; slot: string }) {
   useEffect(() => {
     const unit = ref.current;
     if (!unit || requested.current || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || !unit.isConnected || requested.current)
-        return;
-      observer.disconnect();
-      requested.current = true;
-      try {
-        requestAd(client, unit);
-      } catch {
-        // A rejected unit must not interrupt the page.
-        unit.parentElement?.setAttribute("hidden", "");
-      }
-    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || !unit.isConnected || requested.current)
+          return;
+        observer.disconnect();
+        requested.current = true;
+        try {
+          requestAd(client, unit);
+        } catch {
+          // A rejected unit must not interrupt the page.
+          unit.parentElement?.setAttribute("hidden", "");
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
     observer.observe(unit);
     return () => observer.disconnect();
   }, [client]);
@@ -51,12 +54,12 @@ function Unit({ client, slot }: { client: string; slot: string }) {
   return (
     <Box
       sx={{
-        width: "calc(100% - 32px)",
+        width: "100%",
         maxWidth: 728,
         minWidth: 0,
         mx: "auto",
-        mt: 4,
-        mb: 2,
+        mt: 2,
+        mb: 1,
         textAlign: "center",
         // Reserve a short banner and its label before the ad arrives.
         "& > ins": { width: "100%", height: { xs: 50, md: 90 } },

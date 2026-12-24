@@ -1057,6 +1057,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           )}
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       <TypographyHeader>
         {t("music:vocal", { count: musicVocal.length })}
       </TypographyHeader>
@@ -1166,7 +1167,6 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           </ColumnGridOut>
         ) : null}
       </ContainerContent>
-      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("music:achievement")}</TypographyHeader>
       {musicAchievements && !!musicAchievements.length && (
         <ContainerContent maxWidth="md">
