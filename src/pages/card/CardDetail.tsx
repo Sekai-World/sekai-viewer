@@ -1522,6 +1522,7 @@ const CardDetail: React.FC<unknown> = observer(() => {
           )}
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       {!!skill && (
         <Fragment>
           <TypographyHeader>{t("common:skill")}</TypographyHeader>
@@ -1896,7 +1897,6 @@ const CardDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
-      <AdSenseBlock place="detail" />
       {!!cardEpisode.length && (
         <Fragment>
           <TypographyHeader>
