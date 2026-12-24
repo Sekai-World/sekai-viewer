@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.22.4](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.3...v1.22.4) (2026-12-24)
+
+### Bug Fixes
+
+* **music:** exclude songs with SEKAI versions from the Virtual Singer tab ([#773](https://github.com/Sekai-World/sekai-viewer/issues/773)) ([f0bc71c](https://github.com/Sekai-World/sekai-viewer/commits/f0bc71c007a5ef985df9be36f2011116b4f2bf4f))
+
 ## [1.22.3](https://github.com/Sekai-World/sekai-viewer/compare/v1.22.2...v1.22.3) (2026-12-22)
 
 ### Bug Fixes
