@@ -30,7 +30,6 @@ import {
   IMusicDanceMembers,
   IMusicDifficultyInfo,
   IMusicInfo,
-  IMusicTagInfo,
   IMusicVocalInfo,
   IMusicAssetVariant,
   IOutCharaProfile,
@@ -40,6 +39,7 @@ import {
   getRemoteAssetURL,
   useCachedData,
   useMusicTagName,
+  useMusicTags,
   useMusics,
 } from "../../utils";
 import { formatPlayLevel } from "../../utils/playLevel";
@@ -91,10 +91,9 @@ const MusicDetail: React.FC<unknown> = observer(() => {
   const { getMusic } = useStrapi();
 
   const [musics] = useMusics();
-  const [musicVocals] = useCachedData<IMusicVocalInfo>("musicVocals");
   const [musicDiffis] =
     useCachedData<IMusicDifficultyInfo>("musicDifficulties");
-  const [musicTags] = useCachedData<IMusicTagInfo>("musicTags");
+  const { musicTags, musicVocals } = useMusicTags();
   const [outCharas] = useCachedData<IOutCharaProfile>("outsideCharacters");
   const [danceMembers] = useCachedData<IMusicDanceMembers>("musicDanceMembers");
   const [musicAchievements] =

@@ -18,6 +18,7 @@ import {
   useCachedData,
   useLocalStorage,
   useMusicTagName,
+  useMusicTags,
   useToggle,
   useMusics,
 } from "../../utils";
@@ -29,8 +30,6 @@ import AgendaView from "./AgendaView";
 import {
   IMusicDifficultyInfo,
   IMusicInfo,
-  IMusicTagInfo,
-  IMusicVocalInfo,
   IOutCharaProfile,
 } from "../../types.d";
 import {
@@ -102,8 +101,7 @@ const MusicList: React.FC<unknown> = observer(() => {
   const getCharaName = useCharaName();
 
   const [musicsCache] = useMusics();
-  const [musicTags] = useCachedData<IMusicTagInfo>("musicTags");
-  const [musicVocals] = useCachedData<IMusicVocalInfo>("musicVocals");
+  const { musicTags, musicVocals } = useMusicTags();
   const [outCharas] = useCachedData<IOutCharaProfile>("outsideCharacters");
   const [musicDiffis] =
     useCachedData<IMusicDifficultyInfo>("musicDifficulties");

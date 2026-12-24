@@ -3,13 +3,13 @@ import React, { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router";
 import Image from "../components/helpers/Image";
+import { IGameChara, IMusicInfo, IUnitProfile } from "../types.d";
 import {
-  IGameChara,
-  IMusicInfo,
-  IMusicTagInfo,
-  IUnitProfile,
-} from "../types.d";
-import { getRemoteAssetURL, useCachedData, useMusics } from "../utils";
+  getRemoteAssetURL,
+  useCachedData,
+  useMusics,
+  useMusicTags,
+} from "../utils";
 import { useAssetI18n, useCharaName } from "../utils/i18n";
 import { charaIcons, UnitLogoMap } from "../utils/resources";
 import ColorPreview from "../components/helpers/ColorPreview";
@@ -60,7 +60,7 @@ const UnitDetail: React.FC<unknown> = observer(() => {
   const [unitProfiles] = useCachedData<IUnitProfile>("unitProfiles");
   const [gameCharas] = useCachedData<IGameChara>("gameCharacters");
   const [musics] = useMusics();
-  const [musicTags] = useCachedData<IMusicTagInfo>("musicTags");
+  const { musicTags } = useMusicTags();
 
   const [unit, setUnit] = useState<IUnitProfile>();
   const [unitCharas, setUnitCharas] = useState<IGameChara[]>([]);
