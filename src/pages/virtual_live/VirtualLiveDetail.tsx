@@ -336,7 +336,6 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           ))}
         </GridOut>
       </ContainerContent>
-      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("virtual_live:title.setlist")}</TypographyHeader>
       <ContainerContent maxWidth="md">
         {virtualLive.virtualLiveSetlists.map((setlist) => (
@@ -356,6 +355,7 @@ const VirtualLiveDetail: React.FC<unknown> = observer(() => {
           </ContainerContent>
         </Fragment>
       )}
+      <AdSenseBlock place="detail" />
     </Fragment>
   ) : (
     <div>

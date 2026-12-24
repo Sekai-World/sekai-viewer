@@ -8,12 +8,16 @@ import { useRootStore } from "../../stores/root";
 const scriptUrl =
   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js";
 
-function requestAd(client: string) {
+function requestAd(client: string, unit: HTMLModElement) {
   if (!document.querySelector(`script[src^="${scriptUrl}"]`)) {
     const script = document.createElement("script");
     script.async = true;
     script.crossOrigin = "anonymous";
     script.src = `${scriptUrl}?client=${client}`;
+    script.onerror = () => {
+      script.remove();
+      unit.parentElement?.setAttribute("hidden", "");
+    };
     document.head.appendChild(script);
   }
   const ads = window as Window & { adsbygoogle?: unknown[] };
@@ -34,10 +38,10 @@ function Unit({ client, slot }: { client: string; slot: string }) {
       observer.disconnect();
       requested.current = true;
       try {
-        requestAd(client);
+        requestAd(client, unit);
       } catch {
         // A rejected unit must not interrupt the page.
-        unit.style.display = "none";
+        unit.parentElement?.setAttribute("hidden", "");
       }
     });
     observer.observe(unit);
@@ -47,11 +51,21 @@ function Unit({ client, slot }: { client: string; slot: string }) {
   return (
     <Box
       sx={{
-        width: "100%",
+        width: "calc(100% - 32px)",
+        maxWidth: 728,
         minWidth: 0,
-        "&:has([data-ad-status='filled'])": { my: 2 },
-        "&:not(:has([data-ad-status='filled'])) > span": { display: "none" },
-        "& > ins[data-ad-status='unfilled']": { display: "none !important" },
+        mx: "auto",
+        mt: 4,
+        mb: 2,
+        textAlign: "center",
+        // Reserve a short banner and its label before the ad arrives.
+        "& > ins": { width: "100%", height: { xs: 50, md: 90 } },
+        "&:not(:has([data-ad-status='filled'])) > span": {
+          visibility: "hidden",
+        },
+        "&:has([data-ad-status='unfilled'])": {
+          display: "none",
+        },
       }}
     >
       <Typography component="span" variant="caption" color="text.secondary">
@@ -63,8 +77,6 @@ function Unit({ client, slot }: { client: string; slot: string }) {
         style={{ display: "block" }}
         data-ad-client={client}
         data-ad-slot={slot}
-        data-ad-format="auto"
-        data-full-width-responsive="true"
       />
     </Box>
   );
