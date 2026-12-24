@@ -1103,6 +1103,7 @@ const EventDetail: React.FC<unknown> = observer(() => {
           <Divider style={{ margin: "1% 0" }} />
         </ColumnGridOut>
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       {!!linkedVirtualLive && (
         <Fragment>
           <TypographyHeader>{t("common:virtualLive")}</TypographyHeader>
@@ -1369,7 +1370,6 @@ const EventDetail: React.FC<unknown> = observer(() => {
           defaultAttribute={eventAttrBonus?.cardAttr}
         />
       )}
-      <AdSenseBlock place="detail" />
     </Fragment>
   ) : (
     <div>
