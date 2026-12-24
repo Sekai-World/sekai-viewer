@@ -700,11 +700,11 @@ const Home: React.FC = () => {
           <AnnouncementWidget />
         </Grid>
       </Grid>
+      <AdSenseBlock place="home" />
       <TypographyHeader>{t("home:game-news.title")}</TypographyHeader>
       <ContainerContent>
         <SekaiGameNews isShowSpoiler={isShowSpoiler} region={region} />
       </ContainerContent>
-      <AdSenseBlock place="home" />
     </Fragment>
   );
 };

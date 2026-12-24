@@ -1166,6 +1166,7 @@ const MusicDetail: React.FC<unknown> = observer(() => {
           </ColumnGridOut>
         ) : null}
       </ContainerContent>
+      <AdSenseBlock place="detail" />
       <TypographyHeader>{t("music:achievement")}</TypographyHeader>
       {musicAchievements && !!musicAchievements.length && (
         <ContainerContent maxWidth="md">
@@ -1498,7 +1499,6 @@ const MusicDetail: React.FC<unknown> = observer(() => {
         onChange={(_, idx) => setActiveIdx(idx)}
         zoomSpeed={0.25}
       />
-      <AdSenseBlock place="detail" />
     </Fragment>
   ) : (
     <div>

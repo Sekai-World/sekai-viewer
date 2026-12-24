@@ -154,13 +154,13 @@ const AnnouncementDetail: React.FC<unknown> = observer(() => {
       </ContainerContent>
       {!query.get("preview") && (
         <Fragment>
+          <AdSenseBlock place="announcement" />
           <TypographyHeader>
             {t("common:comment")} <CommentTextMultiple />
           </TypographyHeader>
           <ContainerContent maxWidth="md">
             <Comment contentType="announcement" contentId={Number(id)} />
           </ContainerContent>
-          <AdSenseBlock place="announcement" />
         </Fragment>
       )}
     </Fragment>
