@@ -72,8 +72,7 @@ import TypographyHeader from "../../components/styled/TypographyHeader";
 import ContainerContent from "../../components/styled/ContainerContent";
 import PaperContainer from "../../components/styled/PaperContainer";
 import EmbedVideoPlayer from "../../components/blocks/EmbedVideoPlayer";
-import { addID3Tags } from "../../utils/mp3";
-import { addFlacTags } from "../../utils/flac";
+import { addFlacTags, addID3Tags } from "../../utils/audioTags";
 
 import ColumnGrid, { ColumnGridOut } from "../../components/styled/ColumnGrid";
 import { ClickableArea } from "../../components/helpers/ClickableArea";
