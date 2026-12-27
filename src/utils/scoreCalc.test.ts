@@ -36,3 +36,31 @@ describe("useScoreCalc solo skill order", () => {
     expect(members).toEqual([0, 2, 3, 4, 1]);
   });
 });
+
+describe("useScoreCalc event point calculation", () => {
+  it("calculates World Link event points using the marathon formula", () => {
+    const { result } = renderHook(() => useScoreCalc());
+
+    const point = result.current.getEventPoint(
+      1_000_000,
+      500_000,
+      1,
+      3.2,
+      5,
+      "world_bloom"
+    );
+
+    expect(point).toBe(11_408);
+    expect(
+      result.current.getEventPointPerHour(
+        1_000_000,
+        500_000,
+        1,
+        3.2,
+        5,
+        120,
+        "world_bloom"
+      )
+    ).toBe(273_792);
+  });
+});
