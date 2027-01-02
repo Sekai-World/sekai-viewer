@@ -9,6 +9,17 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Legacy installation
+
+Serve the production build at the root of its host. The manifest uses `/` for the
+app ID, launch URL and scope. `VITE_LEGACY_ORIGIN` sets the absolute social preview
+URLs at build time (default `https://old.sekai.best`, no trailing slash). It does
+not determine where the installed app launches.
+
+`ReloadPrompt` registers `/service-worker.js`. An install replacing the Classic
+story worker at `/sw.js` activates immediately after precaching succeeds. Normal
+Legacy upgrades retain the update prompt.
+
 ## Available Scripts
 
 In the project directory, you can run:
